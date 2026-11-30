@@ -1,8 +1,8 @@
 ---
 subject: "Die Baustelle in deinem Betrieb"
 previewText: "Was 400 Mittelständler mit KI erleben, eine Rechnung mit drei Zahlen und warum die nervigste Aufgabe selten die teuerste ist."
-date: "2026-12-04"
-draft: true
+date: "2026-11-30"
+draft: false
 ---
 Hi,
 
@@ -22,7 +22,7 @@ Welche Aufgabe nervt dich am meisten? Nach dieser Frage suchen sich die meisten 
 
 Mehr bringt dir die Aufgabe, die dich am meisten Zeit kostet. Machst du genau die effizienter, spürst du die größte Entlastung. Das Gute: Das lässt sich ausrechnen.
 
-Zähl einfach eine Woche lang mit:
+Zähl eine Woche lang mit:
 1. Wie oft am Tag machst du diese Aufgabe?
 2. Wie lange dauert sie?
 3. Das Ergebnis mal 220 Arbeitstage.
@@ -42,7 +42,7 @@ Genauso bremst diese eine Aufgabe alles, was davor und danach in deinem Betrieb 
 Fang also genau dort an. Automatisiere diese Aufgabe. Du merkst den Unterschied dann auch an Stellen, mit denen du gar nicht gerechnet hast.
 
 ## So nutze ich es
-Eine Woche Strichliste kostet Disziplin. Deshalb habe ich den Prozess-Check gebaut: ein paar kurze Fragen, rund drei Minuten. Du schätzt für sechs typische Bereiche, wie viele Stunden pro Woche hineingehen. Danach siehst du sofort, wo deine Zeit bleibt. Was dich am meisten nervt, fragt er extra ab. Sortiert wird nach Stunden, nicht nach Gefühl. Wer mag, bekommt danach per Mail einen ersten Fahrplan.
+Eine Woche Strichliste kostet Disziplin. Deshalb habe ich den Prozess-Check gebaut: ein paar kurze Fragen, rund drei Minuten. Du schätzt für sechs typische Bereiche, wie viele Stunden pro Woche hineingehen. Danach siehst du sofort, wo deine Zeit bleibt. Was dich am meisten nervt, fragt er extra ab. Er sortiert nach Stunden, nicht nach Gefühl. Wer mag, bekommt danach per Mail einen ersten Fahrplan.
 
 ## Meme der Woche
 ![Ein Mann sitzt rot vor Wut im Stau vor einer Baustelle, aus drei Spuren wird eine. Die rechte Spur ist leer, keiner fädelt ein. Er ruft: Wieso nutzt keiner den Einfädelungsstreifen?? Darunter: Ich, wenn Betriebe die falsche Spur automatisieren.](/images/newsletter/2026-12-04-meme.png)
