@@ -33,9 +33,10 @@ Client copy is German; the brand voice is calm over hype. Nothing broadcasts by 
    ---
    ```
 2. Body = the four fixed sections from the playbook, each a `## ` heading then its text:
-   `## Kurz aus der KI-Welt`, `## Der Tipp der Woche`, `## So nutzen wir es`, `## Meme der Woche`. Open with a 1-2 sentence intro; close with a „Bis zum nächsten Mal“ sign-off (next line just `Ajdin`, no dash), then a **`P.S.`** line: the fixed close that carries the one ask (forward-info nugget + soft reply-driven push; see the playbook §5). No body CTA before the sign-off: the P.S. is the only ask.
+   `## Kurz aus der KI-Welt`, `## Der Tipp der Woche`, `## So nutze ich es`, `## Meme der Woche`. Open with „Hi,“ and a 1-2 sentence intro; close with a „Bis zum nächsten Mal“ sign-off (next line just `Ajdin`, no dash), then a **`P.S.`** line: the fixed close that carries the one ask (forward-info nugget + soft reply-driven push; see the playbook §5). No body CTA before the sign-off: the P.S. is the only ask.
    - `## Der Tipp der Woche` auto-renders as the warm sonnenlicht callout card; no extra markup. ⚠️ It keys on that **exact** heading (an issue headed `## Tipp der Woche` lost the card).
-   - The meme is an image line: `![<alt>](/images/newsletter/<file>.png)`. Put the PNG (1200×670, no KI label) in `public/images/newsletter/`.
+   - The meme is an image line: `![<alt>](/images/newsletter/<file>.png)`. Put the PNG (1200×670, no KI label) in `public/images/newsletter/`; the mail shows it at max 320 px, so the caption must stay readable at that size.
+   - No list syntax: lines of one block are joined with `<br>`, so write a list as plain numbered lines (`- ` would print literally).
    - The P.S. links a same-day Ratgeber article: publish the article first and `curl` its live URL (and the meme's) before `--send`.
 3. **German typography (verify the bytes).** Rules per Brand.md (it wins on conflict) and the playbook §5: German quotes are „…“ (U+201E open / U+201C close), single quotes ‚…‘ (U+201A / U+2018). **No Gedankenstrich at all**, neither the en-dash (U+2013) nor the em-dash (U+2014): join clauses with comma, period or colon; ranges with „bis“. **No comma before „und“**: rebuild the sentence where grammar would need one. The Write/Edit tools silently downgrade the closing quote, so author the `.md` via a small `node`/`fs` script (or verify right after) instead of trusting Edit. Check:
    ```bash
