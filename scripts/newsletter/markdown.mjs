@@ -64,7 +64,7 @@ export function renderBlocks(body, { siteUrl }) {
       if (img) {
         flush();
         out.push(
-          `<img src="${escapeHtml(absolutize(img[2], siteUrl))}" alt="${escapeHtml(img[1])}" style="display:block;max-width:100%;height:auto;border-radius:8px;margin:10px 0" />`,
+          `<img src="${escapeHtml(absolutize(img[2], siteUrl))}" alt="${escapeHtml(img[1])}" style="display:block;width:100%;max-width:320px;height:auto;border-radius:8px;margin:10px auto" />`,
         );
         continue;
       }

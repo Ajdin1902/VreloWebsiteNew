@@ -50,4 +50,4 @@ Eine Woche Strichliste kostet Disziplin. Deshalb habe ich den Prozess-Check geba
 Bis zum nächsten Mal
 Ajdin
 
-P.S. Wenn du die Strichliste überspringen willst: Der Prozess-Check liegt unter [vrelo-ki.de/prozess-check](https://vrelo-ki.de/prozess-check?src=newsletter). Drei Minuten, kein Login. Danach hast du deine erste Zahl.
+P.S. Dein Betrieb läuft im Idealfall wie ein Leopard: flexibel, unabhängig, schnell und schön. Wo er gerade noch lahmt, zeigt dir der [Prozess-Check](https://vrelo-ki.de/prozess-check?src=newsletter) in drei Minuten.
