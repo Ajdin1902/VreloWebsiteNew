@@ -1,17 +1,18 @@
 // src/app/leistungen/ki-agenten/page.tsx
 //
-// KI-Agenten examples (Ajdin 2026-11-11): hero, one agent per department,
-// Warum ich, a close that books the 30-minute call. Not in the top nav; the
-// KI-Assistenten card on /leistungen/ki-automatisierung links here. A static
-// segment, so it wins over /leistungen/[slug]. Copy: src/lib/kiAgenten.ts.
+// The eight digital assistants (Ajdin 2026-12-01) in the look of the team PDF:
+// hero, what it means, the eight, the last word, the close that books the
+// Erstgespräch. Where LinkedIn and the film send people. No robot names until
+// the lawyer has checked them. A static segment, so it wins over
+// /leistungen/[slug]. Copy: src/lib/kiAgenten.ts.
 import type { Metadata } from "next";
-import { CompactHero } from "@/components/CompactHero";
-import { ClosingCta } from "@/components/ClosingCta";
 import { JsonLd } from "@/components/JsonLd";
-import { AgentenBlock } from "@/components/leistungen/page/AgentenBlock";
-import { WarumBlock } from "@/components/leistungen/page/WarumBlock";
+import { AgentenHero } from "@/components/ki-agenten/AgentenHero";
+import { ErgebnisKarten } from "@/components/ki-agenten/ErgebnisKarten";
+import { AssistentenRaster } from "@/components/ki-agenten/AssistentenRaster";
+import { LetztesWort } from "@/components/ki-agenten/LetztesWort";
+import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { KI_AGENTEN, KI_AGENTEN_PATH } from "@/lib/kiAgenten";
-import { leistungenHub } from "@/lib/leistungenPages";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { canonical } from "@/lib/site";
 
@@ -22,30 +23,19 @@ export const metadata: Metadata = {
 };
 
 export default function KiAgentenPage() {
-  const { cta } = KI_AGENTEN;
+  const k = KI_AGENTEN;
   return (
     <>
-      <CompactHero
-        eyebrow="Leistungen · Bauen"
-        title={KI_AGENTEN.title}
-        line={KI_AGENTEN.line}
-        image={KI_AGENTEN.heroImage}
-        cta={{ primary: "kontakt", src: cta.src }}
-      />
-      <AgentenBlock
-        heading={KI_AGENTEN.heading}
-        agenten={KI_AGENTEN.agenten}
-        mitte={KI_AGENTEN.mitte}
-        hinweis={KI_AGENTEN.hinweis}
-        schliessen={KI_AGENTEN.schliessen}
-      />
-      <WarumBlock warum={leistungenHub.warum} />
-      <ClosingCta heading={cta.heading} lead={cta.lead} src={cta.src} primary="kontakt" />
+      <AgentenHero hero={k.hero} titel={k.line} src={k.src} />
+      <ErgebnisKarten ergebnisse={k.ergebnisse} />
+      <AssistentenRaster assistenten={k.assistenten} />
+      <LetztesWort letztesWort={k.letztesWort} />
+      <Abschluss abschluss={k.abschluss} src={k.src} />
       <JsonLd
         data={breadcrumbLd([
           { name: "Start", path: "/" },
           { name: "Leistungen", path: "/leistungen" },
-          { name: KI_AGENTEN.title, path: KI_AGENTEN_PATH },
+          { name: k.title, path: KI_AGENTEN_PATH },
         ])}
       />
     </>
