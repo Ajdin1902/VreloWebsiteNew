@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
 
@@ -23,6 +25,14 @@ describe("/leistungen/ki-agenten", () => {
     const h2s = [...container.querySelectorAll("h2")].map((h) => h.textContent?.trim());
     expect(h2s).toEqual(["Wenn alles ineinandergreift.", "Einer für jede Aufgabe.", "Du hast das letzte Wort.", "Fang mit einem an."]);
     expect(container).not.toHaveTextContent("Warum ich");
+  });
+
+  // The page is the LinkedIn landing: its link card shows the team, not the site default.
+  it("has its own share picture, team only, no names", () => {
+    const dir = join(process.cwd(), "src/app/leistungen/ki-agenten");
+    expect(existsSync(join(dir, "opengraph-image.jpg"))).toBe(true);
+    const alt = readFileSync(join(dir, "opengraph-image.alt.txt"), "utf8");
+    expect(alt.trim()).toBe(KI_AGENTEN.hero.alt);
   });
 
   it("books the Erstgespräch from hero and close only", () => {
