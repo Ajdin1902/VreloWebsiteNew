@@ -1,0 +1,58 @@
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
+
+import { KI_AGENTEN } from "@/lib/kiAgenten";
+import { portraits } from "@/lib/portraits";
+import { AgentenHero } from "./AgentenHero";
+import { ErgebnisKarten } from "./ErgebnisKarten";
+import { AssistentenRaster } from "./AssistentenRaster";
+import { LetztesWort } from "./LetztesWort";
+import { Abschluss } from "./Abschluss";
+
+const { src } = KI_AGENTEN;
+
+describe("KI-Agenten sections", () => {
+  it("hero: one h1, the 8, the goal and the booking link", () => {
+    const { container } = render(<AgentenHero hero={KI_AGENTEN.hero} titel={KI_AGENTEN.line} src={src} />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(KI_AGENTEN.line);
+    expect(container).toHaveTextContent("8");
+    expect(container).toHaveTextContent(KI_AGENTEN.hero.ziel);
+    expect(container.querySelectorAll("a[href='/kontakt?src=agenten']")).toHaveLength(1);
+  });
+
+  it("ergebnisse: heading and three pictures", () => {
+    render(<ErgebnisKarten ergebnisse={KI_AGENTEN.ergebnisse} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Wenn alles ineinandergreift.");
+    for (const k of KI_AGENTEN.ergebnisse.karten) expect(screen.getByAltText(k.alt)).toBeInTheDocument();
+  });
+
+  it("raster: the eight in order, one job heading and three ticks each, the owner's apart", () => {
+    const { container } = render(<AssistentenRaster assistenten={KI_AGENTEN.assistenten} />);
+    const karten = [...container.querySelectorAll<HTMLElement>("[data-assistent]")];
+    expect(karten.map((k) => k.dataset.assistent)).toEqual(KI_AGENTEN.assistenten.liste.map((a) => a.id));
+    karten.forEach((k, i) => {
+      const a = KI_AGENTEN.assistenten.liste[i];
+      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.job);
+      expect(k.querySelectorAll("[data-haken] li")).toHaveLength(3);
+    });
+    expect([...container.querySelectorAll("[data-oberste]")].map((k) => k.getAttribute("data-assistent"))).toEqual(["inhaber"]);
+  });
+
+  it("letztes wort: the three choices are text, not controls", () => {
+    const { container } = render(<LetztesWort letztesWort={KI_AGENTEN.letztesWort} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Du hast das letzte Wort.");
+    for (const k of ["Jetzt senden", "Später senden", "Ändern"]) expect(container).toHaveTextContent(k);
+    expect(container.querySelector("button")).toBeNull();
+    expect(container.querySelector("a")).toBeNull();
+  });
+
+  it("abschluss: heading, booking link and Ajdin's face", () => {
+    const { container } = render(<Abschluss abschluss={KI_AGENTEN.abschluss} src={src} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Fang mit einem an.");
+    expect(container.querySelector("a[href='/kontakt?src=agenten']")).not.toBeNull();
+    expect(screen.getByAltText(portraits.sitzend.alt)).toBeInTheDocument();
+  });
+});
