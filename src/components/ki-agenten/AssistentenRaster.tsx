@@ -4,7 +4,7 @@ import { FELD, KARTE, KICKER, TITEL } from "./felder";
 
 // The eight, four per row from lg (two from sm, one on a phone), every card in
 // a row as tall as the tallest: robot on its field, kicker, the job as the big
-// word, the quote, three ticks pinned to the bottom. The owner's assistant sits
+// word, three ticks right under it (no self-description, Ajdin 2026-12-01). The owner's assistant sits
 // last in honig, apart from the seven it builds on.
 export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGENTEN)["assistenten"] }) {
   return (
@@ -33,8 +33,7 @@ export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGE
                 <div className="flex flex-1 flex-col p-5">
                   <p className={`${KICKER} ${f.muted}`}>{a.kicker}</p>
                   <h3 className={`mt-2 hyphens-auto break-words text-[1.6rem] ${TITEL}`}>{a.job}</h3>
-                  <p className="mt-3 text-pretty font-bold leading-snug">{a.zitat}</p>
-                  <ul data-haken className="mt-auto pt-5">
+                  <ul data-haken className="mt-4">
                     {a.haken.map((h) => (
                       <li key={h} className={`flex gap-2 border-t py-2 text-sm font-semibold ${f.linie}`}>
                         <span aria-hidden className={`font-extrabold ${f.haken}`}>

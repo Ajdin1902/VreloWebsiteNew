@@ -17,7 +17,6 @@ export type Assistent = {
   id: "marketing" | "vertrieb" | "buchhaltung" | "buero" | "projektdoku" | "kundenservice" | "personal" | "inhaber";
   job: string;
   kicker: string;
-  zitat: string;
   haken: [string, string, string];
   bild: string;
   alt: string;
@@ -101,7 +100,6 @@ export const KI_AGENTEN: {
         id: "marketing",
         job: "Marketing",
         kicker: KICKER,
-        zitat: "„Ich schreibe deine Beiträge und Anzeigen und schaue, was wirklich Anfragen bringt.“",
         haken: ["Beiträge aus fertigen Aufträgen", "Anzeigen jeden Tag geprüft", "Online erst nach deinem Ja"],
         bild: `${BILD}/marketing.webp`,
         alt: alt("Marketing"),
@@ -112,7 +110,6 @@ export const KI_AGENTEN: {
         id: "vertrieb",
         job: "Vertrieb",
         kicker: KICKER,
-        zitat: "„Ich beantworte jede Anfrage in Minuten und kümmere mich um jeden neuen Kunden.“",
         haken: ["Antwort in Minuten", "Termine von selbst gebucht", "Kein Angebot vergessen"],
         bild: `${BILD}/vertrieb.webp`,
         alt: alt("Vertrieb"),
@@ -123,7 +120,6 @@ export const KI_AGENTEN: {
         id: "buchhaltung",
         job: "Buchhaltung",
         kicker: KICKER,
-        zitat: "„Ich kümmere mich um deine Zahlen: Angebote, Rechnungen und Zahlungen.“",
         haken: ["Kein Abtippen mehr", "Zahlungen im Blick", "Belege komplett für den Steuerberater"],
         bild: `${BILD}/buchhaltung.webp`,
         alt: alt("Buchhaltung"),
@@ -134,7 +130,6 @@ export const KI_AGENTEN: {
         id: "buero",
         job: "Büro",
         kicker: KICKER,
-        zitat: "„Ich behalte für alle den Durchblick, auch wenn es stressig wird.“",
         haken: ["Postfach sortiert und verteilt", "Neuer Plan am Krankheitstag", "Auftrag direkt aufs Handy"],
         bild: `${BILD}/buero.webp`,
         alt: alt("das Büro"),
@@ -145,7 +140,6 @@ export const KI_AGENTEN: {
         id: "projektdoku",
         job: "Projektdoku",
         kicker: KICKER,
-        zitat: "„Ich dokumentiere jeden Auftrag sorgfältig, damit nichts verloren geht.“",
         haken: ["Berichte und Fotos per Chat", "Alles am richtigen Auftrag", "Keine Zusatzarbeit geht verloren"],
         bild: `${BILD}/projektdoku.webp`,
         alt: alt("die Projektdoku"),
@@ -156,7 +150,6 @@ export const KI_AGENTEN: {
         id: "kundenservice",
         job: "Kundenservice",
         kicker: KICKER,
-        zitat: "„Ich betreue jeden Kunden, damit er sich von der Unterschrift bis zur Wartung gut aufgehoben fühlt.“",
         haken: ["Willkommen nach der Unterschrift", "Am Vortag: wer kommt wann", "Bewertung und Wartung im Blick"],
         bild: `${BILD}/kundenservice.webp`,
         alt: alt("den Kundenservice"),
@@ -167,7 +160,6 @@ export const KI_AGENTEN: {
         id: "personal",
         job: "Personal",
         kicker: KICKER,
-        zitat: "„Ich begleite jeden im Team vom ersten Tag an, damit er sich aufs Wichtige konzentrieren kann.“",
         haken: ["Bewerbungen sofort bestätigt", "Unterlagen vor dem ersten Tag", "Fristen und Nachweise im Blick"],
         bild: `${BILD}/personal.webp`,
         alt: alt("das Personal"),
@@ -178,7 +170,6 @@ export const KI_AGENTEN: {
         id: "inhaber",
         job: "Für dich",
         kicker: "Dein digitaler Assistent",
-        zitat: "„Mit mir weißt du jederzeit, wo dein Betrieb gerade steht.“",
         haken: ["Morgens Überblick, abends Abschluss", "Alle Freigaben an einem Ort", "Fragen per Sprachnachricht"],
         bild: `${BILD}/inhaber.webp`,
         alt: "Dein digitaler Assistent",

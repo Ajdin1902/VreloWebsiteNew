@@ -34,6 +34,8 @@ describe("KI-Agenten: the eight assistants", () => {
       "Marketing", "Vertrieb", "Buchhaltung", "Büro", "Projektdoku", "Kundenservice", "Personal", "Für dich",
     ]);
     for (const a of liste) expect(a.haken).toHaveLength(3);
+    // Ajdin 2026-12-01: the cards carry no self-description sentence.
+    for (const a of liste) expect(a).not.toHaveProperty("zitat");
     expect(liste.filter((a) => a.oberste).map((a) => a.id)).toEqual(["inhaber"]);
     const inhaber = liste[7];
     expect(inhaber.feld).toBe("honig");

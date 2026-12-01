@@ -37,6 +37,8 @@ describe("KI-Agenten sections", () => {
       const a = KI_AGENTEN.assistenten.liste[i];
       expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.job);
       expect(k.querySelectorAll("[data-haken] li")).toHaveLength(3);
+      // Ajdin 2026-12-01: no self-description sentence on the cards, only the ticks.
+      expect(k.textContent).not.toContain("„");
     });
     expect([...container.querySelectorAll("[data-oberste]")].map((k) => k.getAttribute("data-assistent"))).toEqual(["inhaber"]);
   });

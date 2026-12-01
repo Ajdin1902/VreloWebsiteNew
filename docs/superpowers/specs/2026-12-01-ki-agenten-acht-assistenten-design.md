@@ -106,6 +106,8 @@ Grid: 4 per row from `lg`, 2 from `sm`, 1 on a phone. All cards in a row have th
 └──────────────────┘
 ```
 
+**Change (Ajdin 2026-12-01, after the first localhost look):** the cards drop the quote (the sentence each assistant says about itself); kicker, job and the three ticks only. The quote column below is no longer used.
+
 Order follows a job from the ad to the aftercare, then the team, then the owner (Claude's call):
 
 | # | Big word | Kicker | Quote (PDF) | Ticks (PDF) | Picture (from `cast/frei/`) | Text field |
