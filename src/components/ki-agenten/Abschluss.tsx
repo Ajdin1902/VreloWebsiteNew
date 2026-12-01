@@ -29,7 +29,7 @@ export function Abschluss({ abschluss, src }: { abschluss: (typeof KI_AGENTEN)["
             </div>
           </div>
           <div className="mx-auto mt-12 max-w-4xl pb-8">
-            <Image src={abschluss.reihe} alt={abschluss.reiheAlt} width={2000} height={282} sizes="(min-width: 1024px) 896px, 100vw" className="h-auto w-full" />
+            <Image src={abschluss.reihe} alt={abschluss.reiheAlt} width={2000} height={282} sizes="(min-width: 1024px) 896px, 100vw" className="h-auto w-full rounded-2xl" />
           </div>
         </div>
       </div>
