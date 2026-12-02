@@ -29,7 +29,7 @@ describe("homepage copy", () => {
       HOME.start.heading,
     ]).toEqual([
       "Der Tag geht für Kleinkram drauf.",
-      "Es ist mehr Arbeit vorhanden als Menschen.",
+      "Es ist mehr Arbeit vorhanden als Mitarbeiter.",
       "So fühlt sich Harmonie bei der Arbeit an.",
       "Für jede Abteilung einer.",
       "So läuft es in echten Betrieben.",
@@ -47,9 +47,9 @@ describe("homepage copy", () => {
     );
   });
 
-  it("names what runs on its own right after the OK promise", () => {
+  // Ajdin 2026-12-02: here without the sentence on what runs automatically; the KI-Agenten page keeps it.
+  it("promises the OK and where the data is processed", () => {
     expect(HOME.abteilungen.ok.titel).toBe("Nichts geht ohne dein OK raus.");
-    expect(HOME.abteilungen.ok.text).toMatch(/^Automatisch läuft nur, was du vorher freigegeben hast\./);
     expect(HOME.abteilungen.ok.text).toContain("innerhalb der EU");
   });
 

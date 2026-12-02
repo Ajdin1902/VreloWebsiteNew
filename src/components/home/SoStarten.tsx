@@ -5,9 +5,9 @@ import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 
 const FELDER: Feld[] = ["gletscher", "sonnenlicht", "vrelo-petrol"];
 
-// The first three steps, then the one guarantee (texts only from GARANTIE, UWG §5).
+// The first three steps, then the guarantee.
 export function SoStarten() {
-  const { heading, schritte } = HOME.start;
+  const { heading, schritte, garantie } = HOME.start;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
@@ -28,7 +28,7 @@ export function SoStarten() {
         </ol>
         <div data-karte className={`${KARTE} mt-4 grid gap-6 bg-honig p-7 md:grid-cols-2 md:items-end md:p-10`}>
           <p className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{GARANTIE.titel}</p>
-          <p className="text-pretty">{GARANTIE.text}</p>
+          <p className="text-pretty font-serif text-xl leading-snug text-vrelo-petrol md:text-2xl">{garantie}</p>
         </div>
       </div>
     </section>

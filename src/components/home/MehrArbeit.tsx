@@ -3,17 +3,13 @@ import { KARTE, TITEL } from "@/components/ki-agenten/felder";
 
 // More work than people, with one verified number beside it (source linked).
 export function MehrArbeit() {
-  const { heading, absaetze, zahl, zahlText, quelle } = HOME.mehrArbeit;
+  const { heading, text, zahl, zahlText, quelle } = HOME.mehrArbeit;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto grid max-w-6xl gap-4 px-6 py-8 md:grid-cols-[1fr_20rem]">
-        <div className={`${KARTE} bg-tiefes-wasser p-7 text-papier md:p-10`}>
+        <div className={`${KARTE} flex flex-col justify-between bg-tiefes-wasser p-7 text-papier md:p-10`}>
           <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
-          <div className="mt-8 max-w-xl space-y-4 text-pretty text-lg">
-            {absaetze.map((a) => (
-              <p key={a}>{a}</p>
-            ))}
-          </div>
+          <p className="mt-8 max-w-xl text-pretty text-xl font-semibold leading-snug text-honig md:text-2xl">{text}</p>
         </div>
         <div data-karte className={`${KARTE} flex flex-col justify-end bg-sonnenlicht p-7`}>
           <p className={`text-7xl md:text-8xl ${TITEL}`}>{zahl}</p>

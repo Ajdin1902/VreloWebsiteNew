@@ -3,6 +3,8 @@
 Design, 2026-12-02 (Ajdin + Claude). Status: approved by Ajdin 2026-12-02.
 
 > **Changes after the first look (Ajdin 2026-12-02, they replace the texts below):** no sub line in the hero · „Es ist mehr Arbeit vorhanden als Menschen.“ · „Die laufenden Kosten bleiben im zweistelligen Bereich pro Monat.“ instead of server + KI-Nutzung · no „Betrieb meines Vaters“ and no small line under Mirsad's quote on the homepage (the family tie stays on `/referenzen`) · Alen's quote ends on „Ich muss nicht mehr an alles denken.“ · no guarantee link on the card · one more line for the owner's pain under the first heading: „Jeder braucht etwas von dir. Was liegen bleibt, nimmst du mit nach Hause.“ (Claude's proposal).
+>
+> **Second round (Ajdin 2026-12-02):** „Es ist mehr Arbeit vorhanden als Mitarbeiter.“ with only „Und wenn alle Stellen besetzt sind? …“ below it, in honig · no „Jede Aufgabe für sich …“, no „Dein Team hat den Rücken frei …“, no „Automatisch läuft nur …“ on the homepage · „Zusammen bringen sie dir HARMONIE.“ marked in amber under „Für jede Abteilung einer.“ · guarantee text on the homepage: „Der erste Assistent läuft zwei Wochen nach dem Onboarding. Wenn nicht, …“, in Fraunces and petrol.
 
 ## Intent
 

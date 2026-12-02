@@ -6,12 +6,11 @@ import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 // What it feels like with the assistants, then an owner who lives it.
 // The robots are decoration here; the next section introduces them.
 export function Harmonie() {
-  const { heading, lead, karten, stimme } = HOME.harmonie;
+  const { heading, karten, stimme } = HOME.harmonie;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <h2 className={`max-w-3xl text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
-        <p className="mt-5 text-pretty text-lg md:text-xl">{lead}</p>
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {karten.map((k) => (
             <li key={k.titel} className={`${KARTE} flex flex-col ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>

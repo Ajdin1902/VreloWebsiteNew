@@ -8,11 +8,15 @@ import { WeiterLink } from "./WeiterLink";
 
 // The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
 export function Abteilungen() {
-  const { heading, zeilen, link, ok } = HOME.abteilungen;
+  const { heading, marke, zeilen, link, ok } = HOME.abteilungen;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
+        {/* Marked in amber like a highlighter: amber text on paper would be 2:1. */}
+        <p className="mt-5 text-xl font-bold md:text-2xl">
+          <span className="box-decoration-clone rounded-md bg-amber px-2.5 py-1">{marke}</span>
+        </p>
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {KI_AGENTEN.assistenten.liste.map((a) => {
             const f = FELD[a.feld];

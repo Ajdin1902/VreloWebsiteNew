@@ -83,6 +83,9 @@ describe("homepage", () => {
       expect(within(k).getByText(a.job)).toBeInTheDocument();
       expect(within(k).getByText(HOME.abteilungen.zeilen[a.id])).toBeInTheDocument();
     });
+    const h = screen.getByRole("heading", { level: 2, name: HOME.abteilungen.heading });
+    expect(h.nextElementSibling).toHaveTextContent("Zusammen bringen sie dir HARMONIE.");
+    expect(h.nextElementSibling!.querySelector(".bg-amber")).not.toBeNull();
     expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten");
     expect(within(karte(HOME.abteilungen.ok.titel)).getByText(HOME.abteilungen.ok.text)).toBeInTheDocument();
   });
@@ -98,7 +101,11 @@ describe("homepage", () => {
   it("shows the three steps and the one guarantee", () => {
     render(<Home />);
     for (const s of HOME.start.schritte) expect(screen.getByRole("heading", { level: 3, name: s.titel })).toBeInTheDocument();
-    expect(within(karte(GARANTIE.titel)).getByText(GARANTIE.text)).toBeInTheDocument();
+    expect(
+      within(karte(GARANTIE.titel)).getByText(
+        "Der erste Assistent läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+      ),
+    ).toHaveClass("font-serif");
   });
 
   it("closes with Ajdin's face", () => {

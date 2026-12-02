@@ -3,8 +3,8 @@
 // All homepage copy. Story and order from Ajdin, 2026-12-02:
 // docs/superpowers/specs/2026-12-02-homepage-harmonie-design.md.
 // Rules (tested): the eight help the people who are there, never instead of
-// them; the OK promise names what runs on its own; no price, but the running costs are named.
-// The close comes from KI_AGENTEN.abschluss, the guarantee from GARANTIE.
+// them; no price, but the running costs are named.
+// The close comes from KI_AGENTEN.abschluss, the guarantee's title from GARANTIE.
 import type { Assistent, Feld } from "@/lib/kiAgenten";
 
 export const HOME: {
@@ -13,28 +13,28 @@ export const HOME: {
     titel: string;
     film: { mp4: string; poster: string; beschreibung: string; ton: string; kennzeichnung: string };
   };
-  alltag: { heading: string; lead: string; karten: { von: string; meldung: string; satz: string; feld: Feld }[]; schluss: string };
+  alltag: { heading: string; lead: string; karten: { von: string; meldung: string; satz: string; feld: Feld }[] };
   mehrArbeit: {
     heading: string;
-    absaetze: [string, string];
+    text: string;
     zahl: string;
     zahlText: string;
     quelle: { label: string; href: string };
   };
   harmonie: {
     heading: string;
-    lead: string;
     karten: { titel: string; text: string; assistent: Assistent["id"]; feld: Feld }[];
     stimme: { text: string; name: string; betrieb: string };
   };
   abteilungen: {
     heading: string;
+    marke: string;
     zeilen: Record<Assistent["id"], string>;
     link: string;
     ok: { titel: string; text: string };
   };
   referenzen: { heading: string; link: string };
-  start: { heading: string; schritte: { titel: string; text: string }[] };
+  start: { heading: string; schritte: { titel: string; text: string }[]; garantie: string };
 } = {
   hero: {
     eyebrow: "Digitale Assistenten für deinen Betrieb",
@@ -57,14 +57,10 @@ export const HOME: {
       { von: "Herr Maier", meldung: "Wann kommt der Monteur?", satz: "Den Plan umwerfen, weil jemand krank ist.", feld: "gletscher" },
       { von: "Rechnung offen", meldung: "Zahlung seit 14 Tagen fällig", satz: "Abends Rechnungen schreiben.", feld: "sonnenlicht" },
     ],
-    schluss: "Jede Aufgabe für sich ist klein. Zusammen sind es Stunden.",
   },
   mehrArbeit: {
-    heading: "Es ist mehr Arbeit vorhanden als Menschen.",
-    absaetze: [
-      "Die Stelle im Büro ist ausgeschrieben. Die Arbeit wartet nicht, bis jemand anfängt.",
-      "Und wenn alle Stellen besetzt sind? Solange alles von Hand läuft, bleibt es zu viel.",
-    ],
+    heading: "Es ist mehr Arbeit vorhanden als Mitarbeiter.",
+    text: "Und wenn alle Stellen besetzt sind? Solange alles von Hand läuft, bleibt es zu viel.",
     // Checked 2026-12-02 in the report (December 2025, page 4). The next one is due mid-December 2026.
     zahl: "36 %",
     zahlText: "der Unternehmen können offene Stellen zumindest teilweise nicht besetzen.",
@@ -75,7 +71,6 @@ export const HOME: {
   },
   harmonie: {
     heading: "So fühlt sich Harmonie bei der Arbeit an.",
-    lead: "Dein Team hat den Rücken frei. Du hast abends den Kopf frei.",
     karten: [
       {
         titel: "Immer da.",
@@ -104,6 +99,7 @@ export const HOME: {
   },
   abteilungen: {
     heading: "Für jede Abteilung einer.",
+    marke: "Zusammen bringen sie dir HARMONIE.",
     zeilen: {
       vertrieb: "Kein Angebot bleibt liegen.",
       personal: "Vor dem ersten Tag ist alles bereit.",
@@ -117,7 +113,7 @@ export const HOME: {
     link: "Das übernehmen die acht im Detail",
     ok: {
       titel: "Nichts geht ohne dein OK raus.",
-      text: "Automatisch läuft nur, was du vorher freigegeben hast. Deine Daten verarbeiten die Assistenten innerhalb der EU.",
+      text: "Deine Daten verarbeiten die Assistenten innerhalb der EU.",
     },
   },
   referenzen: { heading: "So läuft es in echten Betrieben.", link: "Beide Projekte im Detail ansehen" },
@@ -128,5 +124,8 @@ export const HOME: {
       { titel: "Fahrplan", text: "Ein bis zwei Werktage später hast du ihn, kostenlos. Er gehört dir, auch ohne mich." },
       { titel: "Dein erster Assistent", text: "Ich baue ihn für deinen Betrieb und richte ihn ein. Du musst nichts lernen." },
     ],
+    // Ajdin's words for the homepage (2026-12-02): the assistant, where GARANTIE.text says „der erste Punkt“ of the list.
+    garantie:
+      "Der erste Assistent läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
   },
 };

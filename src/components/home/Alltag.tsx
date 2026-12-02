@@ -3,7 +3,7 @@ import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 
 // The owner's day: a phone message like the ones in the film, below it the small task.
 export function Alltag() {
-  const { heading, lead, karten, schluss } = HOME.alltag;
+  const { heading, lead, karten } = HOME.alltag;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-4 pt-12 md:pt-16">
@@ -23,7 +23,6 @@ export function Alltag() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-pretty text-lg font-semibold">{schluss}</p>
       </div>
     </section>
   );
