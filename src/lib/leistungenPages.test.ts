@@ -35,15 +35,16 @@ describe("the three Leistungen", () => {
 
   it("stays short", () => {
     expect(woerter(LEISTUNGEN.karten)).toBeLessThanOrEqual(90);
-    expect(PROZESS.aufgaben.liste).toHaveLength(4);
-    for (const a of PROZESS.aufgaben.liste)
-      for (const s of [a.heute, a.dann]) expect(s.split(" ").length, s).toBeLessThanOrEqual(14);
+    // Ajdin 2026-12-02: four before/after cards were too much. One job, what then happens by itself.
+    expect(PROZESS.auftrag.danach).toHaveLength(4);
+    for (const d of PROZESS.auftrag.danach) expect(d.text.split(" ").length, d.text).toBeLessThanOrEqual(7);
   });
 
   // Review with Ajdin 2026-12-02: the pain in the owner's words, not the task.
   it("says what hurts today and who decides what goes out", () => {
-    expect(PROZESS.aufgaben.liste.map((a) => a.heute).join(" ")).toMatch(/Kunde wartet.*Nach der Arbeit.*geht immer unter/);
-    expect(PROZESS.ok).toBe("Du entscheidest, was erst nach deinem OK rausgeht.");
+    expect(PROZESS.auftrag.heute).toContain("abends");
+    // Everything that reaches the customer waits for his OK.
+    expect(PROZESS.auftrag.danach.filter((d) => "ok" in d).map((d) => d.text)).toEqual(["Sie geht an den Kunden.", "Zahlt er nicht, geht eine Erinnerung raus."]);
     expect(LEISTUNGEN.hero.sub).toContain("Nicht sicher, was passt?");
     expect(BETREUUNG.hero.sub).toMatch(/^Dein System läuft auch ohne\./);
   });

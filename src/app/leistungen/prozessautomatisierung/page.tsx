@@ -5,6 +5,7 @@ import { GarantieKarte } from "@/components/referenzen/GarantieKarte";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { KARTE as FORM, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
+import { Reveal } from "@/components/Reveal";
 import { Kopf } from "@/components/leistungen/Kopf";
 import { breadcrumbLd, serviceLd } from "@/lib/jsonld";
 import { KARTE } from "@/lib/karte";
@@ -23,32 +24,46 @@ export const metadata: Metadata = {
   description: PROZESS.meta.description,
 };
 
-// Four tasks by hand and on their own, then one real chain (Ajdin 2026-12-02).
+// One finished job and what follows by itself, then one real chain (Ajdin 2026-12-02).
 export default function ProzessautomatisierungPage() {
-  const { hero, aufgaben, ok, beispiel, eigentum, abschluss } = PROZESS;
+  const { hero, auftrag, beispiel, eigentum, abschluss } = PROZESS;
   return (
     <>
       <Kopf hero={hero} src={CHECK_SRC.leistungProzessautomatisierung} />
 
       <section className="bg-papier text-tiefes-wasser">
         <div className="mx-auto max-w-6xl px-6 py-8 md:py-12">
-          <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{aufgaben.heading}</h2>
-          <div className="mt-6 grid gap-3 sm:gap-4 md:mt-10 md:grid-cols-2">
-            {aufgaben.liste.map((a) => (
-              <article key={a.titel} className={`${FORM} flex flex-col bg-gletscher`}>
-                <div className="flex-1 p-6 md:px-8">
-                  <h3 className={`text-2xl md:text-3xl ${TITEL}`}>{a.titel}</h3>
-                  <p className={`mt-5 ${KICKER} text-vrelo-petrol`}>{aufgaben.heute}</p>
-                  <p className="mt-1 text-pretty text-lg leading-snug">{a.heute}</p>
-                </div>
-                <div className="bg-sonnenlicht p-6 md:px-8">
-                  <p className={`${KICKER} text-ember`}>{aufgaben.dann}</p>
-                  <p className="mt-1 text-pretty text-xl font-bold leading-snug">{a.dann}</p>
-                </div>
-              </article>
-            ))}
+          <h2 className={`max-w-4xl text-balance text-3xl md:text-5xl ${TITEL}`}>{auftrag.heading}</h2>
+          <p className="mt-4 text-pretty text-lg md:text-xl">{auftrag.heute}</p>
+          <div className={`${FORM} mt-6 grid bg-gletscher md:mt-10 md:grid-cols-[2fr_3fr]`}>
+            <div className="flex flex-col justify-center bg-honig p-6 md:p-10">
+              <p className={KICKER}>{auftrag.du}</p>
+              <p className="mt-4 flex items-center gap-4">
+                <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-tiefes-wasser text-3xl font-extrabold text-honig">
+                  ✓
+                </span>
+                <span className={`text-balance text-2xl md:text-3xl ${TITEL} leading-[1.05]`}>{auftrag.ausloeser}</span>
+              </p>
+            </div>
+            <div className="p-6 md:p-10">
+              <p className={`${KICKER} text-vrelo-petrol`}>{auftrag.system}</p>
+              {/* The lines come in one after the other, as if the system worked through them. */}
+              <ul data-danach className="mt-4 space-y-2 md:space-y-3">
+                {auftrag.danach.map((d, i) => (
+                  <Reveal as="li" key={d.text} delayMs={i * 250} className="flex items-start gap-3 rounded-2xl bg-papier p-4 text-lg font-bold leading-snug">
+                    <span aria-hidden className="text-ember">
+                      ✓
+                    </span>
+                    <span className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                      {d.text}
+                      {"ok" in d ? <span className="rounded-full bg-sonnenlicht px-3 py-1 text-sm">{auftrag.ok}</span> : null}
+                    </span>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p className={`${FORM} mt-3 text-balance bg-vrelo-petrol p-6 text-2xl text-papier sm:mt-4 md:p-8 md:text-4xl ${TITEL} !leading-[1.1]`}>{ok}</p>
+          <p className="mt-6 max-w-3xl text-pretty text-lg">{auftrag.auch}</p>
         </div>
       </section>
 

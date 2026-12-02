@@ -18,13 +18,14 @@ describe("/leistungen/prozessautomatisierung", () => {
     expect(metadata.alternates?.canonical).toBe(canonical("/leistungen/prozessautomatisierung"));
   });
 
-  it("shows four tasks by hand and on their own", () => {
-    render(<ProzessautomatisierungPage />);
-    for (const a of PROZESS.aufgaben.liste) {
-      expect(screen.getByRole("heading", { level: 3, name: a.titel })).toBeInTheDocument();
-      expect(screen.getByText(a.heute)).toBeInTheDocument();
-      expect(screen.getByText(a.dann)).toBeInTheDocument();
-    }
+  it("shows one finished job and what then happens by itself", () => {
+    const { container } = render(<ProzessautomatisierungPage />);
+    const { heading, ausloeser, danach, ok } = PROZESS.auftrag;
+    expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
+    expect(screen.getByText(ausloeser)).toBeInTheDocument();
+    const schritte = [...container.querySelectorAll("[data-danach] > li")];
+    expect(schritte.map((s) => s.textContent)).toEqual(danach.map((d) => `✓${d.text}${"ok" in d ? ok : ""}`));
+    expect(container).toHaveTextContent(PROZESS.auftrag.auch);
   });
 
   it("shows Velp's chain with the number Alen approved", () => {
@@ -32,7 +33,6 @@ describe("/leistungen/prozessautomatisierung", () => {
     expect(screen.getByRole("heading", { level: 2, name: velp.titel })).toBeInTheDocument();
     expect([...container.querySelectorAll("ol > li")].map((l) => l.textContent)).toEqual(velp.ablauf!.map((s, i) => `${i + 1}${s.werkzeug}${s.titel}`));
     expect(container).toHaveTextContent(`${velp.zahl!.wert}${velp.zahl!.text}`);
-    expect(container).toHaveTextContent(PROZESS.ok);
     expect(screen.getByRole("link", { name: PROZESS.beispiel.link })).toHaveAttribute("href", "/referenzen#referenz-velp");
   });
 

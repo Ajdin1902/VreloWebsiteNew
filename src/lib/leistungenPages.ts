@@ -68,18 +68,22 @@ export const PROZESS = {
     titel: "Was jedes Mal gleich abläuft, läuft von allein.",
     sub: "In den Programmen, die du schon hast.",
   },
-  aufgaben: {
-    heading: "Das macht bei dir keiner mehr von Hand.",
-    heute: "Heute",
-    dann: "Dann",
-    liste: [
-      { titel: "Angebot", heute: "Der Kunde wartet, weil du erst abends dazu kommst.", dann: "Es entsteht sofort aus den Daten, die schon da sind." },
-      { titel: "Rechnung", heute: "Nach der Arbeit schreiben, nummerieren, ablegen.", dann: "Ein Eintrag genügt. Sie liegt fertig im Kundenordner." },
-      { titel: "Neuer Kunde", heute: "Ordner, Aufgaben, Willkommensmail: Etwas geht immer unter.", dann: "Nach der Unterschrift ist alles angelegt." },
-      { titel: "Daten übertragen", heute: "Dasselbe in drei Programme tippen. Ein Zahlendreher und du suchst.", dann: "Einmal eingetragen, in jedem Programm da." },
+  // One job instead of four before/after cards (Ajdin 2026-12-02). `ok` marks what waits for him.
+  auftrag: {
+    heading: "Du hakst den Auftrag ab. Der Rest passiert von allein.",
+    heute: "Heute sitzt du dafür abends noch am Rechner.",
+    du: "Das machst du",
+    ausloeser: "Auftrag Huber ist fertig.",
+    system: "Das passiert von allein",
+    danach: [
+      { text: "Die Rechnung ist geschrieben." },
+      { text: "Sie liegt im Kundenordner." },
+      { text: "Sie geht an den Kunden.", ok: true },
+      { text: "Zahlt er nicht, geht eine Erinnerung raus.", ok: true },
     ],
+    ok: "nach deinem OK",
+    auch: "Genauso geht es mit Angeboten, neuen Kunden und allem, was du heute doppelt eintippst.",
   },
-  ok: "Du entscheidest, was erst nach deinem OK rausgeht.",
   beispiel: { link: "Velp im Detail ansehen" },
   eigentum: {
     titel: "Alles gehört dir.",

@@ -12,8 +12,9 @@ import { AssistentenRaster } from "@/components/ki-agenten/AssistentenRaster";
 import { LetztesWort } from "@/components/ki-agenten/LetztesWort";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { KI_AGENTEN, KI_AGENTEN_PATH } from "@/lib/kiAgenten";
-import { referenzen } from "@/lib/referenzen";
+import { referenzAnchorId, referenzen } from "@/lib/referenzen";
 import { Beispiel } from "@/components/home/Beispiel";
+import { WeiterLink } from "@/components/home/WeiterLink";
 import { Stimme } from "@/components/referenzen/Stimme";
 import { KARTE } from "@/lib/karte";
 import { breadcrumbLd } from "@/lib/jsonld";
@@ -36,7 +37,11 @@ export default function KiAgentenPage() {
       <Beispiel />
       <div className="bg-papier text-tiefes-wasser">
         <div className="mx-auto max-w-6xl px-6">
-          <Stimme r={mdz} farbe="bg-honig" />
+          {/* Without the family tie here (Ajdin 2026-12-02); the linked case names it. */}
+          <Stimme r={{ ...mdz, familie: undefined }} farbe="bg-honig" />
+          <p className="mt-4">
+            <WeiterLink href={`/referenzen#${referenzAnchorId(mdz.slug)}`}>MDZ im Detail ansehen</WeiterLink>
+          </p>
         </div>
       </div>
       <AssistentenRaster assistenten={k.assistenten} />

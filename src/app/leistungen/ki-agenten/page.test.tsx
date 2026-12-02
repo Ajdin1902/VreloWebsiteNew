@@ -21,12 +21,14 @@ describe("/leistungen/ki-agenten", () => {
     expect(metadata.alternates?.canonical).toBe(canonical(KI_AGENTEN_PATH));
   });
 
-  // Review 2026-12-02: the page had no proof. A real assistant and its owner's words, with the family tie (UWG §5).
+  // Review 2026-12-02: the page had no proof. The family tie is left out here on Ajdin's decision;
+  // the link leads to the case on /referenzen, which names it.
   it("shows a real assistant and Mirsad's words before the eight", () => {
     const { container } = render(<KiAgentenPage />);
     const mdz = referenzen.find((r) => r.slug === "mdz")!;
     const stimme = screen.getByText(mdz.stimme.text);
-    expect(stimme.closest("figure")).toHaveTextContent("Betrieb meines Vaters");
+    expect(stimme.closest("figure")).not.toHaveTextContent("Betrieb meines Vaters");
+    expect(screen.getByRole("link", { name: "MDZ im Detail ansehen" })).toHaveAttribute("href", "/referenzen#referenz-mdz");
     expect(container.querySelector("video")).not.toBeNull();
     const acht = screen.getByRole("heading", { name: KI_AGENTEN.assistenten.heading });
     expect(stimme.compareDocumentPosition(acht) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
