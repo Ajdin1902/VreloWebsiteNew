@@ -13,8 +13,8 @@ export function HomeHero() {
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
         <p className={`${KICKER} text-vrelo-petrol`}>{eyebrow}</p>
-        <div className="mt-4 grid items-end gap-x-10 gap-y-7 lg:grid-cols-[1fr_20rem]">
-          <h1 className={`text-balance text-4xl md:text-6xl lg:text-7xl ${TITEL}`}>{titel}</h1>
+        <div className="mt-4 grid items-end gap-x-8 gap-y-7 lg:grid-cols-[1fr_17rem]">
+          <h1 className={`text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
           <div>
             <p className="text-pretty text-lg">{sub}</p>
             <div className="mt-5">

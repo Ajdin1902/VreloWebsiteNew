@@ -67,7 +67,7 @@ export function FilmPlayer({ film }: { film: (typeof HOME)["hero"]["film"] }) {
           <button
             type="button"
             onClick={starteMitTon}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tiefes-wasser/25 px-5 text-sm font-bold transition-colors hover:bg-gletscher focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2 focus-visible:ring-offset-papier"
+            className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-tiefes-wasser/25 px-4 text-sm font-bold transition-colors hover:bg-gletscher focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2 focus-visible:ring-offset-papier"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M11 5 6 9H3v6h3l5 4z" />

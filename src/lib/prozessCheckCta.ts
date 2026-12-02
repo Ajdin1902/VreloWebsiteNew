@@ -2,7 +2,8 @@
 //
 // The Prozess-Check began as the site's front door (spec 2026-09-26,
 // docs/superpowers/specs/2026-09-26-prozess-check-front-door-design.md).
-// Since 2026-11-11 the front door for every primary CTA is /vorlagen (the
+// Since 2026-12-02 the header and the homepage book the Erstgespräch (kontaktHref).
+// On the other pages the front door since 2026-11-11 is /vorlagen (the
 // Prozess-Check is its first card); each CTA carries its own ?src= slug, which the
 // Prozess-Check page writes into the Cal booking notes and the result e-mail, so each booked
 // call shows the button it came from. Components hold no German.
@@ -46,7 +47,7 @@ export function kontaktHref(src: CheckSrc): string {
   return `/kontakt?src=${src}`;
 }
 
-// Front door since 2026-11-11 (Ajdin): every primary CTA leads to /vorlagen.
+// Front door of the pages not reworked yet (Ajdin 2026-11-11): the primary CTA leads to /vorlagen.
 // Vorlage, Gespräch and Fahrplan are all free; the Prozess-Check is one of the
 // free tools there (spec docs/superpowers/specs/2026-11-11-leistungen-vorlagen-garantie-design.md §3.3).
 export function vorlagenHref(src: CheckSrc): string {
@@ -67,17 +68,12 @@ export function withSrc(href: string, raw: string | null | undefined): string {
 export const VORLAGEN_CTA = {
   label: "Kostenlose Vorlagen ansehen",
   short: "Vorlagen",
-  // No line under the Weg button (2026-11-12: it read as a cut-off sentence; the three steps say it).
-  // Homepage close only: echoes the free path (DerWeg) at the last decision point.
-  closeMicrocopy: "Vorlage, Gespräch und Fahrplan: alles kostenlos.",
 } as const;
 
 export const CHECK_CTA = {
   label: "Prozess-Check starten",
   short: "Prozess-Check",
   microcopy: "Kostenlos, ohne Login. Dein Ergebnis siehst du sofort.",
-  // Homepage close only: echoes the free three-step path (DerWeg) at the last decision point.
-  closeMicrocopy: "Check, Audit und Fahrplan: alles kostenlos.",
   // Label of the Erstgespräch button on /kontakt-first pages.
   directLabel: "Erstgespräch buchen",
   // The header button on a phone, beside the burger.

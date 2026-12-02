@@ -16,6 +16,15 @@ describe("MobileNav", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("takes no focus on page load and gives it back to the trigger after closing", () => {
+    render(<MobileNav />);
+    const trigger = screen.getByRole("button", { name: /menü öffnen/i });
+    expect(trigger).not.toHaveFocus();
+    fireEvent.click(trigger);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(trigger).toHaveFocus();
+  });
+
   it("opens on trigger click and shows the nav links", () => {
     render(<MobileNav />);
     fireEvent.click(screen.getByRole("button", { name: /menü öffnen/i }));

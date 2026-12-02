@@ -27,7 +27,7 @@ export function Referenzen() {
           <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-tiefes-wasser p-7 text-papier md:p-9`}>
             <Kopf r={mdz} farbe="text-honig" />
             <div>
-              <p className={`text-6xl text-honig md:text-7xl ${TITEL}`}>{mdz.kennzahl}</p>
+              <p className={`whitespace-nowrap text-5xl text-honig md:text-7xl ${TITEL}`}>{mdz.kennzahl}</p>
               <p className="mt-2 text-lg font-semibold">{mdz.kennzahlLabel}</p>
             </div>
           </article>

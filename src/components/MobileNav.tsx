@@ -9,7 +9,7 @@ import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 
 // Mobile-only navigation: a burger that opens a full-screen tiefes-wasser drawer.
-// Hidden at md+ (the desktop nav in Header takes over). a11y: aria-expanded,
+// Hidden at lg+ (the desktop nav in Header takes over). a11y: aria-expanded,
 // role=dialog + aria-modal, Esc to close, focus moves in and returns to the
 // trigger, body scroll locked while open. The open transition is motion-safe.
 //
@@ -32,19 +32,16 @@ export function MobileNav() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     panelRef.current?.focus();
+    const trigger = triggerRef.current;
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      trigger?.focus(); // back to the burger after closing, never on page load
     };
   }, [open]);
 
-  // Return focus to the trigger after closing.
-  useEffect(() => {
-    if (!open) triggerRef.current?.focus();
-  }, [open]);
-
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={triggerRef}
         type="button"

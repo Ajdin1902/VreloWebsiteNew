@@ -25,7 +25,7 @@ export function Header() {
           <BrandLockup variant="navy" />
         </Link>
 
-        <ul className="hidden items-center gap-5 md:flex lg:gap-7">
+        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map((l) => {
             if (l.href === "/leistungen") {
               return (
@@ -51,14 +51,14 @@ export function Header() {
           })}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <KontaktButton src={CHECK_SRC.header} />
         </div>
 
-        {/* Mobile: keep conversion one tap away — a compact CTA beside the burger
+        {/* Below lg (seven links do not fit a tablet): keep conversion one tap away — a compact CTA beside the burger
             (the full-label CTA above is desktop-only, the drawer costs two taps).
             Books the Erstgespräch since 2026-12-02; the Vorlagen are in the menu. */}
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <KontaktButton src={CHECK_SRC.header} size="compact" />
           <MobileNav />
         </div>
