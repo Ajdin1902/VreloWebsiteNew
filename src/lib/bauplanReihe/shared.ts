@@ -43,8 +43,14 @@ export const deckblatt = {
   ziel: "Schritt für Schritt zu deinem KI-Betriebssystem.",
 };
 
-// The page's form heading; the close below already says „Kostenlos.“.
-export const formular = { heading: "Hol dir den Bauplan als PDF." };
+// Web page only: what each of the five chapters (wochenplan.tage) holds, in plain words.
+export const inhaltWeb = [
+  "Du kreuzt an, was schon läuft und was nur im Kopf ist.",
+  "Du siehst, was deine Programme schon können.",
+  "Du findest, wo ihr abtippt und nachtelefoniert.",
+  "Deine Kunden und Aufträge bekommen einen festen Platz.",
+  "Eine Aufgabe, die danach von allein läuft, Schritt für Schritt.",
+];
 
 export const abschluss = {
   heading: "Wenn du Fragen hast, melde dich. Kostenlos.",
@@ -55,7 +61,7 @@ export const abschluss = {
   button: "30 Minuten Gespräch vereinbaren",
 };
 
-export function abschlussHref(slug: string, medium: "pdf" | "web"): string {
-  // Not kontaktHref: it only accepts the typed CheckSrc slugs of the front door.
-  return medium === "pdf" ? `https://vrelo-ki.de/kontakt?src=bauplan-${slug}-pdf` : `/kontakt?src=bauplan-${slug}`;
+/** The link in the PDF; the web page books through its own button (src bauplan-<slug>). */
+export function abschlussHref(slug: string): string {
+  return `https://vrelo-ki.de/kontakt?src=bauplan-${slug}-pdf`;
 }

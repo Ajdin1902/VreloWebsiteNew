@@ -34,7 +34,7 @@ export function BauplanPdfForm({ source, code, copy = bauplanPage.pdf }: { sourc
       {/* honeypot */}
       <input type="text" name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
 
-      <label htmlFor="bp-email" className="block text-sm">
+      <label htmlFor="bp-email" className="block font-semibold">
         {label}
       </label>
       <div className="flex flex-wrap gap-3">
@@ -47,12 +47,12 @@ export function BauplanPdfForm({ source, code, copy = bauplanPage.pdf }: { sourc
           autoComplete="email"
           aria-invalid={errorMsg != null}
           aria-describedby={`bp-email-hinweis${errorMsg ? " bp-email-err" : ""}`}
-          className="min-w-[14rem] flex-1 rounded-md border border-faden bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2"
+          className="min-h-12 min-w-[12rem] flex-1 rounded-lg border border-stein bg-white px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2"
         />
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-tiefes-wasser transition-colors hover:bg-honig disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center min-h-12 rounded-lg bg-amber px-5 font-semibold text-tiefes-wasser transition-colors hover:bg-honig disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2"
         >
           {pending ? pendingLabel : button}
         </button>

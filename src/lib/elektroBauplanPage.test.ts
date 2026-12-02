@@ -34,18 +34,16 @@ describe("Elektro /bauplan copy", () => {
   it("asks for nothing but the PDF", () => {
     expect(hits(/Prozess-Check|buchen|Termin|Erstgespräch/)).toEqual([]);
   });
-  it("labels the statistic and answers the objections", () => {
-    expect(elektroBauplanPage.schmerz.satz).toContain("der befragten Handwerksbetriebe");
+  it("answers the objections beside the form", () => {
     expect(elektroBauplanPage.pdf.intro).toContain("Kostenlos");
     expect(elektroBauplanPage.pdf.form.hinweis).toContain("nur diese eine Mail");
   });
   it("says the PDF has seven pages", () => {
     expect(elektroBauplanPage.pdf.intro).toContain("sieben Seiten");
   });
-  it("stays compact: four value points and three comparison rows", () => {
+  it("stays compact: three lines of pain and four value points", () => {
+    expect(elektroBauplanPage.schmerz.zeilen).toHaveLength(3);
     expect(elektroBauplanPage.inhalt.punkte).toHaveLength(4);
-    expect(elektroBauplanPage.loesung.vergleich.reihen).toHaveLength(3);
-    expect(elektroBauplanPage.loesung.flow).toHaveLength(4);
   });
 });
 

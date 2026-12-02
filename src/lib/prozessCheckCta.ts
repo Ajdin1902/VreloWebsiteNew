@@ -30,7 +30,8 @@ export const CHECK_SRC = {
   regensburg: "regensburg",
 } as const;
 
-export type CheckSrc = (typeof CHECK_SRC)[keyof typeof CHECK_SRC];
+/** The buttons' slugs, plus one per Bauplan page. */
+export type CheckSrc = (typeof CHECK_SRC)[keyof typeof CHECK_SRC] | `bauplan-${string}`;
 
 export function checkHref(src: CheckSrc): string {
   return `/prozess-check?src=${src}`;

@@ -65,7 +65,7 @@ export function checkReiheTemplate(n: ReiheNische, html: string = readFileSync(n
   for (const s of verbatim) if (!text.includes(s)) out.push(`missing: ${s}`);
 
   const hrefs = [...live.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => templateText(m[1]));
-  if (!hrefs.includes(abschlussHref(n.slug, "pdf"))) out.push(`close link: no href="${abschlussHref(n.slug, "pdf")}"`);
+  if (!hrefs.includes(abschlussHref(n.slug))) out.push(`close link: no href="${abschlussHref(n.slug)}"`);
   if (n.statistik && !hrefs.includes(n.statistik.href)) out.push(`statistik: no href="${n.statistik.href}"`);
   for (const h of hrefs) {
     const shown = h.replace(/^https?:\/\//, "");

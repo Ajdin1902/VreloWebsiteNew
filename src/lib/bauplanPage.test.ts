@@ -13,11 +13,9 @@ function strings(value: unknown, out: string[] = []): string[] {
 const all = strings(bauplanPage);
 
 describe("/bauplan copy", () => {
-  it("has five stations in the spec order", () => {
-    expect(bauplanPage.stationen.items.map((s) => s.name)).toEqual(["Angebot", "Onboarding", "Skripte", "Texte", "Projektdoku"]);
-  });
-  it("ends on six Merak points", () => {
-    expect(bauplanPage.merak.punkte).toHaveLength(6);
+  it("stays short: six pains, six things inside", () => {
+    expect(bauplanPage.schmerz.punkte).toHaveLength(6);
+    expect(bauplanPage.pdfInhalt.punkte).toHaveLength(6);
   });
   it("follows the house typography in every string", () => {
     expect(all.flatMap((s) => findCopyIssues(s).map((i) => `${i.kind}: ${s}`))).toEqual([]);

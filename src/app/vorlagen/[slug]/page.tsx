@@ -4,6 +4,7 @@
 // secret code, and the request is attributed to ?src= (default "vorlagen").
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BauplanAbschluss } from "@/components/bauplan/BauplanAbschluss";
 import { BauplanPage } from "@/components/bauplan/BauplanPage";
 import { ReiheBauplanPage } from "@/components/bauplan/ReiheBauplanPage";
 import { ElektroBauplanPage } from "@/components/bauplan/ElektroBauplanPage";
@@ -59,7 +60,9 @@ export default async function Page({
       ) : isReiheSlug(v.variant) ? (
         <ReiheBauplanPage data={reiheNischen[v.variant]} form={<BauplanPdfForm source={source} code={token} />} />
       ) : (
-        <BauplanPage data={bauplanPage} form={<BauplanPdfForm source={source} code={token} />} />
+        <BauplanPage data={bauplanPage} form={<BauplanPdfForm source={source} code={token} />}>
+          <BauplanAbschluss src="bauplan-agentur" />
+        </BauplanPage>
       )}
       <JsonLd data={crumbs} />
     </>

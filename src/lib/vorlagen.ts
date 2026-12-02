@@ -1,10 +1,10 @@
 // src/lib/vorlagen.ts
-// Copy + routing data for the public /vorlagen hub (2026-11-06). Each item keeps
-// its own gate: the Haus PDF downloads directly, the Claude-Gehirn stays the
-// ungated gift page, the two Baupläne are sent by e-mail (the request notifies
-// Ajdin). The coded /bauplan/<code> outreach pages stay separate and noindex.
+// Copy + routing data for the public /vorlagen hub. Since 2026-12-02 he picks his
+// trade (Ajdin); the Baupläne are sent by e-mail (the request notifies Ajdin), the
+// Claude-Gehirn stays the ungated gift page. The KI-Betriebssystem card is gone, its
+// PDF stays online. The coded /bauplan/<code> outreach pages stay separate and noindex.
 import type { BauplanVariant } from "@/lib/bauplan";
-import { CHECK_SRC, kontaktHref, questionCountPhrase } from "@/lib/prozessCheckCta";
+import { CHECK_SRC, checkHref, questionCountPhrase } from "@/lib/prozessCheckCta";
 import { QUESTION_COUNT } from "@/lib/prozessCheck";
 
 export const VORLAGEN_PATH = "/vorlagen";
@@ -109,223 +109,53 @@ export const vorlageBauplaene: Record<string, { variant: BauplanVariant; title: 
   },
 };
 
-export const HAUS_PDF = "/vorlagen/vrelo-ki-betriebssystem.pdf";
-
-// Hub groups in page order; a niche group appears once its first Bauplan is live (spec §7: group past six cards).
-export const VORLAGEN_GRUPPEN = [
-  { id: "alle", titel: "Für jeden Betrieb" },
-  { id: "handwerk", titel: "Handwerk" },
-  { id: "gebaeude", titel: "Gebäude und Garten" },
-  { id: "logistik", titel: "Logistik" },
-  { id: "buero", titel: "Büros, Agenturen und Makler" },
-] as const;
-
-export type Vorlage = {
-  id: string;
-  gruppe: (typeof VORLAGEN_GRUPPEN)[number]["id"];
-  titel: string;
-  text: string;
-  umfang: string;
-  link: { text: string; href: string };
-};
-
-export const vorlagenPage: {
+export const VORLAGEN: {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; line: string };
-  items: Vorlage[];
-  /** The free next step under the cards (2026-11-11): Vorlage, then Gespräch, then Fahrplan. */
-  weiter: { text: string; link: { text: string; href: string } };
-  /** Aufwand-Skala under the hero (2026-11-21): left = the visitor does the work, right = Ajdin does. */
-  skala: {
-    titel: string;
-    text: string;
-    links: string;
-    rechts: string;
-    kostenlosMarke: string;
-    stopps: { titel: string; notiz: string; href: string; kostenlos: boolean }[];
-  };
+  hero: { eyebrow: string; titel: string; sub: string };
+  /** The tiles, in reading order: every key of vorlageBauplaene once. Long names carry a soft hyphen for phones. */
+  betriebe: { slug: string; name: string }[];
+  check: { titel: string; text: string; link: { text: string; href: string } };
+  claude: { titel: string; text: string; link: { text: string; href: string } };
+  /** The close, also under every public Bauplan. */
+  abschluss: { heading: string; lead: string };
 } = {
   meta: {
     title: "Kostenlose Vorlagen",
     description:
-      "Kostenlose Vorlagen für Betriebe und Unternehmen: das KI-Betriebssystem auf einer Seite, ein fertiger Prompt für Claude und Baupläne für Handwerk, Gebäude, Garten, Logistik, Büros, Agenturen und Makler.",
+      "Kostenlose Baupläne für Handwerk, Gebäude, Garten, Logistik, Büros, Agenturen und Makler: Du siehst, wo in deinem Betrieb die Zeit verloren geht.",
   },
   hero: {
-    eyebrow: "Kostenlos zum Mitnehmen",
-    title: "Vorlagen",
-    line: "Übersichten, Baupläne und ein Prompt für deinen Betrieb.",
+    eyebrow: "Kostenlose Vorlagen",
+    titel: "Was für einen Betrieb hast du?",
+    sub: "Such dir deinen aus. Du bekommst kostenlos einen Plan per E-Mail. Er zeigt dir, wo bei euch die Zeit verloren geht.",
   },
-  items: [
-    {
-      id: "prozess-check",
-      gruppe: "alle",
-      titel: "Prozess-Check",
-      text: `Fünf Minuten, ${questionCountPhrase(QUESTION_COUNT)}. Du weißt sofort, wo deine Stunden verschwinden. Auf Wunsch bekommst du einen Vorab-Fahrplan als PDF per Mail.`, // COPY: Ajdin approves
-      umfang: "5 Minuten · direkt auf der Seite",
-      link: { text: "Prozess-Check starten", href: "/prozess-check?src=vorlagen" },
-    },
-    {
-      id: "haus",
-      gruppe: "alle",
-      titel: "Dein KI-Betriebssystem",
-      text: "Die 13 Stationen, die jeder Betrieb hat, als Haus auf einer Seite: von der ersten Anfrage bis zur Rechnung. So siehst du, wo du anfangen kannst.",
-      umfang: "1 Seite · PDF, sofort",
-      link: { text: "PDF öffnen", href: HAUS_PDF },
-    },
-    {
-      id: "claude-gehirn",
-      gruppe: "alle",
-      titel: "Das Claude-Gehirn",
-      text: "Ein fertiger Text für die Claude-App: Claude legt ein Gehirn für deinen Betrieb an, lernt aus deinen Unterlagen und hält sein Wissen selbst aktuell.",
-      umfang: "Ein Prompt · direkt auf der Seite",
-      link: { text: "Zum Prompt", href: "/claude-gehirn" },
-    },
-    {
-      id: "agentur-bauplan",
-      gruppe: "buero",
-      titel: "Bauplan für Agenturen",
-      text: "Der Weg eines Kunden durch deine Agentur, vom Angebot bis zur Projektdoku. Mit Bögen zum Ausfüllen, damit du siehst, was davon von allein laufen kann.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/agentur-bauplan` },
-    },
-    {
-      id: "elektro-bauplan",
-      gruppe: "handwerk",
-      titel: "Bauplan für Elektrobetriebe",
-      text: "Mehr Büro als Baustelle? In fünf Stufen zum eigenen Büroassistenten, der Angebote, Rechnungen und Bestellungen vorbereitet.",
-      umfang: "7 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/elektro-bauplan` },
-    },
-    {
-      id: "shk-bauplan",
-      gruppe: "handwerk",
-      titel: "Bauplan für SHK-Betriebe",
-      text: "Vom ersten Anruf bis zur Rechnung: Du siehst, wo ein Auftrag Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/shk-bauplan` },
-    },
-    {
-      id: "dach-bauplan",
-      gruppe: "handwerk",
-      titel: "Bauplan für Dachdecker und Spengler",
-      text: "Von der Schadensmeldung bis zur Rechnung: Du siehst, wo ein Auftrag Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/dach-bauplan` },
-    },
-    {
-      id: "schreiner-bauplan",
-      gruppe: "handwerk",
-      titel: "Bauplan für Schreiner und Zimmerer",
-      text: "Von der Anfrage bis zur Montage: Du siehst, wo ein Auftrag Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/schreiner-bauplan` },
-    },
-    {
-      id: "maler-bauplan",
-      gruppe: "handwerk",
-      titel: "Bauplan für Malerbetriebe",
-      text: "Von der Anfrage bis zur Schlussrechnung: Du siehst, wo ein Auftrag Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/maler-bauplan` },
-    },
-    {
-      id: "fliesen-bauplan",
-      gruppe: "handwerk",
-      titel: "Bauplan für Fliesenleger",
-      text: "Von den ersten Fotos bis zur fertigen Fuge: Du siehst, wo ein Auftrag Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/fliesen-bauplan` },
-    },
-    {
-      id: "galabau-bauplan",
-      gruppe: "gebaeude",
-      titel: "Bauplan für Garten- und Landschaftsbauer",
-      text: "Von der Gartenanfrage bis zur Rechnung: Du siehst, wo ein Auftrag Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/galabau-bauplan` },
-    },
-    {
-      id: "spedition-bauplan",
-      gruppe: "logistik",
-      titel: "Bauplan für Speditionen",
-      text: "Von der Transportanfrage bis zur Rechnung: Du siehst, wo eine Tour Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/spedition-bauplan` },
-    },
-    {
-      id: "kurier-bauplan",
-      gruppe: "logistik",
-      titel: "Bauplan für Kurierdienste",
-      text: "Vom Auftrag am Telefon bis zum Zustellnachweis: Du siehst, wo eine Fahrt Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/kurier-bauplan` },
-    },
-    {
-      id: "umzug-bauplan",
-      gruppe: "logistik",
-      titel: "Bauplan für Umzugsunternehmen",
-      text: "Von der Umzugsanfrage bis zum Festpreis: Du siehst, wo ein Umzug Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/umzug-bauplan` },
-    },
-    {
-      id: "architektur-bauplan",
-      gruppe: "buero",
-      titel: "Bauplan für Architektur- und Ingenieurbüros",
-      text: "Von der Anfrage bis zum Honorarangebot: Du siehst, wo ein Projekt Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/architektur-bauplan` },
-    },
-    {
-      id: "makler-bauplan",
-      gruppe: "buero",
-      titel: "Bauplan für Immobilienmakler",
-      text: "Von den Objektunterlagen bis zum Exposé: Du siehst, wo ein Objekt Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/makler-bauplan` },
-    },
-    {
-      id: "finanzmakler-bauplan",
-      gruppe: "buero",
-      titel: "Bauplan für Finanz- und Versicherungsmakler",
-      text: "Von der Schadenmeldung bis zum Jahresgespräch: Du siehst, wo ein Kunde Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/finanzmakler-bauplan` },
-    },
-    {
-      id: "gebaeudereinigung-bauplan",
-      gruppe: "gebaeude",
-      titel: "Bauplan für Gebäudereiniger",
-      text: "Von der ersten Anfrage bis zur Monatsrechnung: Du siehst, wo ein Objekt Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/gebaeudereinigung-bauplan` },
-    },
-    {
-      id: "hausmeister-bauplan",
-      gruppe: "gebaeude",
-      titel: "Bauplan für Hausmeisterdienste",
-      text: "Vom Auftrag der Hausverwaltung bis zum Leistungsnachweis: Du siehst, wo ein Objekt Zeit frisst. Danach wählst du deine erste Station.",
-      umfang: "8 Seiten · PDF per E-Mail",
-      link: { text: "Zum Bauplan", href: `${VORLAGEN_PATH}/hausmeister-bauplan` },
-    },
+  betriebe: [
+    { slug: "shk-bauplan", name: "Heizung und Sanitär" },
+    { slug: "elektro-bauplan", name: "Elektro" },
+    { slug: "maler-bauplan", name: "Maler" },
+    { slug: "dach-bauplan", name: "Dachdecker und Spengler" },
+    { slug: "schreiner-bauplan", name: "Schreiner und Zimmerer" },
+    { slug: "fliesen-bauplan", name: "Fliesenleger" },
+    { slug: "galabau-bauplan", name: "Garten und Landschaft" },
+    { slug: "gebaeudereinigung-bauplan", name: "Gebäude\u00ADreinigung" },
+    { slug: "hausmeister-bauplan", name: "Hausmeister\u00ADdienst" },
+    { slug: "spedition-bauplan", name: "Spedition" },
+    { slug: "kurier-bauplan", name: "Kurierdienst" },
+    { slug: "umzug-bauplan", name: "Umzug" },
+    { slug: "agentur-bauplan", name: "Agentur" },
+    { slug: "architektur-bauplan", name: "Architekten und Ingenieure" },
+    { slug: "makler-bauplan", name: "Immobilien\u00ADmakler" },
+    { slug: "finanzmakler-bauplan", name: "Versicherung und Finanzen" },
   ],
-  weiter: {
-    text: "Danach: 30 Minuten Gespräch, dann dein Fahrplan. Kostenlos.",
-    link: { text: "Gespräch buchen", href: kontaktHref(CHECK_SRC.vorlagen) },
+  check: {
+    titel: "Dein Betrieb ist nicht dabei?",
+    text: `Mach den Prozess-Check: fünf Minuten, ${questionCountPhrase(QUESTION_COUNT)}. Danach siehst du, wo deine Stunden hingehen.`,
+    link: { text: "Prozess-Check starten", href: checkHref(CHECK_SRC.vorlagen) },
   },
-  skala: {
-    titel: "Wer macht die Arbeit?",
-    text: "Am Anfang machst du es selbst, am Ende übernehme ich. Bis zum Fahrplan ist alles kostenlos.",
-    links: "Du machst es selbst",
-    rechts: "Ich mache es für dich",
-    kostenlosMarke: "kostenlos",
-    stopps: [
-      { titel: "Claude-Gehirn", notiz: "Du richtest es ein und pflegst es", href: "#claude-gehirn", kostenlos: true },
-      { titel: "Baupläne", notiz: "Du baust nach Plan", href: "#gruppe-handwerk", kostenlos: true },
-      { titel: "KI-Betriebssystem", notiz: "Du siehst, wo du anfängst", href: "#haus", kostenlos: true },
-      { titel: "Prozess-Check", notiz: "Du bekommst deine Zahl", href: "#prozess-check", kostenlos: true },
-      { titel: "Gespräch und Fahrplan", notiz: "Ich plane, du entscheidest", href: kontaktHref(CHECK_SRC.vorlagen), kostenlos: true },
-      { titel: "Umsetzung", notiz: "Ich baue es für dich", href: kontaktHref(CHECK_SRC.vorlagen), kostenlos: false },
-    ],
+  claude: {
+    titel: "Du arbeitest mit Claude?",
+    text: "Ein fertiger Text für die Claude-App. Claude lernt damit deinen Betrieb kennen und hält sein Wissen selbst aktuell.",
+    link: { text: "Zum Claude-Gehirn", href: "/claude-gehirn" },
   },
+  abschluss: { heading: "Lieber gleich reden?", lead: "Du erzählst, was jeden Tag liegen bleibt. Danach bekommst du kostenlos deinen Fahrplan." },
 };

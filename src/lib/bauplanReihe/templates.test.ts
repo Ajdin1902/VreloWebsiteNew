@@ -40,8 +40,8 @@ function goodHtml(n = shk): string {
     ...KAPITEL.slice(0, -1).map((t) => `<h2 class="part">${enc(t)}</h2>`),
     `<h2 class="part">${enc(abschluss.heading)}</h2>`,
     ...abschluss.text.map((s) => `<p>${enc(s)}</p>`),
-    `<a href="${abschlussHref(n.slug, "pdf")}">${enc(abschluss.button)}</a>`,
-    `<p>${visible(abschlussHref(n.slug, "pdf"))}</p>`,
+    `<a href="${abschlussHref(n.slug)}">${enc(abschluss.button)}</a>`,
+    `<p>${visible(abschlussHref(n.slug))}</p>`,
   ].join("\n");
   const rest = Array.from({ length: n.pages - 1 }, () => '<section class="page"></section>').join("\n");
   return `<html><body><section class="page first">\n${first}\n</section>\n${rest}\n</body></html>`;
@@ -109,7 +109,7 @@ describe("checkReiheTemplate on fixtures", () => {
     expect(problems(withAfter("Alle 13 Stationen deines Betriebs."))).toEqual([]);
   });
   it("reports a missing close link", () =>
-    expectProblem(goodHtml().replace(`href="${abschlussHref("shk", "pdf")}"`, 'href="https://vrelo-ki.de/kontakt"'), "close link"));
+    expectProblem(goodHtml().replace(`href="${abschlussHref("shk")}"`, 'href="https://vrelo-ki.de/kontakt"'), "close link"));
   it("reports missing statistic parts", () => {
     expectProblem(goodHtml().replace(enc(shk.statistik!.satz), "x"), "missing");
     expectProblem(goodHtml().replace(`href="${enc(shk.statistik!.href)}"`, 'href="https://www.zdh.de"'), "statistik");

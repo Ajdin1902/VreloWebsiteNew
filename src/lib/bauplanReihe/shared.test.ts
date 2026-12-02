@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { LEVELS, abschluss, abschlussHref, deckblatt, levelFor, selbstcheck, wochenplan } from "./shared";
+import { LEVELS, abschluss, abschlussHref, deckblatt, inhaltWeb, levelFor, selbstcheck, wochenplan } from "./shared";
 import { findCopyIssues } from "../ratgeberCopy";
 import { normalizeSource } from "../source";
 
@@ -23,15 +23,14 @@ describe("bauplanReihe shared", () => {
     expect(levelFor({ laeuft: 0, papier: 0, kopf: 0 }, false)).toBe(0);
   });
   it("builds the close links", () => {
-    expect(abschlussHref("shk", "pdf")).toBe("https://vrelo-ki.de/kontakt?src=bauplan-shk-pdf");
-    expect(abschlussHref("shk", "web")).toBe("/kontakt?src=bauplan-shk");
+    expect(abschlussHref("shk")).toBe("https://vrelo-ki.de/kontakt?src=bauplan-shk-pdf");
   });
   it("produces src values that pass normalizeSource", () => {
     expect(normalizeSource("bauplan-shk")).toBe("bauplan-shk");
     expect(normalizeSource("bauplan-shk-pdf")).toBe("bauplan-shk-pdf");
   });
   it("keeps every shared string clean", () => {
-    const all = strings([selbstcheck, abschluss, LEVELS, wochenplan, deckblatt]);
+    const all = strings([selbstcheck, abschluss, LEVELS, wochenplan, deckblatt, inhaltWeb]);
     expect(all.flatMap((s) => findCopyIssues(s).map((i) => ({ s, i })))).toEqual([]);
     expect(all.filter((s) => /€|\bEUR\b|\d\s*(Euro|netto)\b/i.test(s))).toEqual([]);
     expect(all.filter((s) => /Garantie|noch 3|Wochen|Tage/i.test(s))).toEqual([]);

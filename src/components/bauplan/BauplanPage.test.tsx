@@ -3,16 +3,20 @@ import { it, expect } from "vitest";
 import { BauplanPage } from "./BauplanPage";
 import { bauplanPage } from "@/lib/bauplanPage";
 
-it("renders the headline, the five stations and the six Merak points in order", () => {
-  render(<BauplanPage data={bauplanPage} />);
+it("shows the pain, the form and what is inside, in that order", () => {
+  const { container } = render(<BauplanPage data={bauplanPage} form={<div data-testid="slot" />} />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/lebt von deinen Kunden/);
-  const names = screen.getAllByTestId("station-name").map((n) => n.textContent);
-  expect(names).toEqual(["Angebot", "Onboarding", "Skripte", "Texte", "Projektdoku"]);
-  expect(screen.getAllByTestId("merak-punkt")).toHaveLength(6);
-  expect(screen.queryAllByRole("link")).toEqual([]);
+  expect([...container.querySelectorAll("section[id]")].map((s) => s.id)).toEqual(["schmerz", "pdf", "inhalt"]);
+  expect(container.querySelectorAll("#schmerz li")).toHaveLength(6);
+  expect(container.querySelectorAll("#inhalt li")).toHaveLength(6);
+  expect(container.querySelector("#pdf")).toContainElement(screen.getByTestId("slot"));
 });
 
-it("renders a passed form slot inside #pdf", () => {
-  const { container } = render(<BauplanPage data={bauplanPage} form={<div data-testid="slot" />} />);
-  expect(container.querySelector("#pdf")).toContainElement(screen.getByTestId("slot"));
+// The coded page is a gift from an outreach mail: no ask. /vorlagen/agentur-bauplan passes the close as children.
+it("asks for nothing on its own and shows a passed close last", () => {
+  const { container } = render(<BauplanPage data={bauplanPage} />);
+  expect(screen.queryAllByRole("link")).toEqual([]);
+  expect(container).not.toHaveTextContent(/Erstgespräch/);
+  render(<BauplanPage data={bauplanPage}><p>Schluss</p></BauplanPage>);
+  expect(screen.getByText("Schluss")).toBeInTheDocument();
 });
