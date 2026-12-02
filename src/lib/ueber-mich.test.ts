@@ -24,11 +24,6 @@ describe("Über mich copy", () => {
     expect(alles.join(" ")).not.toMatch(/BMW|€|Euro/);
   });
 
-  // The father's business is shown as that, never as a stranger's praise (UWG §5).
-  it("calls the father's business by the family tie", () => {
-    expect(UEBER_MICH.heute.titel).toContain("meines Vaters");
-  });
-
   it("has every clip it shows", () => {
     for (const k of UEBER_MICH.name) {
       for (const f of [`${k.clip}.mp4`, `${k.clip}.webm`, `${k.clip}-poster.jpg`]) {

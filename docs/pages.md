@@ -92,7 +92,7 @@ One list newest first under a `KategorieFilter` row (Alle/Grundlagen/Praxis/Kost
 
 ## /ueber-mich
 
-- **`/ueber-mich` (homepage look, short; Ajdin 2026-12-02):** greeting with the T-shirt photo and the button → what he saw in his old job beside `ERFAHRUNG` (the 160 hours, one source with `/referenzen`) → the sentence he kept hearing → his father's business as today's work, with a link to the case (the business by the family tie, not by name) → `Vrelo` and `Merak` explained (the footer line uses both words) → `Abschluss` with the phone number. Copy `src/lib/ueber-mich.ts`, under 220 words (tested). The degree stands without its subject.
+- **`/ueber-mich` (homepage look, short; Ajdin 2026-12-02):** greeting with the T-shirt photo and the button → what he saw in his old job beside `ERFAHRUNG` (the 160 hours, one source with `/referenzen`) → the sentence he kept hearing → what he builds today (his father's business is only on `/referenzen`: no mention, no link here) → `Vrelo` and `Merak` explained (the footer line uses both words) → `Abschluss` with the phone number. Copy `src/lib/ueber-mich.ts`, under 220 words (tested). The degree stands without its subject.
 
 ## Videos (Über mich; homepage film → Homepage)
 

@@ -13,7 +13,7 @@ import { KARTE } from "@/lib/karte";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { portraits } from "@/lib/portraits";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
-import { ERFAHRUNG, referenzen, referenzAnchorId } from "@/lib/referenzen";
+import { ERFAHRUNG } from "@/lib/referenzen";
 import { canonical } from "@/lib/site";
 import { UEBER_MICH } from "@/lib/ueber-mich";
 
@@ -70,12 +70,7 @@ export default function UeberMichPage() {
           </figure>
           <div className={`${FORM} bg-gletscher p-6 md:p-10 lg:col-span-3 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12`}>
             <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heute.titel}</h2>
-            <div className="mt-5 lg:mt-0">
-              <p className="text-pretty text-lg">{heute.text}</p>
-              <p className="mt-3">
-                <WeiterLink href={`/referenzen#${referenzAnchorId(referenzen[0].slug)}`}>{heute.link}</WeiterLink>
-              </p>
-            </div>
+            <p className="mt-5 text-pretty text-lg lg:mt-0">{heute.text}</p>
           </div>
         </section>
 

@@ -3,7 +3,7 @@
 export const UEBER_MICH: {
   hero: { eyebrow: string; titel: string; text: string; fakten: string };
   frueher: { titel: string; text: string; zitat: string; danach: string };
-  heute: { titel: string; text: string; link: string };
+  heute: { titel: string; text: string };
   /** What the two words mean; the footer uses both. `clip` = the file name in public/video. */
   name: { clip: "quelle" | "merak"; titel: string; text: string; link?: { label: string; href: string } }[];
 } = {
@@ -20,9 +20,8 @@ export const UEBER_MICH: {
     danach: "Immer wenn ich diesen Satz gehört habe, wusste ich: Genau so soll es sein.",
   },
   heute: {
-    titel: "Heute baue ich das für Betriebe wie den meines Vaters.",
-    text: "Er war den ganzen Tag auf den Objekten und saß danach noch zwei Stunden im Büro. Jetzt erledigt er das unterwegs per Sprachnachricht.",
-    link: "So läuft es bei meinem Vater",
+    titel: "Heute baue ich das für Betriebe wie deinen.",
+    text: "Du zeigst mir, was jeden Tag liegen bleibt. Ich baue dir den Assistenten dafür, in den Programmen, die ihr schon nutzt.",
   },
   name: [
     {

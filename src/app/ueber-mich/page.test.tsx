@@ -6,7 +6,7 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 
 import UeberMichPage, { metadata } from "./page";
 import { UEBER_MICH } from "@/lib/ueber-mich";
-import { ERFAHRUNG, referenzen, referenzAnchorId } from "@/lib/referenzen";
+import { ERFAHRUNG } from "@/lib/referenzen";
 import { portraits } from "@/lib/portraits";
 import { KARTE } from "@/lib/karte";
 
@@ -41,9 +41,11 @@ describe("/ueber-mich", () => {
     expect(screen.getByText(ERFAHRUNG.zahl)).toBeInTheDocument();
   });
 
-  it("leads to the father's case and to the Merak article", () => {
-    render(<UeberMichPage />);
-    expect(screen.getByRole("link", { name: UEBER_MICH.heute.link })).toHaveAttribute("href", `/referenzen#${referenzAnchorId(referenzen[0].slug)}`);
+  // Ajdin 2026-12-02: his father's business stays on /referenzen, no mention and no link here.
+  it("leads to the Merak article and not to the cases", () => {
+    const { container } = render(<UeberMichPage />);
+    expect(container.textContent).not.toMatch(/Vater/);
+    expect(container.querySelector('a[href^="/referenzen"]')).toBeNull();
     expect(screen.getByRole("link", { name: "Was heißt eigentlich Merak?" })).toHaveAttribute("href", "/ratgeber/was-heisst-merak");
   });
 
