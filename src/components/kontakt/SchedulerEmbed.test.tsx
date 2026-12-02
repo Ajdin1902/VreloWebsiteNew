@@ -34,10 +34,19 @@ describe("SchedulerEmbed", () => {
     expect(screen.getByRole("button", { name: /Termin anzeigen/i })).toBeInTheDocument();
   });
 
+  it("bare: only the button and the Cal.com note, the page's card says the rest", () => {
+    render(<SchedulerEmbed calLink="ajdin19/vrelo-kennenlernen" bare />);
+    expect(screen.queryByText(/Kennenlern|Lieber direkt/i)).toBeNull();
+    expect(screen.getByRole("button", { name: /Termin anzeigen/i })).toBeInTheDocument();
+    expect(screen.getByText(/wird der Kalender von Cal.com geladen/)).toBeInTheDocument();
+  });
+
   it("mounts the Cal embed only after the user clicks", async () => {
     render(<SchedulerEmbed calLink="ajdin19/vrelo-kennenlernen" />);
     await userEvent.click(screen.getByRole("button", { name: /Termin anzeigen/i }));
     expect(screen.getByTestId("cal-embed")).toBeInTheDocument();
+    // /kontakt widens its card by this attribute.
+    expect(document.querySelector("[data-kalender]")).not.toBeNull();
   });
 
   it("pins the embed to the cal.com origin (the account's host; cal.eu 404s it)", async () => {

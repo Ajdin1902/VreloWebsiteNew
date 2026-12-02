@@ -1,10 +1,8 @@
-// src/app/kontakt/page.tsx
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
-import { CompactHero } from "@/components/CompactHero";
-import { RippleImage } from "@/components/RippleImage";
-import { WaterSection } from "@/components/WaterSection";
 import { JsonLd } from "@/components/JsonLd";
+import { KARTE as FORM, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { ContactForm } from "@/components/kontakt/ContactForm";
 import { CardHeading } from "@/components/kontakt/CardHeading";
 import { SchedulerEmbed } from "@/components/kontakt/SchedulerEmbed";
@@ -13,112 +11,96 @@ import { lightLinkClass } from "@/components/kontakt/onDarkLink";
 import { isContactConfigured, contactTo, calLink } from "@/lib/contact";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { KARTE } from "@/lib/karte";
+import { KONTAKT } from "@/lib/kontakt";
+import { portraits } from "@/lib/portraits";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: canonical("/kontakt") },
   title: "Kontakt",
   description:
-    "Schreib mir, was dich täglich Zeit kostet. Ich melde mich und sage dir ehrlich, ob und wie ich helfen kann.",
+    "Such dir einen Termin aus, ruf an oder schreib mir, was dich täglich Zeit kostet. Ich sage dir ehrlich, ob und wie ich helfen kann.",
 };
 
-// The public address (Impressum + Datenschutz name the same one).
-const KONTAKT_MAIL = "kontakt@vrelo-ki.de";
+const direktLink =
+  "flex min-h-11 w-fit items-center rounded-sm font-bold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol";
 
+// The homepage's look (Ajdin 2026-12-02): booking first, because every call button leads here.
 export default function KontaktPage() {
-  const configured = isContactConfigured();
+  const { eyebrow, titel, text, termin, direkt } = KONTAKT;
   const to = contactTo();
   return (
-    <>
-      {/* Ajdin 2026-11-12: Kontakt opens like the other subpages (compact image
-          hero, no button: the page itself is the contact). The evening ripples keep
-          the dawn pond (kontakt-banner) for the close below. */}
-      <CompactHero
-        eyebrow="Kontakt"
-        title="Lass uns deine Quelle bauen."
-        line="Erzähl mir, was dich täglich Zeit kostet. Ich melde mich persönlich."
-        image="/images/bg-abendwellen.webp"
-      />
+    <div className="bg-papier text-tiefes-wasser">
+      <div className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-24 md:pt-16">
+        <p className={`${KICKER} text-vrelo-petrol`}>{eyebrow}</p>
+        <h1 className={`mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
+        <p className="mt-4 text-pretty text-lg md:text-xl">{text}</p>
 
-      {/* Who answers, the number and where to write, above the form band (Ajdin 2026-11-12). */}
-      <div data-kontakt-zeile className="bg-papier">
-        <p className="mx-auto max-w-6xl px-6 py-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-lg text-tinte sm:gap-x-0">
-          <span className="font-semibold text-tiefes-wasser">Ajdin Dzafic</span>
-          <span aria-hidden className="mx-3 hidden text-stumm sm:inline">·</span>
-          {/* Ajdin 2026-11-12: the number on the site after all (one source: the Karte). */}
-          <a href={`tel:${KARTE.phone.replace(/\s+/g, "")}`} className={`${lightLinkClass} whitespace-nowrap`}>
-            {KARTE.phone}
-          </a>
-          <span aria-hidden className="mx-3 hidden text-stumm sm:inline">·</span>
-          <a href={`mailto:${KONTAKT_MAIL}`} className={lightLinkClass}>
-            {KONTAKT_MAIL}
-          </a>
-        </p>
+        {/* Once the Cal.com calendar is open (data-kalender) it takes the full row and his card moves below. */}
+        <div className="group/k mt-7 grid gap-3 sm:gap-4 md:mt-10 lg:grid-cols-3">
+          <section className={`${FORM} bg-vrelo-petrol p-6 text-papier md:p-10 lg:col-span-2 lg:group-has-[[data-kalender]]/k:col-span-3`}>
+            <p className={`${KICKER} text-honig`}>{termin.kicker}</p>
+            <h2 className={`mt-3 text-balance text-3xl md:text-5xl ${TITEL}`}>{termin.titel}</h2>
+            <ul className="mb-7 mt-5 space-y-3 text-lg leading-snug">
+              {termin.punkte.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-honig" />
+                  <span className="text-pretty">{p}</span>
+                </li>
+              ))}
+            </ul>
+            <Suspense fallback={<SchedulerEmbed calLink={calLink()} bare />}>
+              <SchedulerFromUrl calLink={calLink()} />
+            </Suspense>
+          </section>
+
+          <section className={`${FORM} flex flex-col bg-gletscher sm:flex-row lg:flex-col lg:group-has-[[data-kalender]]/k:col-span-3 lg:group-has-[[data-kalender]]/k:flex-row`}>
+            <Image
+              src={portraits.sitzend.src}
+              alt={portraits.sitzend.alt}
+              width={800}
+              height={1000}
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 240px, 100vw"
+              className="h-60 w-full object-cover object-top sm:h-auto sm:w-60 lg:h-48 lg:w-full lg:group-has-[[data-kalender]]/k:h-auto lg:group-has-[[data-kalender]]/k:w-60"
+            />
+            <div className="p-6 md:p-8">
+              <h2 className={`text-2xl md:text-3xl ${TITEL}`}>{direkt.titel}</h2>
+              <p className="mt-3 text-lg leading-snug">{direkt.text}</p>
+              <a href={`tel:${KARTE.phone.replace(/\s+/g, "")}`} className={`${direktLink} mt-3 whitespace-nowrap text-xl`}>
+                {KARTE.phone}
+              </a>
+              <a href={`mailto:${direkt.mail}`} className={direktLink}>
+                {direkt.mail}
+              </a>
+            </div>
+          </section>
+
+          <section className={`${FORM} relative bg-sonnenlicht p-6 md:p-10 lg:col-span-3`}>
+            {isContactConfigured() ? (
+              <ContactForm />
+            ) : (
+              <>
+                <CardHeading />
+                <p className="mt-6">
+                  {to ? (
+                    <>
+                      Schreib mir direkt:{" "}
+                      <a href={`mailto:${to}`} className={lightLinkClass}>
+                        {to}
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    "Ruf mich an oder schreib mir. Das Formular schalte ich in Kürze frei."
+                  )}
+                </p>
+              </>
+            )}
+          </section>
+        </div>
       </div>
 
-      {/* The water room holds the two ways to reach me: the booking option floats
-          on the water, the amber form card below it is the main writing surface.
-          Since 2026-11-12 on the light shaft, which falls onto the form. */}
-      <WaterSection src="/images/bg-lichtschacht.webp">
-        {/* Ajdin 2026-11-23: no Prozess-Check hint and no „Lieber direkt sprechen?“ here. */}
-        <Suspense fallback={<SchedulerEmbed calLink={calLink()} prompt="" />}>
-          <SchedulerFromUrl calLink={calLink()} />
-        </Suspense>
-
-        <div className="relative mx-auto mt-12 max-w-xl rounded-2xl bg-amber p-8 shadow-deepwater ring-1 ring-honig/60 md:mt-16 md:p-10">
-          {configured ? (
-            <ContactForm />
-          ) : (
-            <>
-              <CardHeading />
-              <div className="mt-6">
-                {to ? (
-                  <p className="text-tinte">
-                    Schreib mir direkt:{" "}
-                    <a href={`mailto:${to}`} className={lightLinkClass}>
-                      {to}
-                    </a>
-                    .
-                  </p>
-                ) : (
-                  <p className="text-tinte">
-                    Ruf mich an oder schreib mir. Das Formular schalte ich in Kürze frei.
-                  </p>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      </WaterSection>
-
-      {/* The ripple image IS the closing section: still image + WebGL canvas fill
-          the band edge to edge, and the two lines sit where the photo hands them
-          contrast — navy on the warm morning sky at the top, papier on the deep
-          water at the bottom. No tint: a scrim over the canvas would dull the
-          ripple. Text is pointer-events-none so the water still answers the
-          cursor through it. No -mt: the water room above is a different tone, and
-          the negative margin would pull the image up over its bottom padding so
-          the gold card butts the seam (the site-wide -mt trap). Symmetric pt/pb
-          inside; the Footer carries no margin, so the image butts it directly. */}
-      <figure className="relative isolate flex min-h-[70vh] flex-col justify-between overflow-hidden bg-papier">
-        <div className="absolute inset-0 -z-10">
-          <RippleImage
-            src="/images/kontakt-banner.webp"
-            alt="Eine ruhige Wasseroberfläche im warmen Morgenlicht; ein erster sanfter Ring breitet sich aus."
-            className="h-full w-full"
-            seedXFraction={0.5}
-            seedYFraction={0.46}
-          />
-        </div>
-        <figcaption className="pointer-events-none mx-auto w-full max-w-6xl px-6 pt-24 text-center font-serif text-2xl italic text-tiefes-wasser md:pt-32 md:text-3xl">
-          Der erste Tropfen genügt.
-        </figcaption>
-        <p className="pointer-events-none mx-auto w-full max-w-6xl px-6 pb-24 text-center font-serif text-2xl italic text-papier md:pb-32 md:text-3xl">
-          Den Rest bringe ich ins Fließen.
-        </p>
-      </figure>
-
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }, { name: "Kontakt", path: "/kontakt" }])} />
-    </>
+    </div>
   );
 }

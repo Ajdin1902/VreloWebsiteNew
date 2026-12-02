@@ -2,38 +2,39 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
-vi.mock("@/components/kontakt/SchedulerEmbed", () => ({
-  SchedulerEmbed: ({ prompt }: { prompt?: string }) => <p>{prompt ?? "Lieber direkt sprechen?"}</p>,
-}));
 vi.mock("@/components/kontakt/ContactForm", () => ({ ContactForm: () => <form aria-label="Kontaktformular" /> }));
-vi.mock("@/components/RippleImage", () => ({ RippleImage: () => null }));
 vi.mock("@/lib/contact", () => ({ isContactConfigured: () => true, contactTo: () => "", calLink: () => "x/y" }));
 
 import KontaktPage from "./page";
+import { KONTAKT } from "@/lib/kontakt";
+import { HOME } from "@/lib/home";
+import { findCopyIssues } from "@/lib/ratgeberCopy";
 
-// Ajdin 2026-11-12: Kontakt opens like the other subpages, names me and the
-// address above the form, and the form sits on its own water image.
+const nach = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+// The homepage's look (Ajdin 2026-12-02). Every call button lands here: booking first, then phone and mail, then the form.
 describe("/kontakt", () => {
-  it("opens with the compact image hero", () => {
-    render(<KontaktPage />);
-    const hero = screen.getByRole("heading", { level: 1, name: "Lass uns deine Quelle bauen." }).closest("section")!;
-    expect(hero.querySelector("img")).not.toBeNull();
-    expect(hero).toHaveTextContent("Erzähl mir, was dich täglich Zeit kostet. Ich melde mich persönlich.");
+  it("puts booking before the phone number and the form", () => {
+    const { container } = render(<KontaktPage />);
+    const h1 = screen.getByRole("heading", { level: 1, name: KONTAKT.titel });
+    const termin = screen.getByRole("button", { name: "Termin anzeigen" });
+    const tel = screen.getByRole("link", { name: "+49 160 8525339" });
+    const form = screen.getByRole("form", { name: "Kontaktformular" });
+    expect(nach(h1, termin) && nach(termin, tel) && nach(tel, form)).toBe(true);
+    expect(container.innerHTML).not.toMatch(/images\/(bg-|kontakt-banner)/);
   });
 
-  it("names me and kontakt@vrelo-ki.de above the form section", () => {
+  it("calls the talk what the button called it and promises the same", () => {
     const { container } = render(<KontaktPage />);
-    const zeile = container.querySelector("[data-kontakt-zeile]")!;
-    expect(zeile).toHaveTextContent("Ajdin Dzafic");
-    const mail = screen.getByRole("link", { name: "kontakt@vrelo-ki.de" });
-    expect(mail).toHaveAttribute("href", "mailto:kontakt@vrelo-ki.de");
-    expect(zeile).toContainElement(mail);
-    // Ajdin 2026-11-12: the phone number too (overturns „no phone number“ from 2026-11-04).
-    const tel = screen.getByRole("link", { name: "+49 160 8525339" });
-    expect(tel).toHaveAttribute("href", "tel:+491608525339");
-    expect(zeile).toContainElement(tel);
-    const formBand = screen.getByRole("form", { name: "Kontaktformular" }).closest("section")!;
-    expect(zeile.compareDocumentPosition(formBand) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText("Erstgespräch")).toBeInTheDocument();
+    expect(KONTAKT.termin.titel).toBe(HOME.hero.zusage);
+    expect(container).not.toHaveTextContent("Kennenlern");
+  });
+
+  it("links the phone number and the public address", () => {
+    render(<KontaktPage />);
+    expect(screen.getByRole("link", { name: "+49 160 8525339" })).toHaveAttribute("href", "tel:+491608525339");
+    expect(screen.getByRole("link", { name: "kontakt@vrelo-ki.de" })).toHaveAttribute("href", "mailto:kontakt@vrelo-ki.de");
   });
 
   // Ajdin 2026-11-23: neither the Prozess-Check hint nor the scheduler's prompt heading.
@@ -43,9 +44,8 @@ describe("/kontakt", () => {
     expect(container).not.toHaveTextContent("Lieber direkt sprechen");
   });
 
-  it("puts the form on the light-shaft image, the form card in front", () => {
-    const formBand = (render(<KontaktPage />), screen.getByRole("form", { name: "Kontaktformular" }).closest("section")!);
-    expect(formBand.querySelector("img")).toHaveAttribute("src", "/images/bg-lichtschacht.webp");
-    expect(screen.getByRole("form", { name: "Kontaktformular" }).parentElement).toHaveClass("bg-amber");
+  it("passes the copy guards", () => {
+    const texte = [KONTAKT.titel, KONTAKT.text, KONTAKT.termin.titel, ...KONTAKT.termin.punkte, KONTAKT.direkt.text];
+    for (const s of texte) expect(findCopyIssues(s), s).toEqual([]);
   });
 });

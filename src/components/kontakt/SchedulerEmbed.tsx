@@ -10,7 +10,7 @@ import Cal from "@calcom/embed-react";
 // The slug itself comes from NEXT_PUBLIC_CAL_LINK.
 const CAL_ORIGIN = "https://cal.com";
 
-// Sits on the petrol water above the form card: on-dark text, amber CTA. Cal's
+// Sits on a petrol surface: on-dark text, amber CTA. Cal's
 // iframe loads only after the click, so there's no third-party request on page
 // load (keeps the Datenschutz story clean).
 export function SchedulerEmbed({
@@ -19,6 +19,7 @@ export function SchedulerEmbed({
   fallbackHref,
   prompt = "Lieber direkt sprechen?",
   notes,
+  bare = false,
 }: {
   calLink: string | undefined;
   /** Where to send the visitor when no scheduler is configured. Defaults to the
@@ -35,6 +36,8 @@ export function SchedulerEmbed({
   /** Prefill for Cal's "notes" booking field, e.g. `Quelle: brief-handwerk` so a
       booking from a letter batch is attributable. Short, allow-listed text only. */
   notes?: string;
+  /** Only button + Cal.com note, left-aligned: the card around it says the rest (/kontakt). */
+  bare?: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -57,17 +60,19 @@ export function SchedulerEmbed({
 
   if (!open) {
     return (
-      <div className="mx-auto max-w-xl text-center">
-        {prompt ? (
+      <div className={bare ? undefined : "mx-auto max-w-xl text-center"}>
+        {prompt && !bare ? (
           <p className="font-serif text-xl text-papier md:text-2xl">{prompt}</p>
         ) : null}
-        <p className={prompt ? "mt-2 text-gletscher" : "text-gletscher"}>
-          Buch dir ein unverbindliches Kennenlern-Gespräch.
-        </p>
+        {bare ? null : (
+          <p className={prompt ? "mt-2 text-gletscher" : "text-gletscher"}>
+            Buch dir ein unverbindliches Kennenlern-Gespräch.
+          </p>
+        )}
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-5 inline-flex items-center justify-center rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-tiefes-wasser transition-colors hover:bg-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-vrelo-petrol focus-visible:ring-amber"
+          className={`${bare ? "min-h-12 px-7 text-base" : "mt-5 px-5 py-2.5 text-sm"} inline-flex items-center justify-center rounded-lg bg-amber font-semibold text-tiefes-wasser transition-colors hover:bg-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-vrelo-petrol focus-visible:ring-amber`}
         >
           Termin anzeigen
         </button>
@@ -79,12 +84,12 @@ export function SchedulerEmbed({
   }
 
   return (
-    <div className="mx-auto min-h-[640px] max-w-2xl overflow-hidden rounded-2xl bg-papier shadow-deepwater">
+    <div data-kalender className={`min-h-[640px] overflow-hidden rounded-2xl ${bare ? "-mx-3 bg-white lg:-mx-6" : "mx-auto max-w-2xl bg-papier shadow-deepwater"}`}>
       <Cal
         calLink={calLink}
         calOrigin={CAL_ORIGIN}
         config={notes ? { theme: "light", notes } : { theme: "light" }}
-        style={{ width: "100%", height: "100%", overflow: "scroll" }}
+        style={{ width: "100%", height: "100%", overflow: bare ? "hidden" : "scroll" }}
       />
     </div>
   );
