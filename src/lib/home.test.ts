@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { HOME } from "./home";
 import { KI_AGENTEN } from "./kiAgenten";
 import { referenzen } from "./referenzen";
+import { faqGroups } from "./faq";
 import { findCopyIssues } from "./ratgeberCopy";
 
 // Spec docs/superpowers/specs/2026-12-02-homepage-harmonie-design.md (Ajdin 2026-12-02).
@@ -30,7 +31,7 @@ describe("homepage copy", () => {
     ]).toEqual([
       "Der Tag geht für Kleinkram drauf.",
       "Es ist mehr Arbeit vorhanden als Mitarbeiter.",
-      "So fühlt sich Harmonie bei der Arbeit an.",
+      "Helfer, die zu deinem Betrieb passen.",
       "Zusammen bringen sie dir HARMONIE.",
       "So läuft es in echten Betrieben.",
       "So fangen wir an.",
@@ -102,6 +103,35 @@ describe("homepage copy", () => {
       if (i) expect(a).toBeGreaterThanOrEqual(u[i - 1][1]);
     });
     expect(u.at(-1)![1]).toBeLessThanOrEqual(60.3);
+  });
+
+  // Ajdin 2026-12-02: Harmonie was not clear and came up twice. It is said once, at the eight, with what it means.
+  it("says what Harmonie means once, where the eight are introduced", () => {
+    expect(HOME.abteilungen.erklaerung).toMatch(/^Harmonie heißt: /);
+    expect(HOME.abteilungen.erklaerung).toContain("Anfangsbuchstaben");
+    expect(strings(HOME.harmonie).join(" ")).not.toMatch(/harmonie/i);
+  });
+
+  // Critique 2026-12-02: each message belongs to the small task under it.
+  it("pairs every phone message with its task", () => {
+    expect(HOME.alltag.karten.map((k) => [k.meldung, k.satz])).toEqual([
+      ["Kannst du das noch ins System eintragen?", "Dieselben Daten zweimal eintippen."],
+      ["Wo ist das Angebot?", "Kunden vertrösten, die auf ein Angebot warten."],
+      ["Bin heute krank.", "Den Plan umwerfen, weil jemand krank ist."],
+      ["Drei Rechnungen sind noch nicht geschrieben.", "Abends Rechnungen schreiben."],
+    ]);
+  });
+
+  // The steps name the offer and the onboarding the guarantee counts from.
+  it("names the fixed price and the onboarding before the build", () => {
+    expect(HOME.start.schritte[2].text).toMatch(/Angebot mit festem Preis.*Onboarding.*nichts lernen/);
+  });
+
+  it("answers four owner questions with the FAQ's own entries and points to the costs", () => {
+    const alle = faqGroups.flatMap((g) => g.entries.map((e) => e.question));
+    expect(HOME.fragen.fragen).toHaveLength(4);
+    for (const f of HOME.fragen.fragen) expect(alle).toContain(f);
+    expect(alle).toContain(HOME.fragen.kostenFrage);
   });
 
   // Ajdin's own wording (2026-12-02).

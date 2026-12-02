@@ -24,7 +24,7 @@ export function CTAButton({
       : tone === "petrol"
         ? "focus-visible:ring-offset-vrelo-petrol"
         : "focus-visible:ring-offset-papier";
-  const base = `group inline-flex items-center justify-center gap-2 rounded-lg ${compact ? "whitespace-nowrap px-3" : "px-5"} py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${offset} focus-visible:ring-amber`;
+  const base = `group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg ${compact ? "whitespace-nowrap px-3" : "px-5"} py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${offset} focus-visible:ring-amber`;
   // inverse = navy fill for warm/light surfaces (e.g. the ClosingCta warm band)
   // where amber would blend; the resting shadow lifts it off the warm bg.
   const styles =

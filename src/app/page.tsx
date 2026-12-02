@@ -12,6 +12,7 @@ import { Beispiel } from "@/components/home/Beispiel";
 import { Referenzen } from "@/components/home/Referenzen";
 import { Ich } from "@/components/home/Ich";
 import { SoStarten } from "@/components/home/SoStarten";
+import { Fragen } from "@/components/home/Fragen";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { JsonLd } from "@/components/JsonLd";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
@@ -38,7 +39,8 @@ export default function Home() {
       <Referenzen />
       <Ich />
       <SoStarten />
-      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.homeClose} />
+      <Fragen />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.homeClose} variant="primary" />
       <JsonLd data={professionalServiceLd()} />
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }])} />
     </>

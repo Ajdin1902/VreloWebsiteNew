@@ -33,6 +33,7 @@ describe("homepage", () => {
       HOME.referenzen.heading,
       HOME.ich.heading,
       HOME.start.heading,
+      HOME.fragen.heading,
       "Fang mit einem an.",
     ]);
     expect(container.querySelectorAll("video")).toHaveLength(1);
@@ -46,6 +47,8 @@ describe("homepage", () => {
       "/kontakt?src=home-close",
     ]);
     expect(container.querySelector('a[href^="/vorlagen"]')).toBeNull();
+    // One colour means „click“: every call button is amber, as in the header.
+    for (const a of screen.getAllByRole("link", { name: "Erstgespräch buchen" })) expect(a).toHaveClass("bg-amber", "min-h-11");
   });
 
   it("keeps a LinkedIn visitor's source on the way to the eight and the references", () => {
@@ -87,6 +90,10 @@ describe("homepage", () => {
     });
     const h = screen.getByRole("heading", { level: 2, name: HOME.abteilungen.heading });
     expect(h.querySelector(".bg-amber")).toHaveTextContent(/^HARMONIE.$/);
+    expect(h.nextElementSibling).toHaveTextContent(HOME.abteilungen.erklaerung);
+    // One card colour and one initial colour, so H-A-R-M-O-N-I-E reads as one word.
+    expect(new Set(karten.map((k) => k.className)).size).toBe(1);
+    expect(new Set(karten.map((k) => k.querySelector("h3 span")!.className)).size).toBe(1);
     expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten");
     expect(within(karte(HOME.abteilungen.ok.titel)).getByText(HOME.abteilungen.ok.text)).toBeInTheDocument();
   });
@@ -128,6 +135,19 @@ describe("homepage", () => {
     const k = screen.getByRole("heading", { level: 2, name: HOME.ich.heading }).closest("section")!;
     expect(within(k).getByAltText(portraits.stehend.alt)).toBeInTheDocument();
     expect(within(k).getByRole("link", { name: HOME.ich.link })).toHaveAttribute("href", "/ueber-mich");
+  });
+
+  // The robots are introduced once, at the eight (and stand in a row at the close).
+  it("shows each robot once in the story", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelectorAll('img[src*="assistenten"]')).toHaveLength(9);
+  });
+
+  it("answers the owner's questions before the close and links the costs", () => {
+    render(<Home />);
+    const s = screen.getByRole("heading", { level: 2, name: HOME.fragen.heading }).closest("section")!;
+    for (const f of HOME.fragen.fragen) expect(within(s).getByText(f)).toBeInTheDocument();
+    expect(within(s).getByRole("link", { name: HOME.fragen.kostenLink })).toHaveAttribute("href", "/faq#was-kostet-eine-automatisierung");
   });
 
   it("closes with Ajdin's face", () => {

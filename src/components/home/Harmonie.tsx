@@ -1,10 +1,7 @@
-import Image from "next/image";
 import { HOME } from "@/lib/home";
-import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 
-// What it feels like with the assistants, then an owner who lives it.
-// The robots are decoration here; the next section introduces them.
+// What the helpers are like, then an owner who lives it. No robots here: the next section introduces them.
 export function Harmonie() {
   const { heading, karten, stimme } = HOME.harmonie;
   return (
@@ -13,20 +10,9 @@ export function Harmonie() {
         <h2 className={`max-w-3xl text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {karten.map((k) => (
-            <li key={k.titel} className={`${KARTE} flex flex-col ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>
-              <div className="flex-1 p-6 md:p-7">
-                <h3 className={`text-balance text-3xl ${TITEL}`}>{k.titel}</h3>
-                <p className="mt-4 text-pretty">{k.text}</p>
-              </div>
-              <div className="relative h-56">
-                <Image
-                  src={KI_AGENTEN.assistenten.liste.find((a) => a.id === k.assistent)!.bild}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 360px, 100vw"
-                  className="object-contain object-bottom px-6"
-                />
-              </div>
+            <li key={k.titel} className={`${KARTE} p-6 md:p-7 ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>
+              <h3 className={`text-balance text-3xl ${TITEL}`}>{k.titel}</h3>
+              <p className="mt-4 text-pretty">{k.text}</p>
             </li>
           ))}
         </ul>

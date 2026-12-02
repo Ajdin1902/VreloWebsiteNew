@@ -8,7 +8,16 @@ import { KARTE, TITEL } from "./felder";
 // PDF page 14 as the page's close: start with one, book the Erstgespräch.
 // Ajdin's face beside the button (the site's rule: a real person at the
 // decision point), the eight in a row below.
-export function Abschluss({ abschluss, src }: { abschluss: (typeof KI_AGENTEN)["abschluss"]; src: CheckSrc }) {
+export function Abschluss({
+  abschluss,
+  src,
+  variant = "inverse",
+}: {
+  abschluss: (typeof KI_AGENTEN)["abschluss"];
+  src: CheckSrc;
+  /** The homepage keeps every call button amber. */
+  variant?: "primary" | "inverse";
+}) {
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-20 pt-12 md:pb-28 md:pt-16">
@@ -16,7 +25,7 @@ export function Abschluss({ abschluss, src }: { abschluss: (typeof KI_AGENTEN)["
           <h2 className={`text-balance text-4xl md:text-7xl ${TITEL}`}>{abschluss.heading}</h2>
           <p className="mx-auto mt-5 max-w-xl text-pretty text-lg">{abschluss.lead}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <KontaktButton src={src} variant="inverse" />
+            <KontaktButton src={src} variant={variant} />
             <div className="flex items-center gap-2">
               <Image
                 src={portraits.sitzend.src}

@@ -8,7 +8,7 @@ import { WeiterLink } from "./WeiterLink";
 
 // The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
 export function Abteilungen() {
-  const { heading, wort, zeilen, link, ok } = HOME.abteilungen;
+  const { heading, wort, erklaerung, zeilen, link, ok } = HOME.abteilungen;
   const [vor, nach] = heading.split(wort);
   return (
     <section className="bg-papier text-tiefes-wasser">
@@ -19,17 +19,18 @@ export function Abteilungen() {
           <span className="inline-block rounded-2xl bg-amber px-[0.2em] pb-[0.06em] leading-none">{wort}</span>
           {nach}
         </h2>
+        <p className="mx-auto mt-6 max-w-2xl text-pretty text-center text-lg font-semibold leading-snug text-vrelo-petrol md:text-xl">{erklaerung}</p>
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {KI_AGENTEN.assistenten.liste.map((a) => {
-            const f = FELD[a.feld];
             return (
-              <li key={a.id} data-assistent={a.id} className={`${KARTE} flex flex-col ${f.bg} ${f.text}`}>
+              // One card colour and one initial colour (not the PDF's per-assistant fields): the initials read as one word.
+              <li key={a.id} data-assistent={a.id} className={`${KARTE} flex flex-col bg-tiefes-wasser text-papier`}>
                 <div className={`relative h-36 sm:h-44 ${FELD[a.bildFeld].bg}`}>
                   <Image src={a.bild} alt={a.alt} fill sizes="(min-width: 1024px) 270px, 50vw" className="object-contain object-bottom px-3 pt-4" />
                 </div>
                 <div className="p-4 sm:p-5">
                   <h3 className={`text-2xl sm:text-3xl ${TITEL}`}>
-                    <span className={f.initiale}>{a.name[0]}</span>
+                    <span className="text-honig">{a.name[0]}</span>
                     {a.name.slice(1)}
                   </h3>
                   <p className="mt-1 text-sm font-bold sm:text-base">{a.job}</p>

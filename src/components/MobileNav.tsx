@@ -49,7 +49,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen(true)}
-        className="flex flex-col gap-[5px] rounded-sm p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-papier focus-visible:ring-vrelo-petrol"
+        className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-sm p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-papier focus-visible:ring-vrelo-petrol"
       >
         <span className="block h-0.5 w-6 bg-tiefes-wasser" />
         <span className="block h-0.5 w-6 bg-tiefes-wasser" />

@@ -33,13 +33,15 @@ export const HOME: {
   };
   harmonie: {
     heading: string;
-    karten: { titel: string; text: string; assistent: Assistent["id"]; feld: Feld }[];
+    karten: { titel: string; text: string; feld: Feld }[];
     stimme: { text: string; name: string; betrieb: string };
   };
   abteilungen: {
     /** Ends on `wort`, which is marked in amber. */
     heading: string;
     wort: string;
+    /** What Harmonie means, said once, right under the heading. */
+    erklaerung: string;
     zeilen: Record<Assistent["id"], string>;
     link: string;
     ok: { titel: string; text: string };
@@ -48,6 +50,8 @@ export const HOME: {
   referenzen: { heading: string; link: string };
   ich: { heading: string; text: string[]; link: string };
   start: { heading: string; schritte: { titel: string; text: string }[]; garantie: string };
+  /** `fragen` and `kostenFrage` are questions of src/lib/faq.ts: the answers come from there. */
+  fragen: { heading: string; fragen: string[]; kostenFrage: string; kostenLink: string };
 } = {
   hero: {
     eyebrow: "Digitale KI-Assistenten für deinen Betrieb",
@@ -85,10 +89,10 @@ export const HOME: {
     heading: "Der Tag geht für Kleinkram drauf.",
     lead: "Jeder braucht etwas von dir. Was liegen bleibt, nimmst du mit nach Hause.",
     karten: [
-      { von: "Aus dem Team", meldung: "Hast du kurz Zeit?", satz: "Dieselben Daten zweimal eintippen.", feld: "gletscher" },
+      { von: "Aus dem Team", meldung: "Kannst du das noch ins System eintragen?", satz: "Dieselben Daten zweimal eintippen.", feld: "gletscher" },
       { von: "Neue E-Mail", meldung: "Wo ist das Angebot?", satz: "Kunden vertrösten, die auf ein Angebot warten.", feld: "sonnenlicht" },
-      { von: "Herr Maier", meldung: "Wann kommt der Monteur?", satz: "Den Plan umwerfen, weil jemand krank ist.", feld: "gletscher" },
-      { von: "Rechnung offen", meldung: "Zahlung seit 14 Tagen fällig", satz: "Abends Rechnungen schreiben.", feld: "sonnenlicht" },
+      { von: "Krankmeldung", meldung: "Bin heute krank.", satz: "Den Plan umwerfen, weil jemand krank ist.", feld: "gletscher" },
+      { von: "Buchhaltung", meldung: "Drei Rechnungen sind noch nicht geschrieben.", satz: "Abends Rechnungen schreiben.", feld: "sonnenlicht" },
     ],
   },
   mehrArbeit: {
@@ -103,24 +107,22 @@ export const HOME: {
     },
   },
   harmonie: {
-    heading: "So fühlt sich Harmonie bei der Arbeit an.",
+    // „Harmonie“ is said once, at the eight (Ajdin 2026-12-02: it was unclear and came up twice).
+    heading: "Helfer, die zu deinem Betrieb passen.",
     karten: [
       {
         titel: "Immer da.",
         text: "Auch abends, am Wochenende und wenn jemand krank ist.",
-        assistent: "kundenservice",
         feld: "vrelo-petrol",
       },
       {
         titel: "Sie arbeiten, wie ihr arbeitet.",
         text: "In euren Programmen, nach euren Abläufen, so wie es dein Team am liebsten hat. Zum Beispiel mit Outlook, HubSpot, DATEV oder Lexware Office.",
-        assistent: "buero",
         feld: "sonnenlicht",
       },
       {
         titel: "Kein zusätzliches Gehalt.",
         text: "Du zahlst einmal den Aufbau. Die laufenden Kosten sind ein Bruchteil der Gehaltskosten.",
-        assistent: "buchhaltung",
         feld: "gletscher",
       },
     ],
@@ -130,6 +132,8 @@ export const HOME: {
   abteilungen: {
     heading: "Zusammen bringen sie dir HARMONIE.",
     wort: "HARMONIE.",
+    erklaerung:
+      "Harmonie heißt: Die Arbeit passt wieder zu den Leuten, die da sind. Acht Assistenten übernehmen je eine Abteilung und arbeiten einander zu. Ihre Anfangsbuchstaben ergeben das Wort.",
     zeilen: {
       vertrieb: "Kein Angebot bleibt liegen.",
       personal: "Vor dem ersten Tag ist alles bereit.",
@@ -173,10 +177,22 @@ export const HOME: {
     schritte: [
       { titel: "Gespräch", text: "30 Minuten, kostenlos. Du erzählst, was jeden Tag liegen bleibt." },
       { titel: "Fahrplan", text: "Ein bis zwei Werktage später hast du ihn, kostenlos. Er gehört dir, auch ohne mich." },
-      { titel: "Dein erster Assistent", text: "Ich baue ihn für deinen Betrieb und richte ihn ein. Du musst nichts lernen." },
+      { titel: "Dein erster Assistent", text: "Du bekommst ein Angebot mit festem Preis. Im Onboarding gibst du mir die Zugänge, dann baue ich ihn für deinen Betrieb. Du musst nichts lernen." },
     ],
     // Ajdin's short form of GARANTIE.text (2026-12-02), same promise: the first result = the first point of the list.
     garantie:
       "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+  },
+  // No price on the homepage: the cost question leads to its FAQ entry.
+  fragen: {
+    heading: "Was Inhaber vorher fragen.",
+    fragen: [
+      "Müssen meine Mitarbeiter etwas Neues lernen?",
+      "Muss ich meine bestehenden Tools wechseln?",
+      "Was passiert mit meinen Daten?",
+      "Wie lange dauert die Umsetzung?",
+    ],
+    kostenFrage: "Was kostet eine Automatisierung?",
+    kostenLink: "Was kostet das? Die Antwort steht in den FAQ",
   },
 };

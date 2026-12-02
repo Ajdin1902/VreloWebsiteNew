@@ -17,7 +17,7 @@ export function HomeHero() {
         <h1 className={`mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
         {/* The button stands on the reading path, with what the call costs and the guarantee beside it. */}
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <KontaktButton src={CHECK_SRC.homeHero} variant="inverse" />
+          <KontaktButton src={CHECK_SRC.homeHero} />
           <p className="text-sm font-semibold leading-snug">
             <span className="block">{zusage}</span>
             <span className="block text-vrelo-petrol">{GARANTIE.titel}</span>
