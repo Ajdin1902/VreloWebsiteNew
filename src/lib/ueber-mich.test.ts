@@ -24,11 +24,9 @@ describe("Über mich copy", () => {
     expect(alles.join(" ")).not.toMatch(/BMW|€|Euro/);
   });
 
-  it("has every clip it shows", () => {
-    for (const k of UEBER_MICH.name) {
-      for (const f of [`${k.clip}.mp4`, `${k.clip}.webm`, `${k.clip}-poster.jpg`]) {
-        expect(existsSync(join(process.cwd(), "public/video", f)), f).toBe(true);
-      }
+  it("has the clip it shows", () => {
+    for (const f of ["quelle.mp4", "quelle.webm", "quelle-poster.jpg"]) {
+      expect(existsSync(join(process.cwd(), "public/video", f)), f).toBe(true);
     }
   });
 });

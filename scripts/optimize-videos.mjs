@@ -16,7 +16,6 @@ mkdirSync(outDir, { recursive: true });
 
 const clips = [
   { src: "Videos/Beginning.mp4", slug: "quelle" },
-  { src: "Videos/End.mp4", slug: "merak" },
 ];
 
 // Cap width at 1280, keep aspect, ensure even height for codecs.

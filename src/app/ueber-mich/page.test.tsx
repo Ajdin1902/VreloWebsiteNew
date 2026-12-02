@@ -7,6 +7,10 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 import UeberMichPage, { metadata } from "./page";
 import { UEBER_MICH } from "@/lib/ueber-mich";
 import { ERFAHRUNG } from "@/lib/referenzen";
+import { faqHref } from "@/lib/faq";
+import { GARANTIE } from "@/lib/garantie";
+import { HOME } from "@/lib/home";
+import { linkedinProfileUrl } from "@/lib/site";
 import { portraits } from "@/lib/portraits";
 import { KARTE } from "@/lib/karte";
 
@@ -18,16 +22,38 @@ afterEach(() => vi.unstubAllGlobals());
 
 // The homepage's look, short (Ajdin 2026-12-02): who he is, what he built, for whom today, what the name means.
 describe("/ueber-mich", () => {
-  it("is the greeting, the story in four headings and the close, nothing else", () => {
+  it("is the greeting, his reason, the promises, the name and the close, nothing else", () => {
     const { container } = render(<UeberMichPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(UEBER_MICH.hero.titel);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
-      UEBER_MICH.frueher.titel,
-      UEBER_MICH.heute.titel,
-      ...UEBER_MICH.name.map((k) => k.titel),
+      UEBER_MICH.warum.titel,
+      ...UEBER_MICH.zusagen.map((z) => z.titel),
+      GARANTIE.titel,
+      UEBER_MICH.name.titel,
       "Fang mit einem an.",
     ]);
     expect(container.innerHTML).not.toMatch(/images\/(bg-|section-texture)/);
+  });
+
+  // The trust round (Ajdin 2026-12-02): a named client, what if he is ill, what if it fails, look him up.
+  it("shows Alen's words with his name and logo, no quote without a name", () => {
+    const { container } = render(<UeberMichPage />);
+    const zitate = container.querySelectorAll("blockquote");
+    expect(zitate).toHaveLength(1);
+    expect(zitate[0]).toHaveTextContent(HOME.harmonie.stimme.text);
+    expect(zitate[0].closest("figure")).toHaveTextContent(/Alen Purisic.*Velp/);
+    expect(screen.getByRole("img", { name: "Velp" })).toBeInTheDocument();
+  });
+
+  it("answers what happens when he is ill and links the guarantee's conditions", () => {
+    const { container } = render(<UeberMichPage />);
+    expect(container.textContent).toMatch(/läuft weiter, auch wenn ich im Urlaub oder krank bin/);
+    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
+  });
+
+  it("links his own LinkedIn profile", () => {
+    render(<UeberMichPage />);
+    expect(screen.getByRole("link", { name: UEBER_MICH.hero.linkedin })).toHaveAttribute("href", linkedinProfileUrl);
   });
 
   it("opens on his real photo and shows him again beside the last button", () => {
