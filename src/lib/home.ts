@@ -42,6 +42,7 @@ export const HOME: {
     wort: string;
     /** What Harmonie means, said once, right under the heading. */
     erklaerung: string;
+    buchstaben: string;
     zeilen: Record<Assistent["id"], string>;
     link: string;
     ok: { titel: string; text: string };
@@ -132,8 +133,8 @@ export const HOME: {
   abteilungen: {
     heading: "Zusammen bringen sie dir HARMONIE.",
     wort: "HARMONIE.",
-    erklaerung:
-      "Harmonie heißt: Die Arbeit passt wieder zu den Leuten, die da sind. Acht Assistenten übernehmen je eine Abteilung und arbeiten einander zu. Ihre Anfangsbuchstaben ergeben das Wort.",
+    erklaerung: "Dein Arbeitsalltag läuft. Dein Kopf ist frei.",
+    buchstaben: "Ihre Anfangsbuchstaben ergeben das Wort.",
     zeilen: {
       vertrieb: "Kein Angebot bleibt liegen.",
       personal: "Vor dem ersten Tag ist alles bereit.",

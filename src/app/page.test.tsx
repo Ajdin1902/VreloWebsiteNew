@@ -91,6 +91,7 @@ describe("homepage", () => {
     const h = screen.getByRole("heading", { level: 2, name: HOME.abteilungen.heading });
     expect(h.querySelector(".bg-amber")).toHaveTextContent(/^HARMONIE.$/);
     expect(h.nextElementSibling).toHaveTextContent(HOME.abteilungen.erklaerung);
+    expect(h.nextElementSibling!.nextElementSibling).toHaveTextContent(HOME.abteilungen.buchstaben);
     // One card colour and one initial colour, so H-A-R-M-O-N-I-E reads as one word.
     expect(new Set(karten.map((k) => k.className)).size).toBe(1);
     expect(new Set(karten.map((k) => k.querySelector("h3 span")!.className)).size).toBe(1);
