@@ -42,14 +42,14 @@ export default function KontaktPage() {
 
       {/* Who answers, the number and where to write, above the form band (Ajdin 2026-11-12). */}
       <div data-kontakt-zeile className="bg-papier">
-        <p className="mx-auto max-w-6xl px-6 py-6 text-center text-lg text-tinte">
+        <p className="mx-auto max-w-6xl px-6 py-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-lg text-tinte sm:gap-x-0">
           <span className="font-semibold text-tiefes-wasser">Ajdin Dzafic</span>
-          <span aria-hidden className="mx-3 text-stumm">·</span>
+          <span aria-hidden className="mx-3 hidden text-stumm sm:inline">·</span>
           {/* Ajdin 2026-11-12: the number on the site after all (one source: the Karte). */}
           <a href={`tel:${KARTE.phone.replace(/\s+/g, "")}`} className={`${lightLinkClass} whitespace-nowrap`}>
             {KARTE.phone}
           </a>
-          <span aria-hidden className="mx-3 text-stumm">·</span>
+          <span aria-hidden className="mx-3 hidden text-stumm sm:inline">·</span>
           <a href={`mailto:${KONTAKT_MAIL}`} className={lightLinkClass}>
             {KONTAKT_MAIL}
           </a>
