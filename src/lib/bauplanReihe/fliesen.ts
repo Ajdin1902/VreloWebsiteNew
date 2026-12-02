@@ -29,6 +29,12 @@ export const fliesen: ReiheNische = {
     linkText: "zdh.de (PDF)",
     href: "https://www.zdh.de/fileadmin/Oeffentlich/Wirschaft_Energie_Umwelt/Themen/Umfragen/Sonderumfragen/2023/Buerokratiebelastung_SU-1/2023_Sonderumfrage_Buerokratie.pdf",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Zum Aufmaß fährst du mit Fotos, Flächen und Baujahr.",
+    text: "Der Kunde schickt alles mit der Anfrage und bucht den Termin selbst. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus.",
+  },
+  programme: ["Ceram", "plancraft", "HERO"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Fliesenleger.pdf",
     readerSubject: "Dein Bauplan für Fliesenleger",

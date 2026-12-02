@@ -23,6 +23,12 @@ export const umzug: ReiheNische = {
   // No primary number fits (12.7 Statistik: the AMÖ line is an estimate with a money amount, the DIHK
   // figure covers the wider Straßengüterverkehr). Spec §5.3: the cover carries a pain block instead.
   statistik: null,
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Zur Besichtigung fährst du nur noch, wenn es nötig ist.",
+    text: "Der Kunde trägt sein Umzugsgut selbst ein, mit Fotos oder per Video. Du schreibst danach das Festpreisangebot.",
+  },
+  programme: ["movingSTAR", "Xlado", "movingpilot"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Umzugsunternehmen.pdf",
     readerSubject: "Dein Bauplan für Umzugsunternehmen",

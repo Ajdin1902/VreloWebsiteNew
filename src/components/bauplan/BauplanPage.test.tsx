@@ -3,12 +3,15 @@ import { it, expect } from "vitest";
 import { BauplanPage } from "./BauplanPage";
 import { bauplanPage } from "@/lib/bauplanPage";
 
-it("shows the pain, the form and what is inside, in that order", () => {
+it("shows the pain, the form and the five stations, in that order", () => {
   const { container } = render(<BauplanPage data={bauplanPage} form={<div data-testid="slot" />} />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/lebt von deinen Kunden/);
   expect([...container.querySelectorAll("section[id]")].map((s) => s.id)).toEqual(["schmerz", "pdf", "inhalt"]);
   expect(container.querySelectorAll("#schmerz li")).toHaveLength(6);
-  expect(container.querySelectorAll("#inhalt li")).toHaveLength(6);
+  // The PDF refers to them: "bei jeder steht, was von allein laufen kann und was bei dir bleibt".
+  const stationen = [...container.querySelectorAll("#inhalt li")];
+  expect(stationen.map((s) => s.querySelector("h3")?.textContent)).toEqual(["Angebot", "Onboarding", "Skripte", "Texte", "Projektdoku"]);
+  for (const s of stationen) expect(s).toHaveTextContent(/Heute.+Mit dem Bauplan.+Bleibt bei dir.+/);
   expect(container.querySelector("#pdf")).toContainElement(screen.getByTestId("slot"));
 });
 

@@ -28,6 +28,12 @@ export const hausmeister: ReiheNische = {
     linkText: "vdiv.de",
     href: "https://vdiv.de/news-details/branchenbarometer-2026-wirtschaftlich-auf-wachstumskurs-personell-am-limit",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Keine Verwaltung ruft mehr an, um zu fragen, ob es erledigt ist.",
+    text: "Dein Mitarbeiter schickt vom Objekt ein Foto und „erledigt“. Die Verwaltung bekommt daraus ihren Bericht als PDF.",
+  },
+  programme: ["iPM-Cloud", "hausmeisterapp", "wowflow"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Hausmeisterdienste.pdf",
     readerSubject: "Dein Bauplan für Hausmeisterdienste",

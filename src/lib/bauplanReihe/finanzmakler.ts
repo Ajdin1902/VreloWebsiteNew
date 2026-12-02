@@ -31,6 +31,12 @@ export const finanzmakler: ReiheNische = {
     linkText: "afw-verband.de",
     href: "https://afw-verband.de/presse/ki-nutzung-in-der-finanzberatung-erst-rund-jeder-vierte-vermittler-arbeitet-taeglich-mit-ki/",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Kein Kunde ruft mehr an, um nach seinem Schaden zu fragen.",
+    text: "Schäden bei Sach, Haftpflicht und Kfz meldet er über ein Formular und bekommt sofort eine Bestätigung. Danach erfährt er jeden neuen Stand von allein.",
+  },
+  programme: ["AMEISE", "Smart Admin", "Professional works"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Finanz-Versicherungsmakler.pdf",
     readerSubject: "Dein Bauplan für Finanz- und Versicherungsmakler",

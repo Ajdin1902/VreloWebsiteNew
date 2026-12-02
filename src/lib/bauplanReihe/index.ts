@@ -27,6 +27,10 @@ export type ReiheNische = {
   auftragsweg: { schritt: string; verlust?: string }[];
   // Primary source only; null when the niche has none (spec §5.3).
   statistik: { zahl: string; satz: string; quelle: string; linkText: string; href: string } | null;
+  /** Web page only: what is different once the PDF's first task runs, from its own pages 6 and 7. */
+  ersteAufgabe: { titel: string; text: string };
+  /** Web page only: three programs the PDF's tools table explains. */
+  programme: [string, string, string];
   mail: { attachmentName: string; readerSubject: string; readerClose: string; internalPrefix: string };
   pdfPath: string;
   template: string;

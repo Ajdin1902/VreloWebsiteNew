@@ -3,6 +3,7 @@
 // ?src= travels on to the next page (WeiterLink). All copy: src/lib/vorlagen.ts.
 import type { Metadata } from "next";
 import { BauplanAbschluss } from "@/components/bauplan/BauplanAbschluss";
+import { CHECK_KNOPF } from "@/components/bauplan/BauplanCheck";
 import { WeiterLink } from "@/components/home/WeiterLink";
 import { KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
@@ -19,8 +20,6 @@ export const metadata: Metadata = {
 
 const kachel =
   "flex h-full min-h-16 items-center rounded-2xl bg-gletscher px-4 py-3 font-bold leading-tight transition-colors hover:bg-tiefes-wasser hover:text-papier focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2 focus-visible:ring-offset-papier md:min-h-24 md:px-5 lg:text-xl";
-const knopf =
-  "inline-flex min-h-11 items-center rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-tiefes-wasser transition-colors hover:bg-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser";
 
 export default function VorlagenPage() {
   const { hero, betriebe, check, claude } = VORLAGEN;
@@ -49,7 +48,7 @@ export default function VorlagenPage() {
                 <p className="mt-4 max-w-xl text-pretty text-lg">{check.text}</p>
               </div>
               <p>
-                <WeiterLink href={check.link.href} className={knopf}>
+                <WeiterLink href={check.link.href} className={CHECK_KNOPF}>
                   {check.link.text}
                 </WeiterLink>
               </p>

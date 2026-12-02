@@ -45,6 +45,13 @@ describe("submitBauplanRequest", () => {
     expect(send.mock.calls[0][0].attachments[0].filename).toBe("Vrelo-Bauplan-Agenturen.pdf");
     expect(send.mock.calls[1][0].subject).toBe("Bauplan angefordert: a@b.de");
   });
+  it("tells a reader from a public page how to reach Ajdin, one from a coded page not", async () => {
+    send.mockResolvedValue({ error: null });
+    await submitBauplanRequest(idle, fd({ renderedAt: "0", email: "a@b.de", code: "vorlage-agentur" }));
+    await submitBauplanRequest(idle, fd({ renderedAt: "0", email: "a@b.de", code: "agentur-7k3m" }));
+    expect(send.mock.calls[0][0].text).toContain("Antworte einfach auf diese Mail");
+    expect(send.mock.calls[2][0].text).not.toContain("Antworte");
+  });
   it("attaches the PDF bytes as content (not a path) and sets replyTo", async () => {
     send.mockResolvedValue({ error: null });
     await submitBauplanRequest(idle, fd({ renderedAt: "0", email: "a@b.de", code: "agentur-7k3m" }));

@@ -28,6 +28,12 @@ export const spedition: ReiheNische = {
     linkText: "balm.bund.de (PDF)",
     href: "https://www.balm.bund.de/SharedDocs/Downloads/DE/Marktbeobachtung/Sonderberichte/Online-Erhebung_eFTI.pdf?__blob=publicationFile&v=2",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Die Rechnung geht am Tag der Ablieferung raus.",
+    text: "Dein Fahrer fotografiert den Beleg noch an der Rampe. Er liegt sofort beim Auftrag und der Rechnungsentwurf wartet auf dich.",
+  },
+  programme: ["WinSped", "CarLo", "Logistiqo"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Speditionen.pdf",
     readerSubject: "Dein Bauplan für Speditionen",

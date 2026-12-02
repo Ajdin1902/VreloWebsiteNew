@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { submitBauplanRequest, type BauplanEmailState } from "@/app/bauplan/actions";
 import { bauplanPage } from "@/lib/bauplanPage";
@@ -10,7 +10,18 @@ const initial: BauplanEmailState = { status: "idle" };
 export type PdfFormCopy = { label: string; button: string; pending: string; hinweis: string; success: string };
 
 // The copy defaults to the Agentur page; the Elektro page passes its own.
-export function BauplanPdfForm({ source, code, copy = bauplanPage.pdf }: { source?: string; code: string; copy?: PdfFormCopy }) {
+export function BauplanPdfForm({
+  source,
+  code,
+  copy = bauplanPage.pdf,
+  danach,
+}: {
+  source?: string;
+  code: string;
+  copy?: PdfFormCopy;
+  /** Shown under the success line: his next step. The coded pages pass none. */
+  danach?: ReactNode;
+}) {
   const [state, formAction, pending] = useActionState(submitBauplanRequest, initial);
   const [renderedAt] = useState(() => Date.now());
   const { label, button, pending: pendingLabel, hinweis, success } = copy;
@@ -20,9 +31,12 @@ export function BauplanPdfForm({ source, code, copy = bauplanPage.pdf }: { sourc
 
   if (state.status === "ok") {
     return (
-      <p role="status" className="text-tiefes-wasser">
-        {success}
-      </p>
+      <>
+        <p role="status" className="text-lg font-bold text-tiefes-wasser">
+          {success}
+        </p>
+        {danach}
+      </>
     );
   }
 

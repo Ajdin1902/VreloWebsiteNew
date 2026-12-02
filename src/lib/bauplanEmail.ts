@@ -1,9 +1,11 @@
 // src/lib/bauplanEmail.ts
 // Decision logic for the unlisted Bauplan page: the reader gets the PDF
-// (attached and linked), Ajdin gets a short notification. No CTA, no ask.
+// (attached and linked), Ajdin gets a short notification. No CTA. A request from a public
+// /vorlagen page also says that he can just reply (Ajdin 2026-12-02), the coded outreach pages don't.
 import { EMAIL_RE, isHoneypotTripped, isTooFast } from "./contact";
 import { sourceLabel } from "./source";
 import type { BauplanVariant } from "./bauplan";
+import { KARTE } from "./karte";
 import { reiheNischen, type ReiheSlug } from "./bauplanReihe";
 
 // Rendered by `npm run bauplan:pdf`; every re-render gets a new hash, so update this line with it.
@@ -57,7 +59,7 @@ export function bauplanAttachmentName(v: BauplanVariant): string {
   return MAIL[v].attachmentName;
 }
 
-export type BauplanFields = { email: string; honeypot: string; renderedAt: number; source?: string };
+export type BauplanFields = { email: string; honeypot: string; renderedAt: number; source?: string; /** From a public /vorlagen page. */ oeffentlich?: boolean };
 
 export type BauplanDecision =
   | { action: "drop" }
@@ -75,8 +77,9 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function buildReaderEmail(email: string, pdfUrl: string, m: VariantMail) {
+function buildReaderEmail(email: string, pdfUrl: string, m: VariantMail, oeffentlich = false) {
   const subject = m.readerSubject;
+  const hilfe = oeffentlich ? `Du hängst irgendwo? Antworte einfach auf diese Mail oder ruf mich an: ${KARTE.phone}` : undefined;
 
   const html = `<!doctype html>
 <html lang="de">
@@ -84,13 +87,14 @@ function buildReaderEmail(email: string, pdfUrl: string, m: VariantMail) {
     <div style="max-width:480px;margin:0 auto;font-size:15px;line-height:1.6">
       <p style="margin:0 0 14px">Hallo,</p>
       <p style="margin:0 0 14px">${m.readerLead} <a href="${escapeHtml(pdfUrl)}" style="color:#1b5063">${escapeHtml(pdfUrl)}</a></p>
-      <p style="margin:0 0 14px">${m.readerClose}</p>
+      <p style="margin:0 0 14px">${m.readerClose}</p>${hilfe ? `
+      <p style="margin:0 0 14px">${hilfe}</p>` : ""}
       <p style="margin:0">Ajdin Dzafic</p>
     </div>
   </body>
 </html>`;
 
-  const text = ["Hallo,", "", m.readerLead, pdfUrl, "", m.readerClose, "", "Ajdin Dzafic"].join("\n");
+  const text = ["Hallo,", "", m.readerLead, pdfUrl, "", m.readerClose, ...(hilfe ? ["", hilfe] : []), "", "Ajdin Dzafic"].join("\n");
   return { to: email, subject, html, text, pdfUrl };
 }
 
@@ -125,7 +129,7 @@ export function evaluateBauplanRequest(
   if (!EMAIL_RE.test(email)) return { action: "invalid", error: "Bitte gib eine gültige E-Mail-Adresse an." };
   return {
     action: "send",
-    readerEmail: buildReaderEmail(email, pdfUrl, MAIL[variant]),
+    readerEmail: buildReaderEmail(email, pdfUrl, MAIL[variant], f.oeffentlich),
     internalEmail: buildInternalEmail(email, f.source, now, MAIL[variant]),
   };
 }

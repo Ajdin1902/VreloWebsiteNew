@@ -29,6 +29,12 @@ export const dach: ReiheNische = {
     linkText: "zdh.de (PDF)",
     href: "https://www.zdh.de/fileadmin/Oeffentlich/Wirschaft_Energie_Umwelt/Themen/Umfragen/Sonderumfragen/2023/Buerokratiebelastung_SU-1/2023_Sonderumfrage_Buerokratie.pdf",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Zu jedem Schaden hast du Fotos, bevor du losfährst.",
+    text: "Der Kunde meldet den Schaden mit Fotos und Adresse. Kommt Wasser rein, hast du es sofort auf dem Handy. Alles andere bekommt einen Termin.",
+  },
+  programme: ["Casa Dach", "MF Dach", "HERO"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Dachdecker-Spengler.pdf",
     readerSubject: "Dein Bauplan für Dachdecker und Spengler",

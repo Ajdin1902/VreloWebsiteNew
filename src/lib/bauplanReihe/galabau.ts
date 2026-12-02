@@ -29,6 +29,12 @@ export const galabau: ReiheNische = {
     linkText: "kofa.de (PDF)",
     href: "https://www.kofa.de/media/Publikationen/KOFA_Kompakt/KOFA_Kompakt_06-2026_Gartenbau.pdf",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Jede Anfrage hat eine Antwort, auch wenn du draußen bist.",
+    text: "Der Kunde schickt seinen Wunsch und Fotos vom Garten. Du siehst alles auf dem Handy und schlägst ihm einen Termin vor.",
+  },
+  programme: ["DATAflor BUSINESS", "galawork", "plancraft"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Garten-Landschaftsbau.pdf",
     readerSubject: "Dein Bauplan für Garten- und Landschaftsbauer",

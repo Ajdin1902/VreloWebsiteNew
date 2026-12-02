@@ -109,6 +109,8 @@ export const vorlageBauplaene: Record<string, { variant: BauplanVariant; title: 
   },
 };
 
+const CHECK_SATZ = `den Prozess-Check: fünf Minuten, ${questionCountPhrase(QUESTION_COUNT)}. Danach schicke ich dir deinen eigenen Plan. Darin steht, wo ich bei dir anfangen würde.`;
+
 export const VORLAGEN: {
   meta: { title: string; description: string };
   hero: { eyebrow: string; titel: string; sub: string };
@@ -116,6 +118,11 @@ export const VORLAGEN: {
   betriebe: { slug: string; name: string }[];
   check: { titel: string; text: string; link: { text: string; href: string } };
   claude: { titel: string; text: string; link: { text: string; href: string } };
+  /** The same offer under every public Bauplan of eight pages; its link carries the Bauplan's src. */
+  checkBauplan: { titel: string; text: string };
+  /** In place of the form once he has sent it, and in his mail. Public pages only, the coded ones ask for nothing. */
+  danach: { titel: string; text: string };
+  danachElektro: { titel: string; text: string };
   /** The close, also under every public Bauplan. */
   abschluss: { heading: string; lead: string };
 } = {
@@ -148,8 +155,8 @@ export const VORLAGEN: {
     { slug: "finanzmakler-bauplan", name: "Versicherung und Finanzen" },
   ],
   check: {
-    titel: "Dein Betrieb ist nicht dabei?",
-    text: `Mach den Prozess-Check: fünf Minuten, ${questionCountPhrase(QUESTION_COUNT)}. Danach siehst du, wo deine Stunden hingehen.`,
+    titel: "Keine Zeit oder nicht dabei?",
+    text: `Dann mach ${CHECK_SATZ}`,
     link: { text: "Prozess-Check starten", href: checkHref(CHECK_SRC.vorlagen) },
   },
   claude: {
@@ -157,5 +164,8 @@ export const VORLAGEN: {
     text: "Ein fertiger Text für die Claude-App. Claude lernt damit deinen Betrieb kennen und hält sein Wissen selbst aktuell.",
     link: { text: "Zum Claude-Gehirn", href: "/claude-gehirn" },
   },
+  checkBauplan: { titel: "Keine Zeit für acht Seiten?", text: `Mach ${CHECK_SATZ}` },
+  danach: { titel: "Keine Zeit zum Ausfüllen?", text: "Dann machen wir es zusammen in 30 Minuten." },
+  danachElektro: { titel: "Keine Zeit zum Selbstbauen?", text: "Dann sprechen wir 30 Minuten und du sagst mir, was dein Assistent können soll." },
   abschluss: { heading: "Lieber gleich reden?", lead: "Du erzählst, was jeden Tag liegen bleibt. Danach bekommst du kostenlos deinen Fahrplan." },
 };

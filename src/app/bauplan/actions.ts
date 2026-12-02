@@ -7,7 +7,7 @@ import { isContactConfigured, contactFrom, contactTo, resendKey } from "@/lib/co
 import { evaluateBauplanRequest, bauplanAttachmentName, bauplanPdfPath } from "@/lib/bauplanEmail";
 import { normalizeSource } from "@/lib/source";
 import { siteUrl } from "@/lib/site";
-import { bauplanFormVariant } from "@/lib/bauplan";
+import { bauplanFormVariant, isBauplanCode } from "@/lib/bauplan";
 
 export type BauplanEmailState =
   | { status: "idle" }
@@ -52,6 +52,7 @@ export async function submitBauplanRequest(
       honeypot: get("website"),
       renderedAt: Number(get("renderedAt")) || 0,
       source: normalizeSource(get("src")),
+      oeffentlich: !isBauplanCode(get("code")),
     },
     Date.now(),
     pdfUrl,

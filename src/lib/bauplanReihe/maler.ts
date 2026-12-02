@@ -28,6 +28,12 @@ export const maler: ReiheNische = {
     linkText: "farbe.de (PDF)",
     href: "https://www.farbe.de/fileadmin/Bundesverband_Farbe/Bundesverband/Mitarbeiter/Naser/2026-05-04_Konjunkturbefragung_2026.pdf",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Vor jeder Besichtigung kennst du Räume, Untergrund und Baujahr.",
+    text: "Der Kunde beantwortet die Fragen schon bei der Anfrage und schickt Fotos mit. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus.",
+  },
+  programme: ["WinWorker", "plancraft", "Chroma"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Malerbetriebe.pdf",
     readerSubject: "Dein Bauplan für Malerbetriebe",

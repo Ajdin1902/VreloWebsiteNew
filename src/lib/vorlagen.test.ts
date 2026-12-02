@@ -39,9 +39,13 @@ describe("vorlagen copy", () => {
     expect(VORLAGEN.hero.sub).toContain("per E-Mail");
   });
 
-  it("sends everyone else to the Prozess-Check with its real length", () => {
-    expect(VORLAGEN.check.text).toContain("fünf Minuten");
-    expect(VORLAGEN.check.text).toContain(questionCountPhrase(QUESTION_COUNT));
+  // Ajdin 2026-12-02: for everyone, and it says that he gets his own plan.
+  it("offers the Prozess-Check with its real length and what comes out of it", () => {
+    for (const { text } of [VORLAGEN.check, VORLAGEN.checkBauplan]) {
+      expect(text).toContain("fünf Minuten");
+      expect(text).toContain(questionCountPhrase(QUESTION_COUNT));
+      expect(text).toContain("deinen eigenen Plan");
+    }
     expect(VORLAGEN.check.link.href).toBe("/prozess-check?src=vorlagen");
   });
 

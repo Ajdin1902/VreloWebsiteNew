@@ -16,6 +16,14 @@ it("renders the mail field, the hinweis and the Datenschutz link, and shows the 
   expect(await screen.findByRole("status")).toHaveTextContent(/unterwegs/);
 });
 
+it("shows his next step only after sending, and only where one is passed", async () => {
+  const { unmount } = render(<BauplanPdfForm code="c1" danach={<p>Keine Zeit zum Ausfüllen?</p>} />);
+  expect(screen.queryByText("Keine Zeit zum Ausfüllen?")).toBeNull();
+  fireEvent.submit(screen.getByRole("button", { name: "Bauplan zuschicken" }).closest("form")!);
+  expect(await screen.findByText("Keine Zeit zum Ausfüllen?")).toBeInTheDocument();
+  unmount();
+});
+
 it("carries a normalised src and drops junk (the page passes normalizeSource output)", () => {
   expect(normalizeSource("AG01")).toBe("ag01");
   expect(normalizeSource("<script>")).toBeUndefined();

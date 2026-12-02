@@ -5,6 +5,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BauplanAbschluss } from "@/components/bauplan/BauplanAbschluss";
+import { BauplanCheck } from "@/components/bauplan/BauplanCheck";
+import { BauplanDanach } from "@/components/bauplan/BauplanDanach";
 import { BauplanPage } from "@/components/bauplan/BauplanPage";
 import { ReiheBauplanPage } from "@/components/bauplan/ReiheBauplanPage";
 import { ElektroBauplanPage } from "@/components/bauplan/ElektroBauplanPage";
@@ -17,7 +19,7 @@ import { isReiheSlug, reiheNischen } from "@/lib/bauplanReihe";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { canonical } from "@/lib/site";
 import { normalizeSource } from "@/lib/source";
-import { VORLAGEN_PATH, vorlageBauplaene } from "@/lib/vorlagen";
+import { VORLAGEN, VORLAGEN_PATH, vorlageBauplaene } from "@/lib/vorlagen";
 
 export const dynamicParams = false;
 
@@ -45,6 +47,9 @@ export default async function Page({
   const { src } = await searchParams;
   const source = normalizeSource(src) ?? "vorlagen";
   const token = VORLAGE_TOKEN[v.variant];
+  const danach = (
+    <BauplanDanach copy={v.variant === "elektro" ? VORLAGEN.danachElektro : VORLAGEN.danach} src={`bauplan-${v.variant}`} />
+  );
   const crumbs = breadcrumbLd([
     { name: "Start", path: "/" },
     { name: "Vorlagen", path: VORLAGEN_PATH },
@@ -55,12 +60,13 @@ export default async function Page({
       {v.variant === "elektro" ? (
         <ElektroBauplanPage
           data={elektroBauplanPage}
-          form={<BauplanPdfForm source={source} code={token} copy={elektroBauplanPage.pdf.form} />}
+          form={<BauplanPdfForm source={source} code={token} copy={elektroBauplanPage.pdf.form} danach={danach} />}
         />
       ) : isReiheSlug(v.variant) ? (
-        <ReiheBauplanPage data={reiheNischen[v.variant]} form={<BauplanPdfForm source={source} code={token} />} />
+        <ReiheBauplanPage data={reiheNischen[v.variant]} form={<BauplanPdfForm source={source} code={token} danach={danach} />} />
       ) : (
-        <BauplanPage data={bauplanPage} form={<BauplanPdfForm source={source} code={token} />}>
+        <BauplanPage data={bauplanPage} form={<BauplanPdfForm source={source} code={token} danach={danach} />}>
+          <BauplanCheck src="bauplan-agentur" />
           <BauplanAbschluss src="bauplan-agentur" />
         </BauplanPage>
       )}

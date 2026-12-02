@@ -15,7 +15,22 @@ export function ElektroBauplanPage({ data, form }: { data: typeof elektroBauplan
       weg={{ heading: "So läuft es heute", liste: schmerz.zeilen.map((schritt) => ({ schritt })) }}
       formular={{ heading: "Hol dir den Bauplan.", text: pdf.intro }}
       form={form}
-      inhalt={{ heading: loesung.heading, text: loesung.sub, punkte: inhalt.punkte.map((text) => ({ text })) }}
+      inhalt={{
+        heading: loesung.heading,
+        text: loesung.sub,
+        teile: (
+          <ul className="grid gap-2 md:grid-cols-2 md:gap-3">
+            {inhalt.punkte.map((text) => (
+              <li key={text} className="flex gap-4 rounded-2xl bg-sonnenlicht p-4 md:p-5">
+                <span aria-hidden className="w-6 shrink-0 font-extrabold text-ember">
+                  ✓
+                </span>
+                <span className="text-pretty leading-snug">{text}</span>
+              </li>
+            ))}
+          </ul>
+        ),
+      }}
     >
       <section id="angebot" className="mx-auto max-w-6xl px-6 pb-16 pt-4 md:pb-24">
         <div className={`${KARTE} bg-tiefes-wasser p-6 text-papier md:p-10`}>

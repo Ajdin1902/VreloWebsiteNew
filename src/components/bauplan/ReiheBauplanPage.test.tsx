@@ -5,7 +5,7 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 
 import { ReiheBauplanPage } from "./ReiheBauplanPage";
 import { reiheNischen } from "@/lib/bauplanReihe";
-import { deckblatt, inhaltWeb, wochenplan } from "@/lib/bauplanReihe/shared";
+import { web } from "@/lib/bauplanReihe/shared";
 
 const shk = reiheNischen.shk;
 
@@ -15,10 +15,10 @@ describe("ReiheBauplanPage", () => {
     const { container } = render(<ReiheBauplanPage data={shk} form={<div data-testid="slot" />} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`${shk.schmerz}.`);
     expect(screen.getByText(shk.kicker)).toBeInTheDocument();
-    expect([...container.querySelectorAll("section[id]")].map((s) => s.id)).toEqual(["schmerz", "pdf", "inhalt"]);
+    expect([...container.querySelectorAll("section[id]")].map((s) => s.id)).toEqual(["schmerz", "pdf", "inhalt", "prozess-check"]);
     expect(container.querySelector("#pdf")).toContainElement(screen.getByTestId("slot"));
     expect(container.querySelector("#pdf")).toHaveTextContent("Kostenlos, 8 Seiten. Ich schicke ihn dir per E-Mail.");
-    expect(screen.getByText(deckblatt.kreisSatz)).toBeInTheDocument();
+    expect(screen.getByText(web.wegSatz)).toBeInTheDocument();
   });
 
   it("announces each circled verb as a loss, and only where one exists", () => {
@@ -32,16 +32,23 @@ describe("ReiheBauplanPage", () => {
     expect(shk.auftragsweg.some((s) => !s.verlust)).toBe(true);
   });
 
-  it("says in plain words what the five chapters hold", () => {
-    const { container } = render(<ReiheBauplanPage data={shk} />);
-    expect(inhaltWeb).toHaveLength(wochenplan.tage.length);
+  // Ajdin 2026-12-02: the five chapter names said nothing and were the same on 14 pages.
+  it.each(Object.values(reiheNischen))("shows what $slug gets: the first task, its programs, the list", (n) => {
+    const { container } = render(<ReiheBauplanPage data={n} />);
     const inhalt = container.querySelector("#inhalt")!;
-    wochenplan.tage.forEach((t, i) => {
-      expect(inhalt).toHaveTextContent(t);
-      expect(inhalt).toHaveTextContent(inhaltWeb[i]);
-    });
-    expect(inhalt).toHaveTextContent(wochenplan.schluss);
+    expect(inhalt.querySelectorAll("h3")).toHaveLength(3);
+    expect(inhalt.querySelector("[data-aufgabe] h3")).toHaveTextContent(n.ersteAufgabe.titel);
+    expect(inhalt).toHaveTextContent(n.ersteAufgabe.text);
+    for (const p of n.programme) expect(inhalt).toHaveTextContent(p);
+    expect(inhalt).toHaveTextContent(web.liste.titel);
     expect(container).not.toHaveTextContent("KI-Betriebssystem");
+  });
+
+  it("offers the Prozess-Check to whoever has no time for the PDF", () => {
+    render(<ReiheBauplanPage data={shk} />);
+    expect(screen.getByRole("heading", { level: 2, name: "Keine Zeit für acht Seiten?" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Prozess-Check starten" })).toHaveAttribute("href", "/prozess-check?src=bauplan-shk");
+    for (const n of Object.values(reiheNischen)) expect(n.pages, n.slug).toBe(8);
   });
 
   it("books the Erstgespräch with the Bauplan's own src", () => {

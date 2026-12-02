@@ -19,7 +19,7 @@ export function BauplanSeite({
   weg: { heading: string; liste: { schritt: string; verlust?: string }[]; satz?: string };
   formular: { heading: string; text: string };
   form?: ReactNode;
-  inhalt: { heading: string; text?: string; punkte: { titel?: string; text: string }[]; schluss?: string };
+  inhalt: { heading: string; text?: string; teile: ReactNode; schluss?: string };
   children?: ReactNode;
 }) {
   return (
@@ -58,20 +58,7 @@ export function BauplanSeite({
         <section id="inhalt" className="mt-10 md:mt-16">
           <h2 className={`max-w-4xl text-balance text-3xl md:text-5xl ${TITEL}`}>{inhalt.heading}</h2>
           {inhalt.text ? <p className="mt-4 max-w-2xl text-pretty text-lg">{inhalt.text}</p> : null}
-          <ol className={`mt-6 grid gap-2 md:mt-8 md:gap-3 ${inhalt.punkte.length === 5 ? "lg:grid-cols-5" : "md:grid-cols-2"}`}>
-            {inhalt.punkte.map((p, i) => (
-              <li key={p.text} className={`flex gap-4 rounded-2xl bg-sonnenlicht p-4 md:p-5 ${p.titel ? "lg:flex-col lg:gap-3" : ""}`}>
-                {/* Chapters are numbered, a plain list of contents gets ticks. */}
-                <span aria-hidden className={`w-6 shrink-0 text-ember ${p.titel ? `text-3xl ${TITEL}` : "font-extrabold"}`}>
-                  {p.titel ? i + 1 : "✓"}
-                </span>
-                <span className="min-w-0">
-                  {p.titel ? <span className="mb-1 block text-lg font-bold leading-snug">{p.titel}</span> : null}
-                  <span className="block text-pretty leading-snug">{p.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-6 md:mt-8">{inhalt.teile}</div>
           {inhalt.schluss ? <p className="mt-5 text-pretty text-lg font-bold">{inhalt.schluss}</p> : null}
         </section>
       </div>

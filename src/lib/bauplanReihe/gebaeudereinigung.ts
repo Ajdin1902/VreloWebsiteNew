@@ -27,6 +27,12 @@ export const gebaeudereinigung: ReiheNische = {
     linkText: "die-gebaeudedienstleister.de (PDF)",
     href: "https://www.die-gebaeudedienstleister.de/wp-content/uploads/2025/10/251028_Herbst-Konjunkturumfrage_2025.pdf",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Jede Anfrage hat eine Antwort, bevor du zurückrufst.",
+    text: "Der Kunde fragt über deine Webseite an und bucht die Besichtigung selbst. Du weißt, wie groß das Objekt ist und wie oft geputzt wird, bevor du losfährst.",
+  },
+  programme: ["fortytools", "Profacilo", "Blink"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Gebaeudereiniger.pdf",
     readerSubject: "Dein Bauplan für Gebäudereiniger",

@@ -29,6 +29,12 @@ export const schreiner: ReiheNische = {
     linkText: "zdh.de (PDF)",
     href: "https://www.zdh.de/fileadmin/Oeffentlich/Wirschaft_Energie_Umwelt/Themen/Umfragen/Sonderumfragen/2023/Buerokratiebelastung_SU-1/2023_Sonderumfrage_Buerokratie.pdf",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Zum Aufmaß fährst du mit Fotos und groben Maßen.",
+    text: "Der Kunde schickt beides mit der Anfrage und bucht den Termin selbst. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus.",
+  },
+  programme: ["Forma", "Casa Zimmerer", "Craftnote"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Schreiner-Zimmerer.pdf",
     readerSubject: "Dein Bauplan für Schreiner und Zimmerer",

@@ -21,6 +21,12 @@ export const kurier: ReiheNische = {
   // None (decided): the only primary number, the KEP market share in 11.7, describes the
   // parcel networks, not the reader. The cover carries a pain block instead (spec §5.3).
   statistik: null,
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Kein Fahrer ruft mehr an, weil der Empfänger fehlt.",
+    text: "Jeder Auftrag kommt vollständig rein und geht aufs Handy des Fahrers. Ist die Sendung da, bekommt dein Kunde den Nachweis per Mail.",
+  },
+  programme: ["eCourier", "Logistiqo", "xRouten"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Kurierdienste.pdf",
     readerSubject: "Dein Bauplan für Kurierdienste",

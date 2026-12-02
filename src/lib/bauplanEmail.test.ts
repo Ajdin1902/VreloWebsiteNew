@@ -36,6 +36,25 @@ describe("evaluateBauplanRequest", () => {
   });
 });
 
+// Ajdin 2026-12-02: public requests get a way to reach him, the outreach gift stays without any ask.
+describe("the way to reach Ajdin", () => {
+  const mail = (oeffentlich?: boolean) => {
+    const d = evaluateBauplanRequest({ ...base, oeffentlich }, 10_000, PDF, "shk");
+    if (d.action !== "send") throw new Error(d.action);
+    return d.readerEmail;
+  };
+  it("stands in the mail of a public page, in text and html", () => {
+    for (const s of [mail(true).text, mail(true).html]) {
+      expect(s).toContain("Du hängst irgendwo? Antworte einfach auf diese Mail oder ruf mich an: +49 160 8525339");
+    }
+    expect(findCopyIssues(mail(true).text)).toEqual([]);
+    expect(mail(true).text).not.toMatch(/Erstgespräch|Prozess-Check|buchen/i);
+  });
+  it("is missing for the coded pages", () => {
+    for (const s of [mail().text, mail(false).html]) expect(s).not.toMatch(/Antworte|ruf mich an/);
+  });
+});
+
 describe("BAUPLAN_PDF_PATH", () => {
   it("points at the rendered PDF under public/", () => {
     expect(existsSync(join(process.cwd(), "public", BAUPLAN_PDF_PATH))).toBe(true);

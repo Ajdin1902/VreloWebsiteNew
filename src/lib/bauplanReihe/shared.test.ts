@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { LEVELS, abschluss, abschlussHref, deckblatt, inhaltWeb, levelFor, selbstcheck, wochenplan } from "./shared";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { reiheNischen } from "./index";
+import { LEVELS, abschluss, abschlussHref, deckblatt, levelFor, selbstcheck, web, wochenplan } from "./shared";
 import { findCopyIssues } from "../ratgeberCopy";
 import { normalizeSource } from "../source";
 
@@ -30,7 +33,7 @@ describe("bauplanReihe shared", () => {
     expect(normalizeSource("bauplan-shk-pdf")).toBe("bauplan-shk-pdf");
   });
   it("keeps every shared string clean", () => {
-    const all = strings([selbstcheck, abschluss, LEVELS, wochenplan, deckblatt, inhaltWeb]);
+    const all = strings([selbstcheck, abschluss, LEVELS, wochenplan, deckblatt, web]);
     expect(all.flatMap((s) => findCopyIssues(s).map((i) => ({ s, i })))).toEqual([]);
     expect(all.filter((s) => /€|\bEUR\b|\d\s*(Euro|netto)\b/i.test(s))).toEqual([]);
     expect(all.filter((s) => /Garantie|noch 3|Wochen|Tage/i.test(s))).toEqual([]);
@@ -40,5 +43,20 @@ describe("bauplanReihe shared", () => {
   });
   it("names five levels in ladder order", () => {
     expect(LEVELS.map((l) => l.name)).toEqual(["Im Kopf", "Verstreut", "Erste Station läuft", "Ein Ort", "Haus steht"]);
+  });
+});
+
+// What the web page promises has to stand in the PDF it sends.
+describe("web copy of each trade", () => {
+  it.each(Object.values(reiheNischen))("$slug: clean, short, programs from its own PDF", (n) => {
+    const { titel, text } = n.ersteAufgabe;
+    expect([titel, text, web.programme.text(n.programme)].flatMap((s) => findCopyIssues(s))).toEqual([]);
+    expect(titel.split(" ").length).toBeLessThanOrEqual(12);
+    expect(text.split(" ").length).toBeLessThanOrEqual(30);
+    const pdf = readFileSync(join(process.cwd(), n.template), "utf8");
+    for (const p of n.programme) {
+      expect(n.knownTools).toContain(p);
+      expect(pdf).toContain(p);
+    }
   });
 });

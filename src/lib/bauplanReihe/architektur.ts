@@ -29,6 +29,12 @@ export const architektur: ReiheNische = {
     linkText: "bingk.de",
     href: "https://bingk.de/ingenieurbueros-unter-druck-laengere-projektlaufzeiten-und-hoher-buerokratieaufwand/",
   },
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Jede Anfrage hat eine Antwort, bevor du zurückrufst.",
+    text: "Der Bauherr beschreibt sein Vorhaben und bucht das erste Gespräch selbst. Bleibt dein Honorarangebot ohne Antwort, geht eine Erinnerung raus.",
+  },
+  programme: ["untermStrich", "PROJEKT PRO", "KOBOLD CONTROL"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Architektur-Ingenieurbueros.pdf",
     readerSubject: "Dein Bauplan für Architektur- und Ingenieurbüros",

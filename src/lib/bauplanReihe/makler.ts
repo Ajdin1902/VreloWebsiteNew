@@ -25,6 +25,12 @@ export const makler: ReiheNische = {
   // None (14.7 Statistik): no primary number on Makler admin time; the DISQ study has no public
   // figure and tests franchise brands only. The cover carries a pain block instead (spec §5.3).
   statistik: null,
+  // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
+  ersteAufgabe: {
+    titel: "Jeden Montag weißt du, welchem Objekt was fehlt.",
+    text: "Der Eigentümer bekommt einen Link mit der Liste seiner Unterlagen und lädt sie dort hoch. Fehlt etwas, geht eine Erinnerung raus.",
+  },
+  programme: ["onOffice", "FlowFact", "Propstack"],
   mail: {
     attachmentName: "Vrelo-Bauplan-Immobilienmakler.pdf",
     readerSubject: "Dein Bauplan für Immobilienmakler",

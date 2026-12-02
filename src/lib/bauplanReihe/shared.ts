@@ -43,14 +43,18 @@ export const deckblatt = {
   ziel: "Schritt für Schritt zu deinem KI-Betriebssystem.",
 };
 
-// Web page only: what each of the five chapters (wochenplan.tage) holds, in plain words.
-export const inhaltWeb = [
-  "Du kreuzt an, was schon läuft und was nur im Kopf ist.",
-  "Du siehst, was deine Programme schon können.",
-  "Du findest, wo ihr abtippt und nachtelefoniert.",
-  "Deine Kunden und Aufträge bekommen einen festen Platz.",
-  "Eine Aufgabe, die danach von allein läuft, Schritt für Schritt.",
-];
+// Web page only (Ajdin 2026-12-02): the same two things beside every trade's first task.
+export const web = {
+  wegSatz: "An jeder markierten Stelle geht Zeit verloren.",
+  heading: "Das steht drin.",
+  aufgabe: "Damit fängst du an",
+  aufgabeSchluss: "Der Bauplan zeigt dir Schritt für Schritt, wie du das einrichtest.",
+  programme: {
+    titel: "Was deine Programme schon können",
+    text: (p: readonly [string, string, string]) => `Zum Beispiel ${p[0]}, ${p[1]} und ${p[2]}. Was sie können, schaltest du ein. Bauen musst du nur, was fehlt.`,
+  },
+  liste: { titel: "Wo bei euch die Zeit hängen bleibt", text: "Eine Liste zum Ankreuzen, Aufgabe für Aufgabe. Ein Stift reicht." },
+};
 
 export const abschluss = {
   heading: "Wenn du Fragen hast, melde dich. Kostenlos.",
