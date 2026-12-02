@@ -84,8 +84,7 @@ describe("homepage", () => {
       expect(within(k).getByText(HOME.abteilungen.zeilen[a.id])).toBeInTheDocument();
     });
     const h = screen.getByRole("heading", { level: 2, name: HOME.abteilungen.heading });
-    expect(h.nextElementSibling).toHaveTextContent("Zusammen bringen sie dir HARMONIE.");
-    expect(h.nextElementSibling!.querySelector(".bg-amber")).not.toBeNull();
+    expect(h.querySelector(".bg-amber")).toHaveTextContent(/^HARMONIE.$/);
     expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten");
     expect(within(karte(HOME.abteilungen.ok.titel)).getByText(HOME.abteilungen.ok.text)).toBeInTheDocument();
   });

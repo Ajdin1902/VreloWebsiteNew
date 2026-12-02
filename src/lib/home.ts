@@ -27,8 +27,9 @@ export const HOME: {
     stimme: { text: string; name: string; betrieb: string };
   };
   abteilungen: {
+    /** Ends on `wort`, which is marked in amber. */
     heading: string;
-    marke: string;
+    wort: string;
     zeilen: Record<Assistent["id"], string>;
     link: string;
     ok: { titel: string; text: string };
@@ -98,8 +99,8 @@ export const HOME: {
     },
   },
   abteilungen: {
-    heading: "Für jede Abteilung einer.",
-    marke: "Zusammen bringen sie dir HARMONIE.",
+    heading: "Zusammen bringen sie dir HARMONIE.",
+    wort: "HARMONIE.",
     zeilen: {
       vertrieb: "Kein Angebot bleibt liegen.",
       personal: "Vor dem ersten Tag ist alles bereit.",
@@ -107,7 +108,7 @@ export const HOME: {
       kundenservice: "Kunden wissen, wer wann kommt.",
       inhaber: "Du weißt, wo alles steht.",
       buchhaltung: "Kein Abtippen mehr.",
-      marketing: "Aus Aufträgen werden Beiträge.",
+      marketing: "Aus Beiträgen werden Aufträge.",
       projektdoku: "Fotos landen am richtigen Auftrag.",
     },
     link: "Das übernehmen die acht im Detail",

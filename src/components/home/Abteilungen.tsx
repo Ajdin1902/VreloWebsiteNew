@@ -8,15 +8,17 @@ import { WeiterLink } from "./WeiterLink";
 
 // The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
 export function Abteilungen() {
-  const { heading, marke, zeilen, link, ok } = HOME.abteilungen;
+  const { heading, wort, zeilen, link, ok } = HOME.abteilungen;
+  const [vor, nach] = heading.split(wort);
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
-        <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
-        {/* Marked in amber like a highlighter: amber text on paper would be 2:1. */}
-        <p className="mt-5 text-xl font-bold md:text-2xl">
-          <span className="box-decoration-clone rounded-md bg-amber px-2.5 py-1">{marke}</span>
-        </p>
+        {/* Marked in amber like a highlighter: amber letters on paper would be 2:1. */}
+        <h2 className={`text-balance text-center text-4xl md:text-6xl xl:text-7xl ${TITEL} leading-[1.25]`}>
+          {vor}
+          <span className="inline-block rounded-2xl bg-amber px-[0.2em] pb-[0.06em] leading-none">{wort}</span>
+          {nach}
+        </h2>
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {KI_AGENTEN.assistenten.liste.map((a) => {
             const f = FELD[a.feld];
@@ -40,7 +42,7 @@ export function Abteilungen() {
         <p className="mt-6">
           <WeiterLink href={KI_AGENTEN_PATH}>{link}</WeiterLink>
         </p>
-        <div data-karte className={`${KARTE} mt-8 flex flex-col gap-6 bg-vrelo-petrol p-7 text-papier md:flex-row md:items-end md:justify-between md:p-10`}>
+        <div data-karte className={`${KARTE} mt-8 flex flex-col gap-6 bg-vrelo-petrol p-7 text-papier md:flex-row md:items-center md:justify-between md:p-10`}>
           <div>
             <p className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{ok.titel}</p>
             <p className="mt-4 max-w-xl text-pretty text-lg">{ok.text}</p>

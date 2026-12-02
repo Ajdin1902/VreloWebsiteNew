@@ -31,7 +31,7 @@ describe("homepage copy", () => {
       "Der Tag geht für Kleinkram drauf.",
       "Es ist mehr Arbeit vorhanden als Mitarbeiter.",
       "So fühlt sich Harmonie bei der Arbeit an.",
-      "Für jede Abteilung einer.",
+      "Zusammen bringen sie dir HARMONIE.",
       "So läuft es in echten Betrieben.",
       "So fangen wir an.",
     ]);
@@ -65,6 +65,7 @@ describe("homepage copy", () => {
   it("has one short line for each of the eight", () => {
     const ids = KI_AGENTEN.assistenten.liste.map((a) => a.id);
     expect(Object.keys(HOME.abteilungen.zeilen).sort()).toEqual([...ids].sort());
+    expect(HOME.abteilungen.zeilen.marketing).toBe("Aus Beiträgen werden Aufträge."); // the result, not the process (Ajdin)
     for (const z of Object.values(HOME.abteilungen.zeilen)) expect(z.length, z).toBeLessThanOrEqual(45);
   });
 

@@ -26,9 +26,9 @@ export function SoStarten() {
             );
           })}
         </ol>
-        <div data-karte className={`${KARTE} mt-4 grid gap-6 bg-honig p-7 md:grid-cols-2 md:items-end md:p-10`}>
+        <div data-karte className={`${KARTE} mt-4 grid gap-6 bg-honig p-7 md:grid-cols-2 md:items-center md:p-10`}>
           <p className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{GARANTIE.titel}</p>
-          <p className="text-pretty font-serif text-xl leading-snug text-vrelo-petrol md:text-2xl">{garantie}</p>
+          <p className="text-pretty font-serif text-xl font-bold leading-snug text-vrelo-petrol md:text-2xl">{garantie}</p>
         </div>
       </div>
     </section>
