@@ -1,6 +1,6 @@
 # Homepage: the film, the owner's relief, the eight assistants
 
-Design, 2026-12-02 (Ajdin + Claude). Status: draft for Ajdin's approval.
+Design, 2026-12-02 (Ajdin + Claude). Status: approved by Ajdin 2026-12-02.
 
 ## Intent
 
@@ -49,6 +49,8 @@ Why: Vrelo needs booked conversations. Today the homepage sends every visitor to
 
 ## The page, section by section
 
+**Look (Ajdin 2026-12-02):** like the team PDF and the KI-Agenten page. The page itself stays blank paper, colour sits only in the cards, pictures sit inside cards (robots, the film). No full-width photo backgrounds. The water pictures leave the homepage; the other pages keep theirs until they are reworked; pictures nothing uses any more are deleted. The founder photo stays.
+
 Background Papier throughout, width `max-w-6xl`, 22 px cards in the PDF colour fields, headlines in Plus Jakarta Sans 800.
 
 ### 1 · Hero: the film
@@ -85,6 +87,8 @@ Der Tag geht für Kleinkram drauf.                            (H2)
 └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘
 Jede Aufgabe für sich ist klein. Zusammen sind es Stunden.
 ```
+
+Above each sentence a small phone message in the style of the film, in HTML (Claude's call: it gives the cards a picture without photos): „Aus dem Team: Hast du kurz Zeit?“ · „Neue E-Mail: Wo ist das Angebot?“ · „Herr Maier: Wann kommt der Monteur?“ · „Rechnung offen: Zahlung seit 14 Tagen fällig“.
 
 ### 3 · More work than people
 
