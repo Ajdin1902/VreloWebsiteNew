@@ -11,7 +11,7 @@
 // Each cell is a list of short fragments (no full stops): one item renders as
 // plain text, several as bullets (Ajdin 2026-11-11).
 // Ajdin 2026-11-12: four tiers. Minimum (95) is the floor: updates on the client's
-// own server and 72 h fixes, nothing else. The old Minimum is Basis now; Partner
+// own server and fixes within 3 Werktagen, nothing else. The old Minimum is Basis now; Partner
 // shows no price („Auf Anfrage“).
 export type WartungTierId = "minimum" | "basis" | "standard" | "partner";
 export type WartungZeile = "zeit" | "fehler" | "laeuft" | "anpassen" | "verbessern" | "team" | "bericht" | "ergebnis";
@@ -45,10 +45,10 @@ export const wartungTiers: WartungTier[] = [
     name: "Minimum",
     motto: "Ich halte dein System aktuell",
     preisNetto: 95,
-    kurz: ["Updates für Server und Programme", "Fehler in 72 Stunden behoben", "Jeden Monat eine kurze Notiz"],
+    kurz: ["Updates für Server und Programme", "Fehler in 3 Werktagen behoben", "Jeden Monat eine kurze Notiz"],
     zeilen: {
       zeit: ["Nicht enthalten"],
-      fehler: ["72 Stunden"],
+      fehler: ["3 Werktage"],
       laeuft: ["Updates für Server und Programme", "Dein Server bleibt auf deinem Konto"],
       anpassen: ["Nicht enthalten"],
       verbessern: ["Nicht enthalten"],
@@ -62,16 +62,16 @@ export const wartungTiers: WartungTier[] = [
     name: "Basis",
     motto: "Ich passe im Hintergrund auf",
     preisNetto: 249,
-    kurz: ["Alles aus Minimum", "Echter Alarm, Fehler in 48 Stunden behoben", "Alle 4 Wochen ein Call, wenn du willst"],
+    kurz: ["Alles aus Minimum", "Ich bekomme Alarm, wenn etwas hängt", "Fehler in 2 Werktagen behoben"],
     zeilen: {
       zeit: ["Alle 4 Wochen 30 Minuten Call, wenn du ihn brauchst", "Fragen per E-Mail"],
-      fehler: ["48 Stunden"],
+      fehler: ["2 Werktage"],
       laeuft: ["Alles aus Minimum", "Überwachung mit echtem Alarm", "Backup geprüft", "Doku bei jeder Reparatur"],
       anpassen: ["Ich behebe, was bricht", "Neues ab Standard"],
       verbessern: ["Nicht enthalten"],
       team: ["Nicht enthalten"],
       bericht: ["Jeden Monat eine Zahl: wie viele Vorgänge dein System erledigt hat"],
-      ergebnis: ["Es läuft", "Richtig, wenn dein System zuverlässig laufen soll"],
+      ergebnis: ["Es läuft und ich passe auf", "Richtig, wenn dein System zuverlässig laufen soll"],
     },
   },
   {
@@ -79,10 +79,10 @@ export const wartungTiers: WartungTier[] = [
     name: "Standard",
     motto: "Ich bin regelmäßig an deiner Seite",
     preisNetto: 945,
-    kurz: ["Alles aus Basis", "Fehler in 24 Stunden behoben", "Drei Änderungen im Monat"],
+    kurz: ["Alles aus Basis", "Fehler in 1 Werktag behoben", "Drei Änderungen im Monat"],
     zeilen: {
       zeit: ["Alle 2 Wochen 30 Minuten Call", "Antwort auf deine Fragen am selben Werktag"],
-      fehler: ["24 Stunden"],
+      fehler: ["1 Werktag"],
       laeuft: ["Alles aus Basis", "KI-Modelle und Prompts aktuell, wenn dein System KI nutzt", "Jedes Quartal ein Backup-Test", "Höhere Priorität"],
       anpassen: ["Ich passe an, bevor ein Update etwas kaputt macht", "Drei Änderungen im Monat, etwa ein neues Feld oder eine neue Regel"],
       verbessern: ["Jedes Quartal ein neuer Baustein, etwa eine Erinnerung oder eine Auswertung"],
@@ -112,8 +112,8 @@ export const wartungTiers: WartungTier[] = [
 
 export const WARTUNG_TITEL = "Vier Stufen. Du wählst, wie viel du brauchst.";
 
-/** Beside the cards: their fix times count working hours, like the table's row. */
-export const WARTUNG_FEHLERZEIT = "Die Zeiten für Fehler zählen Montag bis Freitag, 7 bis 17 Uhr.";
+/** Beside the cards. Fix times in Werktagen (Ajdin 2026-12-02): hours read as if nights and weekends counted. */
+export const WARTUNG_FEHLERZEIT = "Fehler behebe ich Montag bis Freitag, 7 bis 17 Uhr.";
 
 // Ajdin 2026-11-11: three months minimum, then monthly. Every cancellation line says this.
 export const WARTUNG_KUENDIGUNG = "Ab dem 3. Monat monatlich kündbar.";

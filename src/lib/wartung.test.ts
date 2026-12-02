@@ -33,7 +33,7 @@ describe("wartung tiers (Ajdin 2026-11-11, four tiers since 2026-11-12)", () => 
   });
 
   // Ajdin 2026-11-12: Minimum is the floor: updates and keeping it running, nothing else.
-  it("keeps Minimum to updates on the client's own server and 72 hour fixes", () => {
+  it("keeps Minimum to updates on the client's own server and fixes in 3 Werktagen", () => {
     const m = wartungTiers[0];
     expect(m.motto).toBe("Ich halte dein System aktuell");
     expect(m.zeilen.laeuft).toEqual(["Updates für Server und Programme", "Dein Server bleibt auf deinem Konto"]);
@@ -51,14 +51,14 @@ describe("wartung tiers (Ajdin 2026-11-11, four tiers since 2026-11-12)", () => 
     expect(new Set(wartungTiers.map((t) => t.motto)).size).toBe(4);
   });
 
-  it("fills every row for every tier and keeps fix times 72/48/24/12", () => {
+  it("fills every row for every tier and keeps the fix times Ajdin set in Werktagen (2026-12-02)", () => {
     expect(wartungZeilen).toHaveLength(8);
     for (const t of wartungTiers)
       for (const z of wartungZeilen) {
         expect(t.zeilen[z.id].length, `${t.id}.${z.id}`).toBeGreaterThan(0);
         for (const item of t.zeilen[z.id]) expect(item.trim(), `${t.id}.${z.id}`).not.toBe("");
       }
-    expect(wartungTiers.map((t) => t.zeilen.fehler)).toEqual([["72 Stunden"], ["48 Stunden"], ["24 Stunden"], ["12 Stunden"]]);
+    expect(wartungTiers.map((t) => t.zeilen.fehler)).toEqual([["3 Werktage"], ["2 Werktage"], ["1 Werktag"], ["12 Stunden"]]);
   });
 
   // Ajdin 2026-11-11: several lines become bullets, short and concise.
@@ -77,7 +77,7 @@ describe("wartung tiers (Ajdin 2026-11-11, four tiers since 2026-11-12)", () => 
     expect(wartungZeilen.at(-1)).toEqual({ id: "ergebnis", label: "Ergebnis" });
     expect(wartungTiers.map((t) => t.zeilen.ergebnis[0])).toEqual([
       "Es bleibt aktuell",
-      "Es läuft",
+      "Es läuft und ich passe auf",
       "Es läuft und wird besser",
       "Wir automatisieren deinen Betrieb",
     ]);
@@ -138,10 +138,14 @@ describe("wartung tiers (Ajdin 2026-11-11, four tiers since 2026-11-12)", () => 
     for (const t of wartungTiers) {
       expect(t.kurz, t.id).toHaveLength(3);
       for (const p of t.kurz) expect(p.length, p).toBeLessThanOrEqual(48);
-      expect(txt(t.kurz), t.id).toContain(`in ${t.zeilen.fehler[0]} behoben`);
     }
+    expect(wartungTiers.map((t) => t.kurz.find((p) => p.startsWith("Fehler")))).toEqual([
+      "Fehler in 3 Werktagen behoben", "Fehler in 2 Werktagen behoben", "Fehler in 1 Werktag behoben", "Fehler in 12 Stunden behoben",
+    ]);
+    // Minimum must not read as if the system stood still without more money.
+    expect(wartungTiers[1].zeilen.ergebnis[0]).not.toBe("Es läuft");
     for (const [i, name] of [[1, "Minimum"], [2, "Basis"], [3, "Standard"]] as const) expect(wartungTiers[i].kurz[0]).toBe(`Alles aus ${name}`);
-    expect(WARTUNG_FEHLERZEIT).toContain("Montag bis Freitag, 7 bis 17 Uhr");
+    expect(WARTUNG_FEHLERZEIT).toBe("Fehler behebe ich Montag bis Freitag, 7 bis 17 Uhr.");
   });
 
   it("passes the copy guards", () => {

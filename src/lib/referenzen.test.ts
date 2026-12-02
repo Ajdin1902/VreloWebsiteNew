@@ -48,7 +48,7 @@ describe("referenzen copy", () => {
   });
 
   it("pins the Velp number Alen approved (Ajdin 2026-12-02), with „rund“", () => {
-    expect(velp.zahl).toEqual({ wert: "Rund 5 Std.", text: "Arbeit weniger pro Kunde" });
+    expect(velp.zahl).toEqual({ wert: "Rund 5 Std.", text: "pro Kunde gespart, weil sich die Projektaufgaben selbst anlegen" });
   });
 
   it("pins the MDZ number Mirsad confirmed", () => {

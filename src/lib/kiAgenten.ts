@@ -61,7 +61,7 @@ export const KI_AGENTEN: {
   hero: {
     eyebrow: "KI-Assistenten",
     titel: "Acht digitale Assistenten für mehr Harmonie bei der Arbeit.",
-    sub: "Sie nehmen deinem Team die stressige Arbeit ab.",
+    sub: "Ich baue sie für deinen Betrieb. Du fängst mit einem an.",
     wort: "HARMONIE",
     bild: `${BILD}/team.webp`,
     alt: "Acht digitale Assistenten als Team an einer klaren Quelle, darüber das Wort HARMONIE",
@@ -70,28 +70,28 @@ export const KI_AGENTEN: {
     ziel: "Ein Ziel: Abends ist dein Kopf frei.",
   },
   ergebnisse: {
-    heading: "Wenn alles ineinandergreift.",
+    heading: "Das ändert sich bei euch.",
     karten: [
       {
         label: "Für dich",
         claim: "Abends ist der Kopf frei.",
-        text: "Du weißt, wo alles steht. Nichts geht ohne dein OK raus. Automatisch läuft nur, was du vorher freigegeben hast.",
+        text: "Du weißt, wo alles steht, ohne nachzufragen.",
         bild: `${BILD}/fuer-dich.webp`,
         alt: "Ein digitaler Assistent steht mit einem Tablet neben dem Schreibtisch im Büro",
         feld: "vrelo-petrol",
       },
       {
         label: "Für deine Kunden",
-        claim: "Gut aufgehoben bis zur Wartung.",
-        text: "Antwort in Minuten. Sie wissen immer, wer wann kommt.",
+        claim: "Keiner wartet tagelang auf Antwort.",
+        text: "Und jeder weiß, wer wann kommt.",
         bild: `${BILD}/fuer-kunden.webp`,
         alt: "Ein digitaler Assistent mit großen Hörschalen winkt freundlich",
         feld: "gletscher",
       },
       {
         label: "Für dein Team",
-        claim: "Weniger Monotonie, mehr wertvolle Arbeit.",
-        text: "Berichte per Chat. Jeder erhält kompetente Unterstützung.",
+        claim: "Kein Papierkram nach Feierabend.",
+        text: "Berichte und Fotos schicken sie per Chat.",
         bild: `${BILD}/fuer-team.webp`,
         alt: "Ein digitaler Assistent prüft mit Lupe und Klemmbrett die Fotos eines Auftrags",
         feld: "sonnenlicht",

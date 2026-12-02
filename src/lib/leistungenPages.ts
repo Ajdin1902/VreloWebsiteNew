@@ -32,21 +32,21 @@ export const LEISTUNGEN = {
   hero: {
     eyebrow: "Leistungen",
     titel: "Was soll dir jemand abnehmen?",
-    sub: "Such dir aus, was am besten passt. Den Rest klären wir im Gespräch.",
+    sub: "Nicht sicher, was passt? Das finden wir im Gespräch heraus.",
   },
   // In the order of `leistungen`.
   karten: [
     {
       titel: "Jemand muss lesen, sortieren oder antworten.",
-      text: "E-Mails, Belege, Anfragen. Digitale Assistenten bereiten alles vor und du gibst es frei.",
+      text: "E-Mails, Belege und Anfragen bleiben nicht mehr bis abends liegen. Digitale Assistenten bereiten alles vor und du gibst es frei.",
     },
     {
       titel: "Es läuft jedes Mal gleich ab.",
-      text: "Angebote, Rechnungen, neue Kunden. Das läuft von allein, ohne Abtippen.",
+      text: "Angebote, Rechnungen und neue Kunden laufen von allein. Dafür musst du abends nicht mehr an den Rechner.",
     },
     {
       titel: "Danach soll es einfach weiterlaufen.",
-      text: "Ich mache die Updates und behebe Fehler. Nur wenn du das willst.",
+      text: "Dein System läuft auch ohne mich. Wenn du willst, mache ich die Updates und behebe Fehler.",
     },
   ],
   // Step 3 on this page: here it is not always an assistant.
@@ -73,16 +73,17 @@ export const PROZESS = {
     heute: "Heute",
     dann: "Dann",
     liste: [
-      { titel: "Angebot", heute: "Kundendaten abtippen und ans Nachfassen denken.", dann: "Das Angebot entsteht aus den Daten, die schon da sind." },
-      { titel: "Rechnung", heute: "Schreiben, nummerieren, ablegen.", dann: "Ein Eintrag genügt. Sie liegt fertig im Kundenordner." },
-      { titel: "Neuer Kunde", heute: "Ordner anlegen, Aufgaben verteilen, Willkommensmail schreiben.", dann: "Nach der Unterschrift ist alles angelegt." },
-      { titel: "Daten übertragen", heute: "Dasselbe in drei Programme eintippen.", dann: "Einmal eingetragen, überall da." },
+      { titel: "Angebot", heute: "Der Kunde wartet, weil du erst abends dazu kommst.", dann: "Es entsteht sofort aus den Daten, die schon da sind." },
+      { titel: "Rechnung", heute: "Nach der Arbeit schreiben, nummerieren, ablegen.", dann: "Ein Eintrag genügt. Sie liegt fertig im Kundenordner." },
+      { titel: "Neuer Kunde", heute: "Ordner, Aufgaben, Willkommensmail: Etwas geht immer unter.", dann: "Nach der Unterschrift ist alles angelegt." },
+      { titel: "Daten übertragen", heute: "Dasselbe in drei Programme tippen. Ein Zahlendreher und du suchst.", dann: "Einmal eingetragen, in jedem Programm da." },
     ],
   },
+  ok: "Du entscheidest, was erst nach deinem OK rausgeht.",
   beispiel: { link: "Velp im Detail ansehen" },
   eigentum: {
     titel: "Alles gehört dir.",
-    text: "Server und Konten laufen auf deinen Namen, die Daten bleiben bei dir. Du zahlst den Bau einmal, keine Lizenz an mich.",
+    text: "Server und Konten laufen auf deinen Namen, die Daten bleiben bei dir. Den Bau zahlst du einmal. Der Server kostet dich danach rund 30 € im Monat.",
   },
   abschluss: { heading: "Fang mit einer Aufgabe an.", lead: "Wir nehmen die, die dich am meisten Zeit kostet." },
 } as const;
@@ -95,8 +96,8 @@ export const BETREUUNG = {
   hero: {
     eyebrow: "Betreuung & Wartung",
     titel: "Du merkst nur, dass alles läuft.",
-    sub: "Für Systeme, die ich gebaut habe. Du entscheidest nach dem Bau, ob du das willst.",
+    sub: "Dein System läuft auch ohne. Mit Betreuung mache ich die Updates und behebe Fehler.",
   },
   vergleich: "Alle vier Stufen im Vergleich",
-  abschluss: { heading: "Erst bauen, dann betreuen.", lead: "Im Gespräch klären wir, womit wir anfangen." },
+  abschluss: { heading: "Erst bauen, dann betreuen.", lead: "Betreuung gibt es für Systeme, die ich gebaut habe. Im Gespräch klären wir, womit wir anfangen." },
 } as const;

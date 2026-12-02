@@ -25,12 +25,13 @@ describe("KI-Agenten sections", () => {
     expect(screen.getByAltText(/HARMONIE/)).toBeInTheDocument();
     expect(container).toHaveTextContent("8");
     expect(container).toHaveTextContent(KI_AGENTEN.hero.ziel);
+    expect(container).toHaveTextContent("30 Minuten, kostenlos.");
     expect(container.querySelectorAll("a[href='/kontakt?src=agenten']")).toHaveLength(1);
   });
 
   it("ergebnisse: heading and three pictures", () => {
     render(<ErgebnisKarten ergebnisse={KI_AGENTEN.ergebnisse} />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Wenn alles ineinandergreift.");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Das ändert sich bei euch.");
     for (const k of KI_AGENTEN.ergebnisse.karten) expect(screen.getByAltText(k.alt)).toBeInTheDocument();
   });
 

@@ -177,7 +177,7 @@ export const HOME: {
     heading: "So fangen wir an.",
     schritte: [
       { titel: "Gespräch", text: "30 Minuten, kostenlos. Du erzählst, was jeden Tag liegen bleibt." },
-      { titel: "Fahrplan", text: "Ein bis zwei Werktage später hast du ihn, kostenlos. Er gehört dir, auch ohne mich." },
+      { titel: "Fahrplan", text: "Ein bis zwei Werktage später siehst du, was sich automatisieren lässt und was dir das bringt. Kostenlos. Er gehört dir, auch ohne mich." },
       { titel: "Dein erster Assistent", text: "Du bekommst ein Angebot mit festem Preis. Im Onboarding gibst du mir die Zugänge, dann baue ich ihn für deinen Betrieb. Du musst nichts lernen." },
     ],
     // Ajdin's short form of GARANTIE.text (2026-12-02), same promise: the first result = the first point of the list.

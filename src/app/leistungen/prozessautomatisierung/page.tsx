@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 // Four tasks by hand and on their own, then one real chain (Ajdin 2026-12-02).
 export default function ProzessautomatisierungPage() {
-  const { hero, aufgaben, beispiel, eigentum, abschluss } = PROZESS;
+  const { hero, aufgaben, ok, beispiel, eigentum, abschluss } = PROZESS;
   return (
     <>
       <Kopf hero={hero} src={CHECK_SRC.leistungProzessautomatisierung} />
@@ -48,6 +48,7 @@ export default function ProzessautomatisierungPage() {
               </article>
             ))}
           </div>
+          <p className={`${FORM} mt-3 text-balance bg-vrelo-petrol p-6 text-2xl text-papier sm:mt-4 md:p-8 md:text-4xl ${TITEL} !leading-[1.1]`}>{ok}</p>
         </div>
       </section>
 
@@ -55,17 +56,14 @@ export default function ProzessautomatisierungPage() {
         <div className="mx-auto max-w-6xl px-6 py-4">
           <div className={`${FORM} bg-tiefes-wasser p-6 text-papier md:p-10`}>
             <p className={`${KICKER} text-honig`}>{`${velp.name} · ${velp.label}`}</p>
-            <div className="mt-3 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
-              <div>
-                <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{velp.titel}</h2>
-                <p className="mt-4 text-pretty text-lg text-gletscher">{velp.vorher}</p>
-              </div>
-              <div>
-                <p className={`whitespace-nowrap text-4xl text-honig md:text-5xl ${TITEL}`}>{velp.zahl!.wert}</p>
-                <p className="mt-2 text-lg font-semibold">{velp.zahl!.text}</p>
-              </div>
-            </div>
+            <h2 className={`mt-3 text-balance text-3xl md:text-5xl ${TITEL}`}>{velp.titel}</h2>
+            <p className="mt-4 text-pretty text-lg text-gletscher">{velp.vorher}</p>
             <Ablauf schritte={velp.ablauf!} />
+            {/* Below the chain: the number belongs to the project tasks that follow step 5. */}
+            <div className="mt-8 flex flex-col gap-x-6 gap-y-2 md:flex-row md:items-center">
+              <p className={`whitespace-nowrap text-4xl text-honig md:text-5xl ${TITEL}`}>{velp.zahl!.wert}</p>
+              <p className="max-w-sm text-pretty text-lg font-semibold leading-snug">{velp.zahl!.text}</p>
+            </div>
           </div>
           <p className="mt-6">
             <WeiterLink href={`/referenzen#${referenzAnchorId(velp.slug)}`}>{beispiel.link}</WeiterLink>
@@ -75,7 +73,7 @@ export default function ProzessautomatisierungPage() {
 
       <section className="bg-papier text-tiefes-wasser">
         <div className="mx-auto grid max-w-6xl gap-3 px-6 pt-6 sm:gap-4 lg:grid-cols-2">
-          <div className={`${FORM} flex flex-col justify-end bg-vrelo-petrol p-6 text-papier md:p-10`}>
+          <div className={`${FORM} flex flex-col justify-end bg-gletscher p-6 md:p-10`}>
             <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{eigentum.titel}</h2>
             <p className="mt-5 text-pretty text-lg leading-snug">{eigentum.text}</p>
           </div>

@@ -40,9 +40,27 @@ describe("the three Leistungen", () => {
       for (const s of [a.heute, a.dann]) expect(s.split(" ").length, s).toBeLessThanOrEqual(14);
   });
 
+  // Review with Ajdin 2026-12-02: the pain in the owner's words, not the task.
+  it("says what hurts today and who decides what goes out", () => {
+    expect(PROZESS.aufgaben.liste.map((a) => a.heute).join(" ")).toMatch(/Kunde wartet.*Nach der Arbeit.*geht immer unter/);
+    expect(PROZESS.ok).toBe("Du entscheidest, was erst nach deinem OK rausgeht.");
+    expect(LEISTUNGEN.hero.sub).toContain("Nicht sicher, was passt?");
+    expect(BETREUUNG.hero.sub).toMatch(/^Dein System läuft auch ohne\./);
+  });
+
+  // Minimum has no alarm, so Betreuung never promises that he has nothing left to do.
+  it("promises only what every tier holds", () => {
+    expect(text).not.toMatch(/um nichts kümmern/);
+  });
+
+  // „Einmal zahlen“ is only half the truth without the server (UWG §5); its cost is the one number allowed here.
+  it("names the server cost beside the one payment", () => {
+    expect(PROZESS.eigentum.text).toContain("rund 30 € im Monat");
+  });
+
   // The Betreuung prices come from wartung.ts; no other price anywhere.
   it("names no price, no data centre city and no client without the family tie", () => {
-    expect(text).not.toMatch(/€|Euro|EUR/);
+    expect(text.replace("rund 30 €", "")).not.toMatch(/€|Euro|EUR/);
     expect(text).not.toMatch(/Frankfurt|Microsoft/);
     expect(text).not.toMatch(/MDZ/);
   });

@@ -19,24 +19,24 @@ export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGE
                 key={a.id}
                 data-assistent={a.id}
                 data-oberste={a.oberste ? "" : undefined}
-                className={`${KARTE} flex h-full flex-col ${f.bg} ${f.text}`}
+                className={`${KARTE} grid h-full grid-cols-[7.5rem_1fr] sm:flex sm:flex-col ${f.bg} ${f.text}`}
               >
-                <div className={`relative h-56 ${FELD[a.bildFeld].bg}`}>
+                <div className={`relative sm:h-56 ${FELD[a.bildFeld].bg}`}>
                   <Image
                     src={a.bild}
                     alt={a.alt}
                     fill
-                    sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw"
-                    className="object-contain object-bottom px-4 pt-5"
+                    sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 120px"
+                    className="object-contain px-2 py-3 sm:object-bottom sm:px-4 sm:pb-0 sm:pt-5"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className={`text-4xl ${TITEL}`}>
+                <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                  <h3 className={`text-3xl sm:text-4xl ${TITEL}`}>
                     <span className={f.initiale}>{a.name[0]}</span>
                     {a.name.slice(1)}
                   </h3>
                   <p className="mt-1.5 text-lg font-bold">{a.job}</p>
-                  <ul data-haken className="mt-4">
+                  <ul data-haken className="mt-3 sm:mt-4">
                     {a.haken.map((h) => (
                       <li key={h} className={`flex gap-2 border-t py-2 text-sm font-semibold ${f.linie}`}>
                         <span aria-hidden className={`font-extrabold ${f.haken}`}>

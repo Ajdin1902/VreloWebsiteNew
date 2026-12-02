@@ -13,7 +13,7 @@ export function ErgebnisKarten({ ergebnisse }: { ergebnisse: (typeof KI_AGENTEN)
             const f = FELD[k.feld];
             return (
               <div key={k.label} className={`${KARTE} flex flex-col ${f.bg} ${f.text}`}>
-                <div className="relative aspect-[4/3]">
+                <div className="relative aspect-[2/1] md:aspect-[4/3]">
                   <Image src={k.bild} alt={k.alt} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
                 </div>
                 <div className="p-6">

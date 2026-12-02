@@ -35,7 +35,8 @@ export default function BetreuungPage() {
               <article key={t.id} data-stufe={t.id} className={`${FORM} flex flex-col bg-tiefes-wasser p-6 text-papier`}>
                 <h3 className={`${KICKER} text-honig`}>{t.name}</h3>
                 <p className={`mt-3 text-balance text-2xl ${TITEL} leading-[1.05]`}>{t.zeilen.ergebnis[0]}</p>
-                <ul className="mt-5 flex-1">
+                <p className="mt-3 text-pretty text-gletscher">{t.zeilen.ergebnis[1]}</p>
+                <ul className="mt-5 flex flex-1 flex-col justify-end">
                   {t.kurz.map((p) => (
                     <li key={p} className="flex gap-2 border-t border-gletscher/20 py-2.5 font-semibold leading-snug">
                       <span aria-hidden className="font-extrabold text-honig">

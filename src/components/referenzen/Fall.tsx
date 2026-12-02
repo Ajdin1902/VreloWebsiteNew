@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { LazyVideo } from "@/components/LazyVideo";
 import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 import { referenzAnchorId, type Referenz } from "@/lib/referenzen";
 import { Ablauf } from "./Ablauf";
+import { Stimme } from "./Stimme";
 
 // One client on /referenzen: the owner's words first, then what changed.
 export function Fall({ r }: { r: Referenz }) {
@@ -10,16 +10,7 @@ export function Fall({ r }: { r: Referenz }) {
   return (
     <section id={referenzAnchorId(r.slug)} className="scroll-mt-24 bg-papier text-tiefes-wasser">
       <div className="mx-auto grid max-w-6xl gap-3 px-6 py-6 sm:gap-4 md:py-10 lg:grid-cols-3">
-        <figure className={`${KARTE} flex flex-col justify-between gap-8 p-6 md:p-10 ${r.clip ? "bg-honig" : "bg-sonnenlicht"} ${r.zahl ? "lg:col-span-2" : "lg:col-span-3"}`}>
-          <blockquote className={`text-balance text-2xl md:text-4xl ${TITEL} !leading-[1.12]`}>{r.stimme.text}</blockquote>
-          <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Image src={r.logo.src} alt={r.name} width={r.logo.width} height={r.logo.height} className="h-12 w-auto rounded-md" />
-            <span>
-              <span className="block font-bold">{r.stimme.name}</span>
-              <span className="block text-sm">{[r.name, r.label, r.familie].filter(Boolean).join(" · ")}</span>
-            </span>
-          </figcaption>
-        </figure>
+        <Stimme r={r} farbe={`${r.clip ? "bg-honig" : "bg-sonnenlicht"} ${r.zahl ? "lg:col-span-2" : "lg:col-span-3"}`} />
         {r.zahl ? (
           <div className={`${KARTE} flex flex-col justify-end bg-vrelo-petrol p-6 text-papier md:p-8`}>
             <p className={`whitespace-nowrap text-4xl text-honig min-[360px]:text-5xl lg:text-4xl xl:text-5xl ${TITEL}`}>{r.zahl.wert}</p>

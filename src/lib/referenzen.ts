@@ -63,7 +63,8 @@ export const referenzen: Referenz[] = [
       text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten.“",
       name: "Alen Purisic",
     },
-    zahl: { wert: "Rund 5 Std.", text: "Arbeit weniger pro Kunde" },
+    // The number covers the project tasks, not the chain below (Ajdin 2026-12-02).
+    zahl: { wert: "Rund 5 Std.", text: "pro Kunde gespart, weil sich die Projektaufgaben selbst anlegen" },
     titel: "Vom Angebot bis zum Kundenordner läuft alles von selbst.",
     vorher: "Früher: jede Info von Hand in drei Programmen nachgetragen.",
     jetzt: [
@@ -72,7 +73,7 @@ export const referenzen: Referenz[] = [
       "Die gesparten Stunden fließen in die Arbeit mit den Kunden.",
     ],
     ablauf: [
-      { titel: "Deal", werkzeug: "HubSpot" },
+      { titel: "Kunde will ein Angebot", werkzeug: "HubSpot" },
       { titel: "Angebot", werkzeug: "sevDesk" },
       { titel: "Unterschrift", werkzeug: "BoldSign" },
       { titel: "Kundenordner und Willkommensmail", werkzeug: "Google Drive" },

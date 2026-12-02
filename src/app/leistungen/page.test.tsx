@@ -6,6 +6,8 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 import LeistungenPage from "./page";
 import { LEISTUNGEN, leistungen } from "@/lib/leistungenPages";
 import { GARANTIE } from "@/lib/garantie";
+import { faqHref } from "@/lib/faq";
+import { HOME } from "@/lib/home";
 import { referenzen } from "@/lib/referenzen";
 
 describe("/leistungen", () => {
@@ -29,6 +31,12 @@ describe("/leistungen", () => {
     render(<LeistungenPage />);
     expect(screen.getByText(referenzen.find((r) => r.slug === "velp")!.stimme.text)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: LEISTUNGEN.beweis.link })).toHaveAttribute("href", "/referenzen");
+  });
+
+  it("answers the cost question through the FAQ, without a price", () => {
+    const { container } = render(<LeistungenPage />);
+    expect(screen.getByRole("link", { name: HOME.fragen.kostenLink })).toHaveAttribute("href", faqHref(HOME.fragen.kostenFrage));
+    expect(container).not.toHaveTextContent("€");
   });
 
   it("books the Erstgespräch, never the Vorlagen", () => {

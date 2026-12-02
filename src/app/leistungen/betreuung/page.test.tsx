@@ -23,7 +23,7 @@ describe("/leistungen/betreuung", () => {
     karten(container).forEach((k, i) => {
       const t = wartungTiers[i];
       expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(t.name);
-      expect(k).toHaveTextContent(t.zeilen.ergebnis[0]);
+      for (const e of t.zeilen.ergebnis) expect(k).toHaveTextContent(e);
       expect(k).toHaveTextContent(wartungPreis(t));
       expect(k.querySelectorAll("li")).toHaveLength(3);
       for (const p of t.kurz) expect(k).toHaveTextContent(p);

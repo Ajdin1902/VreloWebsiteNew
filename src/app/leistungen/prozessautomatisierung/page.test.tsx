@@ -31,7 +31,8 @@ describe("/leistungen/prozessautomatisierung", () => {
     const { container } = render(<ProzessautomatisierungPage />);
     expect(screen.getByRole("heading", { level: 2, name: velp.titel })).toBeInTheDocument();
     expect([...container.querySelectorAll("ol > li")].map((l) => l.textContent)).toEqual(velp.ablauf!.map((s, i) => `${i + 1}${s.werkzeug}${s.titel}`));
-    expect(container).toHaveTextContent(velp.zahl!.wert);
+    expect(container).toHaveTextContent(`${velp.zahl!.wert}${velp.zahl!.text}`);
+    expect(container).toHaveTextContent(PROZESS.ok);
     expect(screen.getByRole("link", { name: PROZESS.beispiel.link })).toHaveAttribute("href", "/referenzen#referenz-velp");
   });
 

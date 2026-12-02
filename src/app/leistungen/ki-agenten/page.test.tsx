@@ -7,6 +7,8 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 
 import KiAgentenPage, { metadata } from "./page";
 import { KI_AGENTEN, KI_AGENTEN_PATH } from "@/lib/kiAgenten";
+import { HOME } from "@/lib/home";
+import { referenzen } from "@/lib/referenzen";
 import { canonical } from "@/lib/site";
 
 // Ajdin 2026-12-01: the eight assistants in the team-PDF look, closing on the Erstgespräch.
@@ -19,11 +21,22 @@ describe("/leistungen/ki-agenten", () => {
     expect(metadata.alternates?.canonical).toBe(canonical(KI_AGENTEN_PATH));
   });
 
-  it("runs hero, the three outcomes, the eight, the last word and the close", () => {
+  // Review 2026-12-02: the page had no proof. A real assistant and its owner's words, with the family tie (UWG §5).
+  it("shows a real assistant and Mirsad's words before the eight", () => {
+    const { container } = render(<KiAgentenPage />);
+    const mdz = referenzen.find((r) => r.slug === "mdz")!;
+    const stimme = screen.getByText(mdz.stimme.text);
+    expect(stimme.closest("figure")).toHaveTextContent("Betrieb meines Vaters");
+    expect(container.querySelector("video")).not.toBeNull();
+    const acht = screen.getByRole("heading", { name: KI_AGENTEN.assistenten.heading });
+    expect(stimme.compareDocumentPosition(acht) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("runs hero, the real one, the eight, what changes, the last word and the close", () => {
     const { container } = render(<KiAgentenPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(KI_AGENTEN.hero.titel);
     const h2s = [...container.querySelectorAll("h2")].map((h) => h.textContent?.trim());
-    expect(h2s).toEqual(["Wenn alles ineinandergreift.", "Einer für jede Aufgabe.", "Du hast das letzte Wort.", "Fang mit einem an."]);
+    expect(h2s).toEqual([HOME.beispiel.heading, "Einer für jede Aufgabe.", "Das ändert sich bei euch.", "Du hast das letzte Wort.", "Fang mit einem an."]);
     expect(container).not.toHaveTextContent("Warum ich");
   });
 

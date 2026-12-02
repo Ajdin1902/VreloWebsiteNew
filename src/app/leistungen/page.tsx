@@ -6,6 +6,9 @@ import { SoStarten } from "@/components/home/SoStarten";
 import { WeiterLink } from "@/components/home/WeiterLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Kopf } from "@/components/leistungen/Kopf";
+import { Stimme } from "@/components/referenzen/Stimme";
+import { faqHref } from "@/lib/faq";
+import { HOME } from "@/lib/home";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { KARTE } from "@/lib/karte";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
@@ -72,18 +75,10 @@ export default function LeistungenPage() {
 
       <section className="bg-papier text-tiefes-wasser">
         <div className="mx-auto max-w-6xl px-6">
-          <figure className={`${FORM} flex flex-col gap-8 bg-tiefes-wasser p-6 text-papier md:p-10`}>
-            <blockquote className={`text-balance text-2xl md:text-4xl ${TITEL} !leading-[1.12]`}>{velp.stimme.text}</blockquote>
-            <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Image src={velp.logo.src} alt={velp.name} width={velp.logo.width} height={velp.logo.height} className="h-12 w-auto rounded-md" />
-              <span>
-                <span className="block font-bold">{velp.stimme.name}</span>
-                <span className="block text-sm text-gletscher">{`${velp.name} · ${velp.label}`}</span>
-              </span>
-            </figcaption>
-          </figure>
-          <p className="mt-6">
+          <Stimme r={velp} farbe="bg-tiefes-wasser text-papier" />
+          <p className="mt-6 flex flex-wrap gap-x-8">
             <WeiterLink href="/referenzen">{beweis.link}</WeiterLink>
+            <WeiterLink href={faqHref(HOME.fragen.kostenFrage)}>{HOME.fragen.kostenLink}</WeiterLink>
           </p>
         </div>
       </section>

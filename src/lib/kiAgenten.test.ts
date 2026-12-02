@@ -76,6 +76,11 @@ describe("KI-Agenten: the eight assistants", () => {
     }
   });
 
+  // Review 2026-12-02: the eight looked like a finished product to buy.
+  it("says they are built for his business, one at a time", () => {
+    expect(KI_AGENTEN.hero.sub).toBe("Ich baue sie für deinen Betrieb. Du fängst mit einem an.");
+  });
+
   it("uses none of the replaced names", () => {
     expect(JSON.stringify(KI_AGENTEN)).not.toMatch(NAMEN);
   });
@@ -89,7 +94,7 @@ describe("KI-Agenten: the eight assistants", () => {
   it("uses the spec's copy", () => {
     expect(KI_AGENTEN.letztesWort.von).toBe("Odmor · 6:12");
     expect(KI_AGENTEN.abschluss.heading).toBe("Fang mit einem an.");
-    expect(KI_AGENTEN.ergebnisse.heading).toBe("Wenn alles ineinandergreift.");
+    expect(KI_AGENTEN.ergebnisse.heading).toBe("Das ändert sich bei euch.");
     expect(KI_AGENTEN.assistenten.heading).toBe("Einer für jede Aufgabe.");
     expect(KI_AGENTEN.letztesWort.versprechen[1]).toContain("innerhalb der EU");
   });
@@ -97,7 +102,7 @@ describe("KI-Agenten: the eight assistants", () => {
   // Ajdin 2026-12-02: the OK promise always names what runs on its own (UWG §5).
   it("never promises the OK without saying what runs automatically", () => {
     const ok = strings(KI_AGENTEN).filter((t) => t.includes("Nichts geht ohne dein OK raus"));
-    expect(ok).toHaveLength(2);
+    expect(ok).toHaveLength(1);
     for (const t of ok) expect(t).toContain("Automatisch läuft nur, was du vorher freigegeben hast.");
   });
 
