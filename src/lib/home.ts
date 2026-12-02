@@ -93,7 +93,7 @@ export const HOME: {
       },
     ],
     // Alen's words (Ajdin 2026-12-02); his longer quote stands at the references.
-    stimme: { text: "„Ich muss nicht mehr an alles denken.“", name: "Alen Purisic", betrieb: "Velp" },
+    stimme: { text: "„Ich muss nicht mehr an alles denken.“", name: "Alen Purisic", betrieb: "Velp · Videoagentur" },
   },
   abteilungen: {
     heading: "Zusammen bringen sie dir HARMONIE.",

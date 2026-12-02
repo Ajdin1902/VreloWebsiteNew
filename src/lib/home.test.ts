@@ -56,7 +56,7 @@ describe("homepage copy", () => {
   // Ajdin 2026-12-02: Alen's sentence stands alone here and is gone from his longer quote.
   it("praises with Alen's one sentence, not said twice on the page", () => {
     const velp = referenzen.find((r) => r.slug === "velp")!;
-    expect(HOME.harmonie.stimme).toEqual({ text: "„Ich muss nicht mehr an alles denken.“", name: velp.stimme!.name, betrieb: velp.name });
+    expect(HOME.harmonie.stimme).toEqual({ text: "„Ich muss nicht mehr an alles denken.“", name: velp.stimme!.name, betrieb: "Velp · Videoagentur" });
     expect(velp.stimme!.text).not.toContain("an alles denken");
   });
 
