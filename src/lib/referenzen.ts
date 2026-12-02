@@ -3,8 +3,8 @@
 // homepage shows `titel`, the number (MDZ) and the quotes.
 // MDZ is Ajdin's father's business: the family tie stands on
 // /referenzen, the Regensburg page and the homepage card (UWG §5).
-// Velp lists the HubSpot → Angebot → BoldSign → Drive → ClickUp chain, which is
-// still in test: the page goes live only once Velp takes it live (Ajdin 2026-11-05).
+// Velp lists the HubSpot → Angebot → BoldSign → Drive → ClickUp chain: it runs
+// for real customers (Ajdin confirmed 2026-12-02).
 
 export type Referenz = {
   slug: string; // also the anchor suffix on /referenzen
