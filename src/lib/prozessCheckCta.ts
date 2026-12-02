@@ -59,10 +59,11 @@ export function vorlagenHref(src: CheckSrc): string {
 export function withSrc(href: string, raw: string | null | undefined): string {
   const src = normalizeSource(raw);
   if (!src || !href.startsWith("/") || href.endsWith(".pdf")) return href;
-  const [path, query = ""] = href.split("?");
+  const [rest, anchor] = href.split("#");
+  const [path, query = ""] = rest.split("?");
   const params = new URLSearchParams(query);
   params.set("src", src);
-  return `${path}?${params.toString()}`;
+  return `${path}?${params.toString()}${anchor ? `#${anchor}` : ""}`;
 }
 
 export const VORLAGEN_CTA = {

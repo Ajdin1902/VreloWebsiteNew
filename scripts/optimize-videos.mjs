@@ -16,8 +16,6 @@ mkdirSync(outDir, { recursive: true });
 
 const clips = [
   { src: "Videos/Beginning.mp4", slug: "quelle" },
-  { src: "Videos/Second_Part.mp4", slug: "ripples" },
-  { src: "Videos/Thrid_Part.mp4", slug: "fluss" },
   { src: "Videos/End.mp4", slug: "merak" },
 ];
 

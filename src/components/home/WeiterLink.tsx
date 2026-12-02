@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { SrcLink } from "@/components/vorlagen/SrcLink";
 
@@ -7,7 +7,7 @@ const stil =
 
 // A text link to the next page that keeps the visitor's ?src=. The fallback puts
 // the plain link into the static HTML, so search engines see it too.
-export function WeiterLink({ href, children }: { href: string; children: string }) {
+export function WeiterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Suspense
       fallback={

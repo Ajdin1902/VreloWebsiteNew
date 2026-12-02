@@ -101,6 +101,7 @@ describe("vorlagen front door", () => {
     expect(withSrc("/prozess-check?src=vorlagen", "home-weg")).toBe("/prozess-check?src=home-weg");
     expect(withSrc("/vorlagen/vrelo-ki-betriebssystem.pdf", "home-hero")).toBe("/vorlagen/vrelo-ki-betriebssystem.pdf");
     expect(withSrc("https://example.com/x", "home-hero")).toBe("https://example.com/x");
+    expect(withSrc("/referenzen#referenz-mdz", "linkedin")).toBe("/referenzen?src=linkedin#referenz-mdz");
   });
 
   it("passes the copy guards", () => {
