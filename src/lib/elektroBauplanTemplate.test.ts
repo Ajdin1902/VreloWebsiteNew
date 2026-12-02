@@ -159,13 +159,13 @@ describe("page 7: the offer", () => {
   });
   it("links the booking page with its own source, then the contact details", () => {
     expect(page7Html).toContain('href="https://vrelo-ki.de/kontakt?src=bauplan-elektro-pdf"');
-    expectInOrder(page7, [angebot.frage, "vrelo-ki.de/kontakt", "ajdin@vrelo-ki.de", "0176 4380 6085"]);
+    expectInOrder(page7, [angebot.frage, "vrelo-ki.de/kontakt", "ajdin@vrelo-ki.de", "0160 8525339"]);
   });
 });
 
 describe("whole document", () => {
   it("ends with the contact details", () => {
-    expect(text.trim().endsWith("0176 4380 6085")).toBe(true);
+    expect(text.trim().endsWith("0160 8525339")).toBe(true);
   });
   it("reads as a free guideline up to page 6", () => {
     expect(guide).not.toMatch(

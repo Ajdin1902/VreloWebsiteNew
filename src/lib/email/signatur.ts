@@ -1,14 +1,15 @@
 // Ajdin's e-mail signature (2026-11-12), one source for every mail to a lead.
 // Wired into the Prozess-Check result mail; the Bauplan mails can reuse it.
-// The phone number lives only here, never on the site (decision 2026-11-04).
+// The phone number comes from KARTE, like everywhere on the site.
+import { KARTE } from "@/lib/karte";
 import { linkedinProfileUrl, siteUrl } from "@/lib/site";
 
 const SIGNATUR = {
   name: "Ajdin Dzafic",
   rolle: "Gründer",
   claim: "Durchdachte Automatisierung für Betriebe und Unternehmen.",
-  telefon: "+49 176 4380 6085",
-  telefonHref: "tel:+4917643806085",
+  telefon: KARTE.phone,
+  telefonHref: `tel:${KARTE.phone.replace(/\s+/g, "")}`,
   mail: "ajdin@vrelo-ki.de",
   site: "vrelo-ki.de",
   adresse: "Dietrich-Bonhoeffer-Straße 2 · 93055 Regensburg",

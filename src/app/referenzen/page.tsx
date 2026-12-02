@@ -6,6 +6,7 @@ import { TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
+import { KARTE } from "@/lib/karte";
 import { referenzen } from "@/lib/referenzen";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { canonical } from "@/lib/site";
@@ -34,7 +35,7 @@ export default function ReferenzenPage() {
 
       <Sicherheit />
 
-      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.referenzen} variant="primary" telefon="+49 160 8525339" />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.referenzen} variant="primary" telefon={KARTE.phone} />
 
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }, { name: "Referenzen", path: "/referenzen" }])} />
     </>

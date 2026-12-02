@@ -21,7 +21,7 @@ describe("jsonld builders", () => {
       { "@type": "AdministrativeArea", name: "Oberpfalz" },
       "DE", "AT", "CH",
     ]);
-    expect(ld.telephone).toBe("+49 176 4380 6085");
+    expect(ld.telephone).toBe("+49 160 8525339");
     expect(ld.email).toBe("kontakt@vrelo-ki.de");
     expect(ld.logo).toBe(`${siteUrl}/logo/vrelo-symbol-navy.png`);
   });

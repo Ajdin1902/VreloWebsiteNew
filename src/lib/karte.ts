@@ -7,7 +7,7 @@ export const KARTE = {
   org: "Vrelo",
   descriptor: "Automatisierung für Betriebe",
   email: "ajdin@vrelo-ki.de",
-  phone: "+49 176 4380 6085",
+  phone: "+49 160 8525339",
   website: "https://vrelo-ki.de",
   vcfPath: "/karte/kontakt.vcf",
 } as const;

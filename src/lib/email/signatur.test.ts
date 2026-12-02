@@ -9,7 +9,7 @@ describe("e-mail signature", () => {
       "Ajdin Dzafic",
       "Gründer · Vrelo",
       "Durchdachte Automatisierung für Betriebe und Unternehmen.",
-      "+49 176 4380 6085  ·  ajdin@vrelo-ki.de",
+      "+49 160 8525339  ·  ajdin@vrelo-ki.de",
       `vrelo-ki.de  ·  LinkedIn: ${linkedinProfileUrl}`,
       "Dietrich-Bonhoeffer-Straße 2 · 93055 Regensburg",
     ]);
@@ -17,7 +17,7 @@ describe("e-mail signature", () => {
 
   it("links phone, mail, site and the founder's LinkedIn profile in html", () => {
     const html = signaturHtml();
-    expect(html).toContain('href="tel:+4917643806085"');
+    expect(html).toContain('href="tel:+491608525339"');
     expect(html).toContain('href="mailto:ajdin@vrelo-ki.de"');
     expect(html).toContain(`href="${siteUrl}"`);
     expect(html).toContain(`href="${linkedinProfileUrl}"`);

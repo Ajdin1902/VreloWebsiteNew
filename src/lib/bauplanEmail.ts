@@ -9,7 +9,7 @@ import { reiheNischen, type ReiheSlug } from "./bauplanReihe";
 // Rendered by `npm run bauplan:pdf`; every re-render gets a new hash, so update this line with it.
 export const BAUPLAN_PDF_PATH = "/bauplan/agentur-bauplan-52a16b4f.pdf";
 // Published by `npm run bauplan:elektro -- --publish`; update this line with the name it prints.
-export const ELEKTRO_BAUPLAN_PDF_PATH = "/bauplan/elektro-bauplan-36d997ab.pdf";
+export const ELEKTRO_BAUPLAN_PDF_PATH = "/bauplan/elektro-bauplan-16f1ac54.pdf";
 
 type VariantMail = {
   pdfPath: string;

@@ -1,5 +1,5 @@
 // Files in public/bauplan/ that are load-bearing (mail attachments, see HQ CLAUDE.md "load-bearing"): never delete, never overwrite.
-export const PROTECTED = ["agentur-bauplan-52a16b4f.pdf", "elektro-bauplan-36d997ab.pdf"];
+export const PROTECTED = ["agentur-bauplan-52a16b4f.pdf", "elektro-bauplan-16f1ac54.pdf"];
 
 // Older hashed PDFs of this slug that may be deleted after a publish.
 export function staleFiles(slug, files, keep) {

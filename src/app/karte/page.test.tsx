@@ -12,7 +12,7 @@ describe("KartePage", () => {
     expect(screen.getByText("Ajdin Dzafic")).toBeTruthy();
     expect(screen.getByText(/Automatisierung für Betriebe/)).toBeTruthy();
     expect(screen.getByText("ajdin@vrelo-ki.de")).toBeTruthy();
-    expect(screen.getByText("+49 176 4380 6085")).toBeTruthy();
+    expect(screen.getByText("+49 160 8525339")).toBeTruthy();
     const save = screen.getByText("Kontakt speichern").closest("a");
     expect(save?.getAttribute("href")).toBe("/karte/kontakt.vcf");
   });
@@ -21,8 +21,8 @@ describe("KartePage", () => {
     render(<KartePage />);
     expect(screen.getByText("ajdin@vrelo-ki.de").closest("a")?.getAttribute("href"))
       .toBe("mailto:ajdin@vrelo-ki.de");
-    expect(screen.getByText("+49 176 4380 6085").closest("a")?.getAttribute("href"))
-      .toBe("tel:+4917643806085");
+    expect(screen.getByText("+49 160 8525339").closest("a")?.getAttribute("href"))
+      .toBe("tel:+491608525339");
   });
 
   it("anchors the card with the Vrelo brand mark", () => {
