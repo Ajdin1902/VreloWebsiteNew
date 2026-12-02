@@ -34,6 +34,8 @@ export const LEISTUNGEN = {
     titel: "Was soll dir jemand abnehmen?",
     sub: "Nicht sicher, was passt? Das finden wir im Gespräch heraus.",
   },
+  /** The price question of src/lib/faq.ts. */
+  kosten: { frage: "Was kostet eine Automatisierung?", link: "Was kostet das? Die Antwort steht in den FAQ" },
   // In the order of `leistungen`.
   karten: [
     {

@@ -51,8 +51,8 @@ export const HOME: {
   referenzen: { heading: string; link: string };
   ich: { heading: string; text: string[]; link: string };
   start: { heading: string; schritte: { titel: string; text: string }[]; garantie: string };
-  /** `fragen` and `kostenFrage` are questions of src/lib/faq.ts: the answers come from there. */
-  fragen: { heading: string; fragen: string[]; kostenFrage: string; kostenLink: string };
+  /** `fragen` are questions of src/lib/faq.ts: the answers come from there. */
+  fragen: { heading: string; fragen: string[] };
 } = {
   hero: {
     eyebrow: "Digitale KI-Assistenten für deinen Betrieb",
@@ -184,7 +184,7 @@ export const HOME: {
     garantie:
       "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
   },
-  // No price on the homepage: the cost question leads to its FAQ entry.
+  // No price on the homepage and no link to it (Ajdin 2026-12-02); /leistungen links to the FAQ's price.
   fragen: {
     heading: "Was Inhaber vorher fragen.",
     fragen: [
@@ -193,7 +193,5 @@ export const HOME: {
       "Was passiert mit meinen Daten?",
       "Wie lange dauert die Umsetzung?",
     ],
-    kostenFrage: "Was kostet eine Automatisierung?",
-    kostenLink: "Was kostet das? Die Antwort steht in den FAQ",
   },
 };

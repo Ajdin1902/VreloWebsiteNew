@@ -6,8 +6,6 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 import LeistungenPage from "./page";
 import { LEISTUNGEN, leistungen } from "@/lib/leistungenPages";
 import { GARANTIE } from "@/lib/garantie";
-import { faqHref } from "@/lib/faq";
-import { HOME } from "@/lib/home";
 import { referenzen } from "@/lib/referenzen";
 
 describe("/leistungen", () => {
@@ -35,7 +33,7 @@ describe("/leistungen", () => {
 
   it("answers the cost question through the FAQ, without a price", () => {
     const { container } = render(<LeistungenPage />);
-    expect(screen.getByRole("link", { name: HOME.fragen.kostenLink })).toHaveAttribute("href", faqHref(HOME.fragen.kostenFrage));
+    expect(screen.getByRole("link", { name: LEISTUNGEN.kosten.link })).toHaveAttribute("href", "/faq#was-kostet-eine-automatisierung");
     expect(container).not.toHaveTextContent("€");
   });
 

@@ -127,11 +127,10 @@ describe("homepage copy", () => {
     expect(HOME.start.schritte[2].text).toMatch(/Angebot mit festem Preis.*Onboarding.*nichts lernen/);
   });
 
-  it("answers four owner questions with the FAQ's own entries and points to the costs", () => {
+  it("answers four owner questions with the FAQ's own entries", () => {
     const alle = faqGroups.flatMap((g) => g.entries.map((e) => e.question));
     expect(HOME.fragen.fragen).toHaveLength(4);
     for (const f of HOME.fragen.fragen) expect(alle).toContain(f);
-    expect(alle).toContain(HOME.fragen.kostenFrage);
   });
 
   // Ajdin's own wording (2026-12-02).

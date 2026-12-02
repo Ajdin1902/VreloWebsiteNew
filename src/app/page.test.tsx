@@ -145,11 +145,12 @@ describe("homepage", () => {
     expect(container.querySelectorAll('img[src*="assistenten"]')).toHaveLength(9);
   });
 
-  it("answers the owner's questions before the close and links the costs", () => {
+  it("answers the owner's questions before the close", () => {
     render(<Home />);
     const s = screen.getByRole("heading", { level: 2, name: HOME.fragen.heading }).closest("section")!;
     for (const f of HOME.fragen.fragen) expect(within(s).getByText(f)).toBeInTheDocument();
-    expect(within(s).getByRole("link", { name: HOME.fragen.kostenLink })).toHaveAttribute("href", "/faq#was-kostet-eine-automatisierung");
+    // Ajdin 2026-12-02: no price link on the homepage.
+    expect(within(s).queryAllByRole("link")).toEqual([]);
   });
 
   it("closes with Ajdin's face", () => {

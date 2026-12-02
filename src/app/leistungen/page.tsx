@@ -8,7 +8,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { Kopf } from "@/components/leistungen/Kopf";
 import { Stimme } from "@/components/referenzen/Stimme";
 import { faqHref } from "@/lib/faq";
-import { HOME } from "@/lib/home";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { KARTE } from "@/lib/karte";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
@@ -78,7 +77,7 @@ export default function LeistungenPage() {
           <Stimme r={velp} farbe="bg-tiefes-wasser text-papier" />
           <p className="mt-6 flex flex-wrap gap-x-8">
             <WeiterLink href="/referenzen">{beweis.link}</WeiterLink>
-            <WeiterLink href={faqHref(HOME.fragen.kostenFrage)}>{HOME.fragen.kostenLink}</WeiterLink>
+            <WeiterLink href={faqHref(LEISTUNGEN.kosten.frage)}>{LEISTUNGEN.kosten.link}</WeiterLink>
           </p>
         </div>
       </section>
