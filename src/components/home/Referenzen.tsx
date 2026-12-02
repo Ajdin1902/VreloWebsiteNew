@@ -8,7 +8,7 @@ const referenz = (slug: string) => referenzen.find((r) => r.slug === slug)!;
 function Kopf({ r, farbe }: { r: Referenz; farbe: string }) {
   return (
     <div>
-      <p className={`${KICKER} ${farbe}`}>{[r.name, r.label, r.familie?.kurz].filter(Boolean).join(" · ")}</p>
+      <p className={`${KICKER} ${farbe}`}>{[r.name, r.label, r.familie].filter(Boolean).join(" · ")}</p>
       <h3 className={`mt-3 text-balance text-2xl md:text-3xl ${TITEL} leading-[1.04]`}>{r.titel}</h3>
     </div>
   );
@@ -26,15 +26,15 @@ export function Referenzen() {
           <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-tiefes-wasser p-7 text-papier md:p-9`}>
             <Kopf r={mdz} farbe="text-honig" />
             <div>
-              <p className={`whitespace-nowrap text-4xl text-honig min-[360px]:text-5xl lg:text-7xl ${TITEL}`}>{mdz.kennzahl}</p>
-              <p className="mt-2 text-lg font-semibold">{mdz.kennzahlLabel}</p>
+              <p className={`whitespace-nowrap text-4xl text-honig min-[360px]:text-5xl lg:text-7xl ${TITEL}`}>{mdz.zahl!.wert}</p>
+              <p className="mt-2 text-lg font-semibold">{mdz.zahl!.text}</p>
             </div>
           </article>
           <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-gletscher p-7 md:p-9`}>
             <Kopf r={velp} farbe="text-vrelo-petrol" />
             <figure>
-              <blockquote className="text-pretty text-lg font-semibold leading-snug">{velp.stimme!.text}</blockquote>
-              <figcaption className="mt-4 text-sm font-bold">{velp.stimme!.name}</figcaption>
+              <blockquote className="text-pretty text-lg font-semibold leading-snug">{velp.stimme.text}</blockquote>
+              <figcaption className="mt-4 text-sm font-bold">{velp.stimme.name}</figcaption>
             </figure>
           </article>
         </div>

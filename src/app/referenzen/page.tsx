@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
-import { Section } from "@/components/Section";
-import { SectionBackdrop } from "@/components/SectionBackdrop";
-import { Reveal } from "@/components/Reveal";
-import { ClosingCta } from "@/components/ClosingCta";
-import { ReferenzDetail } from "@/components/referenzen/ReferenzDetail";
+import { Fall } from "@/components/referenzen/Fall";
+import { Abschluss } from "@/components/ki-agenten/Abschluss";
+import { TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
+import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { referenzen } from "@/lib/referenzen";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { canonical } from "@/lib/site";
 
-// Named references on one page, readable without a click (spec 2026-11-05).
-// Ajdin's second round: hero straight into two cards side by side, each ending
-// on its own quote. No page-level openGraph: the layout's share card stays.
+// The homepage's look, kept short (Ajdin 2026-12-02): headline, the two cases, the close.
+// No page-level openGraph: the layout's share card stays.
 export const metadata: Metadata = {
   alternates: { canonical: canonical("/referenzen") },
   title: "Referenzen",
@@ -24,24 +21,17 @@ export const metadata: Metadata = {
 export default function ReferenzenPage() {
   return (
     <>
-      <PageHero title="Das sagen die Kunden." src="/images/bg-steps.webp" size="compact" />
+      <div className="bg-papier text-tiefes-wasser">
+        <div className="mx-auto max-w-6xl px-6 pb-2 pt-8 md:pb-4 md:pt-16">
+          <h1 className={`text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>Das sagen die Kunden.</h1>
+        </div>
+      </div>
 
-      <Section tone="warm" className="relative isolate overflow-hidden">
-        <SectionBackdrop src="/images/bg-karst-quelle.webp" tintRgb="244 228 193" tintOpacity={0.7} />
-        <Reveal as="ul" className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-          {referenzen.map((r) => (
-            <li key={r.slug}>
-              <ReferenzDetail referenz={r} />
-            </li>
-          ))}
-        </Reveal>
-      </Section>
+      {referenzen.map((r) => (
+        <Fall key={r.slug} r={r} />
+      ))}
 
-      <ClosingCta
-        heading="Fang klein an."
-        lead="Nimm dir die kostenlose Vorlage für deine Branche. Wenn du danach reden willst, bin ich da."
-        src={CHECK_SRC.referenzen}
-      />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.referenzen} variant="primary" />
 
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }, { name: "Referenzen", path: "/referenzen" }])} />
     </>
