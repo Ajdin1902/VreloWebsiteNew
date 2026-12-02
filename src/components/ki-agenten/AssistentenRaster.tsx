@@ -3,9 +3,9 @@ import type { KI_AGENTEN } from "@/lib/kiAgenten";
 import { FELD, KARTE, KICKER, TITEL } from "./felder";
 
 // The eight, four per row from lg (two from sm, one on a phone), every card in
-// a row as tall as the tallest: robot on its field, kicker, the job as the big
-// word, three ticks right under it (no self-description, Ajdin 2026-12-01). The owner's assistant sits
-// last in honig, apart from the seven it builds on.
+// a row as tall as the tallest: robot on its field, kicker, the name with its
+// HARMONIE initial in colour, the job, three ticks (no self-description, Ajdin
+// 2026-12-01). The owner's assistant stands out in honig.
 export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGENTEN)["assistenten"] }) {
   return (
     <section className="bg-papier text-tiefes-wasser">
@@ -32,7 +32,11 @@ export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGE
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className={`${KICKER} ${f.muted}`}>{a.kicker}</p>
-                  <h3 className={`mt-2 hyphens-auto break-words text-[1.6rem] ${TITEL}`}>{a.job}</h3>
+                  <h3 className={`mt-2 text-4xl ${TITEL}`}>
+                    <span className={f.initiale}>{a.name[0]}</span>
+                    {a.name.slice(1)}
+                  </h3>
+                  <p className="mt-1.5 text-lg font-bold">{a.job}</p>
                   <ul data-haken className="mt-4">
                     {a.haken.map((h) => (
                       <li key={h} className={`flex gap-2 border-t py-2 text-sm font-semibold ${f.linie}`}>

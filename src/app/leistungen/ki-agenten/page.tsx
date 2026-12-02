@@ -2,8 +2,8 @@
 //
 // The eight digital assistants (Ajdin 2026-12-01) in the look of the team PDF:
 // hero, what it means, the eight, the last word, the close that books the
-// Erstgespräch. Where LinkedIn and the film send people. No robot names until
-// the lawyer has checked them. A static segment, so it wins over
+// Erstgespräch. Where LinkedIn and the film send people. With their names
+// since 2026-12-02. A static segment, so it wins over
 // /leistungen/[slug]. Copy: src/lib/kiAgenten.ts.
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
@@ -26,7 +26,7 @@ export default function KiAgentenPage() {
   const k = KI_AGENTEN;
   return (
     <>
-      <AgentenHero hero={k.hero} titel={k.line} src={k.src} />
+      <AgentenHero hero={k.hero} src={k.src} />
       <ErgebnisKarten ergebnisse={k.ergebnisse} />
       <AssistentenRaster assistenten={k.assistenten} />
       <LetztesWort letztesWort={k.letztesWort} />

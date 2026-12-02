@@ -15,9 +15,13 @@ const { src } = KI_AGENTEN;
 
 describe("KI-Agenten sections", () => {
   it("hero: one h1, the 8, the goal and the booking link", () => {
-    const { container } = render(<AgentenHero hero={KI_AGENTEN.hero} titel={KI_AGENTEN.line} src={src} />);
+    const { container } = render(<AgentenHero hero={KI_AGENTEN.hero} src={src} />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(KI_AGENTEN.line);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(KI_AGENTEN.hero.titel);
+    // The word over the picture is decoration, one letter per robot; the alt text says it.
+    expect(container.querySelector("[data-wort]")).toHaveTextContent("HARMONIE");
+    expect(container.querySelector("[data-wort]")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByAltText(/HARMONIE/)).toBeInTheDocument();
     expect(container).toHaveTextContent("8");
     expect(container).toHaveTextContent(KI_AGENTEN.hero.ziel);
     expect(container.querySelectorAll("a[href='/kontakt?src=agenten']")).toHaveLength(1);
@@ -29,13 +33,14 @@ describe("KI-Agenten sections", () => {
     for (const k of KI_AGENTEN.ergebnisse.karten) expect(screen.getByAltText(k.alt)).toBeInTheDocument();
   });
 
-  it("raster: the eight in order, one job heading and three ticks each, the owner's apart", () => {
+  it("raster: the eight in order, name, job and three ticks each, the owner's apart", () => {
     const { container } = render(<AssistentenRaster assistenten={KI_AGENTEN.assistenten} />);
     const karten = [...container.querySelectorAll<HTMLElement>("[data-assistent]")];
     expect(karten.map((k) => k.dataset.assistent)).toEqual(KI_AGENTEN.assistenten.liste.map((a) => a.id));
     karten.forEach((k, i) => {
       const a = KI_AGENTEN.assistenten.liste[i];
-      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.job);
+      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.name);
+      expect(within(k).getByText(a.job)).toBeInTheDocument();
       expect(k.querySelectorAll("[data-haken] li")).toHaveLength(3);
       // Ajdin 2026-12-01: no self-description sentence on the cards, only the ticks.
       expect(k.textContent).not.toContain("„");
