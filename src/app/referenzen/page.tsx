@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fall } from "@/components/referenzen/Fall";
+import { Sicherheit } from "@/components/referenzen/Sicherheit";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,7 +10,7 @@ import { referenzen } from "@/lib/referenzen";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { canonical } from "@/lib/site";
 
-// The homepage's look, kept short (Ajdin 2026-12-02): headline, the two cases, the close.
+// The homepage's look, kept short (Ajdin 2026-12-02): headline, the two cases, Ajdin's number beside the guarantee, the close.
 // No page-level openGraph: the layout's share card stays.
 export const metadata: Metadata = {
   alternates: { canonical: canonical("/referenzen") },
@@ -30,6 +31,8 @@ export default function ReferenzenPage() {
       {referenzen.map((r) => (
         <Fall key={r.slug} r={r} />
       ))}
+
+      <Sicherheit />
 
       <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.referenzen} variant="primary" />
 

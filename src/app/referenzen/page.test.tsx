@@ -5,7 +5,8 @@ const params = vi.hoisted(() => ({ value: new URLSearchParams() }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 
 import ReferenzenPage, { metadata } from "./page";
-import { referenzen, referenzAnchorId } from "@/lib/referenzen";
+import { ERFAHRUNG, referenzen, referenzAnchorId } from "@/lib/referenzen";
+import { GARANTIE } from "@/lib/garantie";
 
 beforeEach(() => {
   params.value = new URLSearchParams();
@@ -18,7 +19,7 @@ const fall = (slug: string) => document.getElementById(referenzAnchorId(slug))!;
 
 // The homepage's look (Ajdin 2026-12-02): blank paper, colour only inside cards, short.
 describe("/referenzen", () => {
-  it("is the headline, the two cases and the close, nothing else", () => {
+  it("is the headline, the two cases, one row and the close, nothing else", () => {
     const { container } = render(<ReferenzenPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Das sagen die Kunden.");
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([...referenzen.map((r) => r.titel), "Fang mit einem an."]);
@@ -50,6 +51,18 @@ describe("/referenzen", () => {
     expect(schritte).toHaveLength(5);
     expect(schritte[0]).toContain("HubSpot");
     expect(schritte[4]).toContain("ClickUp");
+  });
+
+  // The two doubts after two cases: "only two clients" and "what if it fails for me" (Ajdin 2026-12-02).
+  it("puts Ajdin's own number and the guarantee right before the close", () => {
+    render(<ReferenzenPage />);
+    const zahl = screen.getByText(ERFAHRUNG.zahl);
+    const garantie = screen.getByText(GARANTIE.titel);
+    const zu = Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(fall("velp").compareDocumentPosition(zahl) & zu).toBeTruthy();
+    expect(zahl.compareDocumentPosition(garantie) & zu).toBeTruthy();
+    expect(garantie.compareDocumentPosition(screen.getByRole("heading", { name: "Fang mit einem an." })) & zu).toBeTruthy();
+    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", "/faq#wie-funktioniert-die-garantie");
   });
 
   it("books the Erstgespräch and keeps the visitor's own source", () => {

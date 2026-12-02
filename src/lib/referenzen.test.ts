@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { referenzen, referenzAnchorId } from "./referenzen";
+import { ERFAHRUNG, referenzen, referenzAnchorId } from "./referenzen";
 
 // Walk the copy object and collect every string, so the guards below cover
 // every field of every card without listing them by hand. (Same pattern as
@@ -11,7 +11,7 @@ function strings(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
-const all = strings(referenzen);
+const all = strings([referenzen, ERFAHRUNG]);
 const [mdz, velp] = referenzen;
 
 // No Vrelo price ever appears on the site.
@@ -54,6 +54,13 @@ describe("referenzen copy", () => {
 
   it("pins the MDZ number Mirsad confirmed", () => {
     expect(mdz.zahl).toEqual({ wert: "2 Std./Tag", text: "Büroarbeit weniger" });
+  });
+
+  // An employee's work, never a client of the studio; the company stays unnamed (Ajdin 2026-11-04).
+  it("says the 160 hours come from Ajdin's time as an employee", () => {
+    expect(ERFAHRUNG.zahl).toMatch(/^Über 160/);
+    expect(ERFAHRUNG.text).toContain("als Angestellter");
+    expect(ERFAHRUNG.text).not.toMatch(/BMW|Kunde/);
   });
 
   it("never says kostenlos, never leaks private data, spells names in ASCII", () => {

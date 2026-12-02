@@ -25,6 +25,12 @@ export function referenzAnchorId(slug: string): string {
   return `referenz-${slug}`;
 }
 
+// The same numbers as on /ueber-mich. Ajdin's own job, not a client: the text says so (UWG §5).
+export const ERFAHRUNG = {
+  zahl: "Über 160 Std.",
+  text: "sparen meine Automatisierungen jede Woche in der Logistik eines internationalen Automobilkonzerns. Dort habe ich über drei Jahre als Angestellter gearbeitet.",
+};
+
 export const referenzen: Referenz[] = [
   {
     slug: "mdz",
