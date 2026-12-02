@@ -1,51 +1,53 @@
 import Link from "next/link";
-import { Section } from "@/components/Section";
-import { SectionBackdrop } from "@/components/SectionBackdrop";
-import { Reveal } from "@/components/Reveal";
-import { ReferenzCard } from "@/components/referenzen/ReferenzCard";
-import { referenzen } from "@/lib/referenzen";
+import { HOME } from "@/lib/home";
+import { referenzen, type Referenz } from "@/lib/referenzen";
+import { KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
 
-// Homepage references: their own branded band on the warm surface, sitting in the
-// continuous warm run Proof → Referenzen → MerakClose so the page holds the light
-// all the way into the sunset. The bright karst-spring backdrop (a sunlit turquoise
-// river over pale stones) sits under a warm sonnenlicht tint that pulls the cool
-// water toward the amber register while keeping it bright and light. The two
-// project cards are opaque papier proof panels; heading is the deep-espresso
-// #33210f used on Proof. Eyebrow + link are a deep ember #6f4a20: the long link
-// is a warm-dark element over warm-toned water, where the token ember only reaches
-// ~3.9:1 — the deeper ember clears 4.7:1 (small-text AA), measured.
-export function Referenzen() {
+const referenz = (slug: string) => referenzen.find((r) => r.slug === slug)!;
+
+// The kicker carries the family tie for MDZ, so the name never stands without it (UWG §5).
+function Kopf({ r, farbe }: { r: Referenz; farbe: string }) {
   return (
-    <Section id="referenzen" tone="warm" className="relative isolate overflow-hidden scroll-mt-24">
-      <SectionBackdrop src="/images/bg-karst-quelle.webp" tintRgb="244 228 193" tintOpacity={0.7} />
+    <div>
+      <p className={`${KICKER} ${farbe}`}>{[r.name, r.label, r.familie?.kurz].filter(Boolean).join(" · ")}</p>
+      <h3 className={`mt-3 text-balance text-2xl md:text-3xl ${TITEL} leading-[1.04]`}>{r.titel}</h3>
+    </div>
+  );
+}
 
-      <div className="mx-auto max-w-[44rem] text-center">
-        <Reveal as="p" delayMs={0} className="text-sm font-semibold uppercase tracking-wider text-[#6f4a20]">
-          Referenzen
-        </Reveal>
-        <Reveal as="h2" delayMs={80} className="mt-3 text-balance text-3xl font-semibold tracking-tight text-[#33210f] md:text-4xl">
-          So läuft es in echten Betrieben.
-        </Reveal>
+// MDZ with its number, Velp with Alen's words (Mirsad's quote stands under „Harmonie“).
+export function Referenzen() {
+  const mdz = referenz("mdz");
+  const velp = referenz("velp");
+  return (
+    <section id="referenzen" className="scroll-mt-24 bg-papier text-tiefes-wasser">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+        <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{HOME.referenzen.heading}</h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-tiefes-wasser p-7 text-papier md:p-9`}>
+            <Kopf r={mdz} farbe="text-honig" />
+            <div>
+              <p className={`text-6xl text-honig md:text-7xl ${TITEL}`}>{mdz.kennzahl}</p>
+              <p className="mt-2 text-lg font-semibold">{mdz.kennzahlLabel}</p>
+            </div>
+          </article>
+          <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-gletscher p-7 md:p-9`}>
+            <Kopf r={velp} farbe="text-vrelo-petrol" />
+            <figure>
+              <blockquote className="text-pretty text-lg font-semibold leading-snug">{velp.stimme!.text}</blockquote>
+              <figcaption className="mt-4 text-sm font-bold">{velp.stimme!.name}</figcaption>
+            </figure>
+          </article>
+        </div>
+        <p className="mt-6">
+          <Link
+            href="/referenzen"
+            className="rounded-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
+          >
+            {HOME.referenzen.link}
+          </Link>
+        </p>
       </div>
-
-      <Reveal as="ul" delayMs={160} className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
-        {referenzen.map((r) => (
-          <li key={r.slug}>
-            <ReferenzCard referenz={r} />
-          </li>
-        ))}
-      </Reveal>
-
-      <Reveal as="p" delayMs={240} className="mt-10 text-center">
-        <Link
-          href="/referenzen"
-          className="inline-flex items-center gap-1 font-medium text-[#6f4a20] underline decoration-[#6f4a20]/40 underline-offset-4 transition hover:text-[#4d3216] hover:decoration-[#4d3216]"
-        >
-          Beide Projekte im Detail ansehen
-          <span aria-hidden> →</span>
-        </Link>
-      </Reveal>
-
-    </Section>
+    </section>
   );
 }

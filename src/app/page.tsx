@@ -1,13 +1,18 @@
-import { Hero } from "@/components/Hero";
-import { Problem } from "@/components/home/Problem";
-import { DerWeg } from "@/components/home/DerWeg";
-import { WasIchBaue } from "@/components/home/WasIchBaue";
-import { Werkzeuge } from "@/components/home/Werkzeuge";
-import { Proof } from "@/components/home/Proof";
-import { Referenzen } from "@/components/home/Referenzen";
-import { MerakClose } from "@/components/home/MerakClose";
+// The homepage (Ajdin 2026-12-02): the film, the owner's day, more work than
+// people, Harmonie, the eight by department, references, the first steps, the
+// close. Copy: src/lib/home.ts. Plain paper, colour only in the cards.
 import type { Metadata } from "next";
+import { HomeHero } from "@/components/home/HomeHero";
+import { Alltag } from "@/components/home/Alltag";
+import { MehrArbeit } from "@/components/home/MehrArbeit";
+import { Harmonie } from "@/components/home/Harmonie";
+import { Abteilungen } from "@/components/home/Abteilungen";
+import { Referenzen } from "@/components/home/Referenzen";
+import { SoStarten } from "@/components/home/SoStarten";
+import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { JsonLd } from "@/components/JsonLd";
+import { KI_AGENTEN } from "@/lib/kiAgenten";
+import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { professionalServiceLd, breadcrumbLd } from "@/lib/jsonld";
 import { canonical } from "@/lib/site";
 
@@ -18,14 +23,14 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Problem />
-      <DerWeg />
-      <WasIchBaue />
-      <Werkzeuge />
-      <Proof />
+      <HomeHero />
+      <Alltag />
+      <MehrArbeit />
+      <Harmonie />
+      <Abteilungen />
       <Referenzen />
-      <MerakClose />
+      <SoStarten />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.homeClose} />
       <JsonLd data={professionalServiceLd()} />
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }])} />
     </>

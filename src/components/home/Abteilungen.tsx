@@ -1,0 +1,56 @@
+import Image from "next/image";
+import Link from "next/link";
+import { HOME } from "@/lib/home";
+import { KI_AGENTEN, KI_AGENTEN_PATH } from "@/lib/kiAgenten";
+import { CHECK_SRC } from "@/lib/prozessCheckCta";
+import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
+import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
+
+// The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
+export function Abteilungen() {
+  const { heading, zeilen, link, ok } = HOME.abteilungen;
+  return (
+    <section className="bg-papier text-tiefes-wasser">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+        <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {KI_AGENTEN.assistenten.liste.map((a) => {
+            const f = FELD[a.feld];
+            return (
+              <li key={a.id} data-assistent={a.id} className={`${KARTE} flex flex-col ${f.bg} ${f.text}`}>
+                <div className={`relative h-36 sm:h-44 ${FELD[a.bildFeld].bg}`}>
+                  <Image src={a.bild} alt={a.alt} fill sizes="(min-width: 1024px) 270px, 50vw" className="object-contain object-bottom px-3 pt-4" />
+                </div>
+                <div className="p-4 sm:p-5">
+                  <h3 className={`text-2xl sm:text-3xl ${TITEL}`}>
+                    <span className={f.initiale}>{a.name[0]}</span>
+                    {a.name.slice(1)}
+                  </h3>
+                  <p className="mt-1 text-sm font-bold sm:text-base">{a.job}</p>
+                  <p className="mt-2 text-pretty text-sm">{zeilen[a.id]}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6">
+          <Link
+            href={KI_AGENTEN_PATH}
+            className="rounded-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
+          >
+            {link}
+          </Link>
+        </p>
+        <div data-karte className={`${KARTE} mt-8 flex flex-col gap-6 bg-vrelo-petrol p-7 text-papier md:flex-row md:items-end md:justify-between md:p-10`}>
+          <div>
+            <p className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{ok.titel}</p>
+            <p className="mt-4 max-w-xl text-pretty text-lg">{ok.text}</p>
+          </div>
+          <div className="shrink-0">
+            <KontaktButton src={CHECK_SRC.homeWeg} tone="petrol" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

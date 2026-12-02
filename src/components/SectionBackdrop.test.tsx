@@ -24,7 +24,7 @@ describe("SectionBackdrop", () => {
   });
 
   it("tints the overlay with the caller's colour and opacity", () => {
-    const { container } = render(<SectionBackdrop src="/images/bg-problem.webp" tintRgb="244 239 230" tintOpacity={0.75} />);
+    const { container } = render(<SectionBackdrop src="/images/bg-proof.webp" tintRgb="244 239 230" tintOpacity={0.75} />);
     const overlay = container.querySelector<HTMLElement>("div[aria-hidden]");
     // jsdom normalises `rgb(r g b / a)` to `rgba(r, g, b, a)`.
     expect(overlay?.style.backgroundColor).toContain("244, 239, 230");
