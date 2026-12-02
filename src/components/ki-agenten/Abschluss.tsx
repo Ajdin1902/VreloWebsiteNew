@@ -11,13 +11,10 @@ import { KARTE, TITEL } from "./felder";
 export function Abschluss({
   abschluss,
   src,
-  variant = "inverse",
   telefon,
 }: {
   abschluss: (typeof KI_AGENTEN)["abschluss"];
   src: CheckSrc;
-  /** The homepage keeps every call button amber. */
-  variant?: "primary" | "inverse";
   telefon?: string;
 }) {
   return (
@@ -27,7 +24,7 @@ export function Abschluss({
           <h2 className={`text-balance text-4xl md:text-7xl ${TITEL}`}>{abschluss.heading}</h2>
           <p className="mx-auto mt-5 max-w-xl text-pretty text-lg">{abschluss.lead}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <KontaktButton src={src} variant={variant} />
+            <KontaktButton src={src} />
             <div className="flex items-center gap-2">
               <Image
                 src={portraits.sitzend.src}

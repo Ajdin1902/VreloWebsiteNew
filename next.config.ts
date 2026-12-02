@@ -27,13 +27,14 @@ const nextConfig: NextConfig = {
   // the redirect carries the batch as `?src=` so replies stay attributable.
   async redirects() {
     return [
-      // KI-Beratung folded into the Prozess-Audit (2026-11-04): permanent, the page is gone.
-      { source: "/leistungen/ki-beratung", destination: "/leistungen/prozess-audit", permanent: true },
-      // 2026-11-11: four KI pages folded into anchored sections of KI-Automatisierung.
-      { source: "/leistungen/ki-server", destination: "/leistungen/ki-automatisierung#ki-server", permanent: true },
-      { source: "/leistungen/claude", destination: "/leistungen/ki-automatisierung#claude", permanent: true },
-      { source: "/leistungen/ki-betriebssystem", destination: "/leistungen/ki-automatisierung#ki-betriebssystem", permanent: true },
-      { source: "/leistungen/ki-schulung", destination: "/leistungen/ki-automatisierung#ki-schulung", permanent: true },
+      // 2026-12-02: three services instead of nine. Audit and consulting are the first steps on the main page,
+      // the KI pages went into KI-Assistenten. One hop each, links already out never 404.
+      ...["prozess-audit", "ki-beratung"].map((s) => ({ source: `/leistungen/${s}`, destination: "/leistungen", permanent: true })),
+      ...["ki-automatisierung", "ki-server", "claude", "ki-betriebssystem", "ki-schulung"].map((s) => ({
+        source: `/leistungen/${s}`,
+        destination: "/leistungen/ki-agenten",
+        permanent: true,
+      })),
       { source: "/brief", destination: "/prozess-check?src=brief", permanent: false },
       { source: "/brief/:segment", destination: "/prozess-check?src=brief-:segment", permanent: false },
       // Walk-in flyer (HQ: Knowledge/marketing/flyer/flyer-brief.md), same pattern.

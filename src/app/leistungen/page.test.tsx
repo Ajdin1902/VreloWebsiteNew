@@ -1,47 +1,39 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
+
 import LeistungenPage from "./page";
-import { leistungenHub } from "@/lib/leistungenPages";
+import { LEISTUNGEN, leistungen } from "@/lib/leistungenPages";
+import { GARANTIE } from "@/lib/garantie";
+import { referenzen } from "@/lib/referenzen";
 
-// Ajdin 2026-11-11: the hub follows the subpages' order, with the three doors as the Lösung.
 describe("/leistungen", () => {
-  it("puts the line on the hero image, without a button", () => {
+  it("asks what he wants to get rid of and leads to the three services", () => {
     render(<LeistungenPage />);
-    const hero = screen.getByRole("heading", { level: 1, name: "Leistungen" }).closest("section")!;
-    expect(hero.querySelector("img")).not.toBeNull();
-    expect(hero).toHaveTextContent("Ich baue KI- und Prozessautomatisierungen, richte sie ein und halte sie am Laufen.");
-    expect(hero.querySelectorAll("a")).toHaveLength(0);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Was soll dir jemand abnehmen?");
+    for (const l of leistungen) expect(screen.getByRole("link", { name: `${l.label} ansehen` })).toHaveAttribute("href", l.href);
+    for (const k of LEISTUNGEN.karten) expect(screen.getByRole("heading", { level: 2, name: k.titel })).toBeInTheDocument();
   });
 
-  // Ajdin 2026-11-12: no Kennst du das? on the hub either.
-  it("runs the three doors, proof, Warum ich and the close, nothing else", () => {
+  it("shows the three steps with the Fahrplan and the guarantee", () => {
     const { container } = render(<LeistungenPage />);
-    const h2s = [...container.querySelectorAll("h2")].map((h) => h.textContent?.trim());
-    expect(h2s).toEqual([
-      "Prüfen",
-      "Bauen",
-      "Betreiben",
-      leistungenHub.szenen.heading,
-      "Warum ich",
-      leistungenHub.cta.heading,
-    ]);
-    expect(container.textContent).not.toContain("Kennst du das?");
-    expect(container.textContent).not.toContain("Wenn du mit mir baust");
-    expect(container.textContent).not.toContain("Woran es bei den meisten scheitert");
+    expect(container.querySelectorAll("ol > li")).toHaveLength(3);
+    expect(screen.getByRole("heading", { level: 3, name: "Fahrplan" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: LEISTUNGEN.umsetzung.titel })).toBeInTheDocument();
+    expect(container).not.toHaveTextContent("Dein erster Assistent");
+    expect(container).toHaveTextContent(GARANTIE.titel);
   });
 
-  it("closes on the Vorlagen with the hub's own src", () => {
+  it("proves it with Alen's words and leads to the Referenzen", () => {
     render(<LeistungenPage />);
-    const links = screen.getAllByRole("link", { name: /Kostenlose Vorlagen ansehen/ });
-    expect(links.at(-1)).toHaveAttribute("href", "/vorlagen?src=leistungen-close");
+    expect(screen.getByText(referenzen.find((r) => r.slug === "velp")!.stimme.text)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: LEISTUNGEN.beweis.link })).toHaveAttribute("href", "/referenzen");
   });
 
-  // Ajdin 2026-11-11: the KI-Agenten examples get their own card in the Bauen row.
-  it("shows the KI-Agenten page as a card under Bauen", () => {
+  it("books the Erstgespräch, never the Vorlagen", () => {
     const { container } = render(<LeistungenPage />);
-    const bauen = container.querySelector("#gruppe-bauen")!.closest("section")!;
-    const hrefs = [...bauen.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(["/leistungen/prozessautomatisierung", "/leistungen/ki-automatisierung", "/leistungen/ki-agenten"]);
-    expect(bauen).toHaveTextContent("KI-Agenten");
+    expect(container.querySelectorAll("a[href='/kontakt?src=leistungen']")).toHaveLength(2);
+    expect(container.querySelector("a[href^='/vorlagen']")).toBeNull();
   });
 });

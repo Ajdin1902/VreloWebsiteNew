@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import sitemap from "./sitemap";
 import { siteUrl } from "@/lib/site";
 import { getAllArticles } from "@/lib/ratgeber";
-import { leistungenPages } from "@/lib/leistungenPages";
+import { leistungen } from "@/lib/leistungenPages";
 
 describe("sitemap", () => {
   it("includes the core live routes and excludes unbuilt ones", () => {
@@ -64,9 +64,9 @@ describe("sitemap", () => {
     expect(urls).not.toContain(`${siteUrl}/karte`);
     expect(urls).not.toContain(`${siteUrl}/karte/qr`);
   });
-  it("lists all nine Leistungen subpages", () => {
+  it("lists the three Leistungen subpages and none of the folded ones", () => {
     const urls = sitemap().map((e) => e.url);
-    for (const p of leistungenPages) expect(urls).toContain(`${siteUrl}/leistungen/${p.slug}`);
+    expect(urls.filter((u) => u.includes("/leistungen/"))).toEqual(leistungen.map((l) => `${siteUrl}${l.href}`));
   });
   it("lists the Claude-Gehirn gift page", () => {
     const urls = sitemap().map((e) => e.url);

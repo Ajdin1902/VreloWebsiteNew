@@ -6,7 +6,7 @@
 // Since 2026-12-02 with their names (Ajdin), in the order that spells HARMONIE.
 // Rules: never the replaced names (tested); no price, no client, no numbers;
 // the assistant for the owner stands out, never „included“.
-// `title` and `line` also feed the Leistungen menu (leistungenPages.ts).
+// `title` also names the page in the Leistungen menu (leistungenPages.ts).
 import { CHECK_SRC, type CheckSrc } from "@/lib/prozessCheckCta";
 
 export const KI_AGENTEN_PATH = "/leistungen/ki-agenten";
@@ -33,6 +33,8 @@ const BILD = "/images/assistenten";
 
 export const KI_AGENTEN: {
   title: string;
+  /** The <title> in Google: both words people search for. */
+  metaTitle: string;
   line: string;
   metaDescription: string;
   src: CheckSrc;
@@ -50,13 +52,14 @@ export const KI_AGENTEN: {
   };
   abschluss: { heading: string; lead: string; reihe: string; reiheAlt: string };
 } = {
-  title: "KI-Agenten",
+  title: "KI-Assistenten",
+  metaTitle: "KI-Assistenten und KI-Agenten für Betriebe",
   line: "Acht digitale Assistenten nehmen deinem Team die stressige Arbeit ab.",
   metaDescription:
     "Acht digitale Assistenten für deinen Betrieb: Marketing, Vertrieb, Buchhaltung, Büro, Projektdoku, Kundenservice, Personal und einer für dich.",
   src: CHECK_SRC.kiAgenten,
   hero: {
-    eyebrow: "KI-Agenten",
+    eyebrow: "KI-Assistenten",
     titel: "Acht digitale Assistenten für mehr Harmonie bei der Arbeit.",
     sub: "Sie nehmen deinem Team die stressige Arbeit ab.",
     wort: "HARMONIE",

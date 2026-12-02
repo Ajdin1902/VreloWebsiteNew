@@ -23,6 +23,8 @@ export type WartungTier = {
   /** Monthly net price; none for Partner (on request). */
   preisNetto?: number;
   grenze?: string;
+  /** The tier's card on the Betreuung page; everything else stands in the table. */
+  kurz: [string, string, string];
   zeilen: Record<WartungZeile, string[]>;
 };
 
@@ -43,6 +45,7 @@ export const wartungTiers: WartungTier[] = [
     name: "Minimum",
     motto: "Ich halte dein System aktuell",
     preisNetto: 95,
+    kurz: ["Updates für Server und Programme", "Fehler in 72 Stunden behoben", "Jeden Monat eine kurze Notiz"],
     zeilen: {
       zeit: ["Nicht enthalten"],
       fehler: ["72 Stunden"],
@@ -59,6 +62,7 @@ export const wartungTiers: WartungTier[] = [
     name: "Basis",
     motto: "Ich passe im Hintergrund auf",
     preisNetto: 249,
+    kurz: ["Alles aus Minimum", "Echter Alarm, Fehler in 48 Stunden behoben", "Alle 4 Wochen ein Call, wenn du willst"],
     zeilen: {
       zeit: ["Alle 4 Wochen 30 Minuten Call, wenn du ihn brauchst", "Fragen per E-Mail"],
       fehler: ["48 Stunden"],
@@ -75,6 +79,7 @@ export const wartungTiers: WartungTier[] = [
     name: "Standard",
     motto: "Ich bin regelmäßig an deiner Seite",
     preisNetto: 945,
+    kurz: ["Alles aus Basis", "Fehler in 24 Stunden behoben", "Drei Änderungen im Monat"],
     zeilen: {
       zeit: ["Alle 2 Wochen 30 Minuten Call", "Antwort auf deine Fragen am selben Werktag"],
       fehler: ["24 Stunden"],
@@ -91,6 +96,7 @@ export const wartungTiers: WartungTier[] = [
     name: "Partner",
     motto: "Ich bin Teil von deinem Team",
     grenze: "Für höchstens zwei Betriebe",
+    kurz: ["Alles aus Standard", "Fehler in 12 Stunden behoben", "Jede Woche 90 Minuten mit mir"],
     zeilen: {
       zeit: ["Jede Woche 90 Minuten Arbeitssitzung", "Direkter Draht per Telegram oder WhatsApp, Antwort in 2 Stunden", "Ein Tag im Monat mit deinem Team"],
       fehler: ["12 Stunden"],
@@ -104,7 +110,10 @@ export const wartungTiers: WartungTier[] = [
   },
 ];
 
-export const WARTUNG_TITEL = "Die vier Stufen unterscheiden sich darin, wie viel Zeit du von mir bekommst.";
+export const WARTUNG_TITEL = "Vier Stufen. Du wählst, wie viel du brauchst.";
+
+/** Beside the cards: their fix times count working hours, like the table's row. */
+export const WARTUNG_FEHLERZEIT = "Die Zeiten für Fehler zählen Montag bis Freitag, 7 bis 17 Uhr.";
 
 // Ajdin 2026-11-11: three months minimum, then monthly. Every cancellation line says this.
 export const WARTUNG_KUENDIGUNG = "Ab dem 3. Monat monatlich kündbar.";

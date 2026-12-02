@@ -35,7 +35,7 @@ export default function ReferenzenPage() {
 
       <Sicherheit />
 
-      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.referenzen} variant="primary" telefon={KARTE.phone} />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.referenzen} telefon={KARTE.phone} />
 
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }, { name: "Referenzen", path: "/referenzen" }])} />
     </>

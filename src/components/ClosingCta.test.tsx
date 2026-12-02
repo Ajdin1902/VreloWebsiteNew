@@ -11,9 +11,9 @@ describe("ClosingCta", () => {
   });
 
   it("sends the primary button to the check with the caller's slug", () => {
-    render(<ClosingCta heading="h" lead="l" src="leistungen-close" />);
+    render(<ClosingCta heading="h" lead="l" src="ratgeber" />);
     const cta = screen.getByRole("link", { name: "Kostenlose Vorlagen ansehen" });
-    expect(cta).toHaveAttribute("href", "/vorlagen?src=leistungen-close");
+    expect(cta).toHaveAttribute("href", "/vorlagen?src=ratgeber");
   });
 
   it("has no Erstgespräch link under the Vorlagen button (Ajdin 2026-11-11)", () => {
@@ -31,7 +31,7 @@ describe("ClosingCta", () => {
 
   // 2026-10-01: every close carries the founder's sitting photo.
   it("shows the founder photo beside the close on every caller", () => {
-    render(<ClosingCta heading="h" lead="l" src="leistungen-close" />);
+    render(<ClosingCta heading="h" lead="l" src="ratgeber" />);
     expect(screen.getByRole("img", { name: portraits.sitzend.alt })).toHaveAttribute(
       "src",
       expect.stringContaining("portrait-sitzend"),

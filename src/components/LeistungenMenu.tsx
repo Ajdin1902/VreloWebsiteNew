@@ -8,10 +8,8 @@ const linkFocus =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-papier focus-visible:ring-vrelo-petrol";
 
 // Desktop „Leistungen“: the label stays a link to the hub, a separate toggle
-// opens the grouped panel (click/keyboard, never hover-only). Escape closes and
+// opens the three services (click/keyboard, never hover-only). Escape closes and
 // returns focus to the toggle; a click outside or focus leaving closes it.
-// The panel is positioned against the header <nav> (which is `relative`), so it
-// never overflows the viewport at md widths.
 export function LeistungenMenu({ pathname }: { pathname: string | null }) {
   // The panel remembers the route it was opened on, so it is closed on any
   // other route: the Header persists across client navigation, and a stale
@@ -53,7 +51,7 @@ export function LeistungenMenu({ pathname }: { pathname: string | null }) {
   const inSection = pathname?.startsWith("/leistungen") ?? false;
 
   return (
-    <div ref={wrapRef} className="flex items-center gap-1">
+    <div ref={wrapRef} className="relative flex items-center gap-1">
       <Link
         href="/leistungen"
         onClick={() => setOpen(false)}
@@ -77,37 +75,21 @@ export function LeistungenMenu({ pathname }: { pathname: string | null }) {
       </button>
 
       {open ? (
-        <div
-          id="leistungen-menu"
-          className="absolute inset-x-6 top-full z-50 mx-auto mt-2 grid max-w-3xl gap-6 rounded-2xl border border-faden bg-papier p-6 shadow-deepwater sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {leistungenMenu.map((g) => (
-            <div key={g.label}>
-              <p className="text-xs font-semibold uppercase tracking-wider text-stumm">{g.label}</p>
-              <ul className="mt-3 flex flex-col gap-2">
-                {g.items.map((it) => (
-                  <li key={it.href}>
-                    <Link
-                      href={it.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={pathname === it.href ? "page" : undefined}
-                      className={`text-sm text-tinte hover:text-vrelo-petrol aria-[current=page]:font-semibold aria-[current=page]:text-vrelo-petrol ${linkFocus}`}
-                    >
-                      {it.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <ul id="leistungen-menu" className="absolute left-0 top-full z-50 mt-4 w-72 rounded-2xl border border-faden bg-papier p-3 shadow-deepwater">
+          {leistungenMenu.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === l.href ? "page" : undefined}
+                className={`block px-3 py-2.5 font-semibold text-tiefes-wasser hover:text-vrelo-petrol aria-[current=page]:text-vrelo-petrol ${linkFocus}`}
+              >
+                {l.label}
+                <span className="block text-sm font-normal text-tinte">{l.kurz}</span>
+              </Link>
+            </li>
           ))}
-          <Link
-            href="/leistungen"
-            onClick={() => setOpen(false)}
-            className={`text-sm font-semibold text-vrelo-petrol sm:col-span-2 lg:col-span-4 ${linkFocus}`}
-          >
-            Alle Leistungen <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        </ul>
       ) : null}
     </div>
   );

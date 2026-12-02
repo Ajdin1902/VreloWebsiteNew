@@ -105,11 +105,11 @@ coverAlt: "Alt"
 
   it("reads a known kategorie and leistung", () => {
     const a = parseArticle("x.mdx", `${base}kategorie: "Grundlagen"
-leistung: "ki-automatisierung"
+leistung: "ki-agenten"
 ---
 Text.`);
     expect(a.kategorie).toBe("Grundlagen");
-    expect(a.leistung).toBe("ki-automatisierung");
+    expect(a.leistung).toBe("ki-agenten");
   });
 
   it("accepts Meinung as a kategorie for opinion pieces", () => {

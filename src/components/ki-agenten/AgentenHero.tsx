@@ -17,7 +17,7 @@ export function AgentenHero({ hero, src }: { hero: (typeof KI_AGENTEN)["hero"]; 
         <h1 className={`mt-4 max-w-4xl text-balance text-4xl md:text-6xl ${TITEL}`}>{hero.titel}</h1>
         <p className="mt-5 max-w-xl text-pretty text-lg md:text-xl">{hero.sub}</p>
         <div className="mt-8">
-          <KontaktButton src={src} variant="inverse" />
+          <KontaktButton src={src} />
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-[1fr_17rem]">
           <div className={`${KARTE} @container relative aspect-[16/9] bg-gletscher`}>

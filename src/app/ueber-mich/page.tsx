@@ -136,7 +136,7 @@ export default function UeberMichPage() {
         </section>
       </div>
 
-      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.ueberMich} variant="primary" telefon={KARTE.phone} />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.ueberMich} telefon={KARTE.phone} />
 
       <JsonLd data={personLd()} />
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }, { name: "Über mich", path: "/ueber-mich" }])} />

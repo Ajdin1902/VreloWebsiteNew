@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   wartungTiers,
   wartungZeilen,
+  WARTUNG_FEHLERZEIT,
   WARTUNG_HINWEIS,
   WARTUNG_TITEL,
   WARTUNG_KUENDIGUNG,
@@ -132,11 +133,22 @@ describe("wartung tiers (Ajdin 2026-11-11, four tiers since 2026-11-12)", () => 
     expect(txt(wartungTiers[2].zeilen.zeit)).toMatch(/2 Wochen/);
   });
 
+  // The cards on /leistungen/betreuung: short, and nothing the full table does not say.
+  it("sums each tier up in three points that match the table", () => {
+    for (const t of wartungTiers) {
+      expect(t.kurz, t.id).toHaveLength(3);
+      for (const p of t.kurz) expect(p.length, p).toBeLessThanOrEqual(48);
+      expect(txt(t.kurz), t.id).toContain(`in ${t.zeilen.fehler[0]} behoben`);
+    }
+    for (const [i, name] of [[1, "Minimum"], [2, "Basis"], [3, "Standard"]] as const) expect(wartungTiers[i].kurz[0]).toBe(`Alles aus ${name}`);
+    expect(WARTUNG_FEHLERZEIT).toContain("Montag bis Freitag, 7 bis 17 Uhr");
+  });
+
   it("passes the copy guards", () => {
-    expect(WARTUNG_TITEL).toBe("Die vier Stufen unterscheiden sich darin, wie viel Zeit du von mir bekommst.");
+    expect(WARTUNG_TITEL).toBe("Vier Stufen. Du wählst, wie viel du brauchst.");
     for (const t of wartungTiers)
-      for (const s of [t.name, t.motto, t.grenze ?? "", ...Object.values(t.zeilen).flat()]) expect(findCopyIssues(s), s).toEqual([]);
-    for (const s of [WARTUNG_TITEL, WARTUNG_HINWEIS, ...wartungZeilen.map((z) => z.label)]) expect(findCopyIssues(s), s).toEqual([]);
+      for (const s of [t.name, t.motto, t.grenze ?? "", ...t.kurz, ...Object.values(t.zeilen).flat()]) expect(findCopyIssues(s), s).toEqual([]);
+    for (const s of [WARTUNG_TITEL, WARTUNG_HINWEIS, WARTUNG_FEHLERZEIT, ...wartungZeilen.map((z) => z.label)]) expect(findCopyIssues(s), s).toEqual([]);
   });
 
   // Never Vrelo hosting: the server stays the client's (n8n licence, ownership promise).

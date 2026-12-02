@@ -67,16 +67,9 @@ describe("bare routes", () => {
 });
 
 describe("leistungenMenu", () => {
-  it("groups the four subpages behind three doors (2026-11-11)", () => {
-    expect(leistungenMenu.map((g) => g.label)).toEqual(["Prüfen", "Bauen", "Betreiben"]);
-    expect(leistungenMenu.flatMap((g) => g.items)).toHaveLength(5);
-    expect(leistungenMenu[0].items).toEqual([{ href: "/leistungen/prozess-audit", label: "Prozess-Audit" }]);
-    expect(leistungenMenu[1].items[1]).toEqual({ href: "/leistungen/ki-automatisierung", label: "KI-Automatisierung" });
-  });
-
-  // Ajdin 2026-11-11: the KI-Agenten examples get linked from the menu, under Bauen.
-  it("lists the KI-Agenten page under Bauen, after KI-Automatisierung", () => {
-    expect(leistungenMenu[1].items[2]).toEqual({ href: "/leistungen/ki-agenten", label: "KI-Agenten" });
+  it("lists the three services, nothing else (Ajdin 2026-12-02)", () => {
+    expect(leistungenMenu.map((l) => l.label)).toEqual(["KI-Assistenten", "Prozessautomatisierung", "Betreuung & Wartung"]);
+    expect(leistungenMenu[0].href).toBe("/leistungen/ki-agenten");
   });
 });
 

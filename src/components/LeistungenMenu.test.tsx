@@ -9,15 +9,15 @@ describe("LeistungenMenu", () => {
     render(<LeistungenMenu pathname="/" />);
     expect(screen.getByRole("link", { name: "Leistungen" })).toHaveAttribute("href", "/leistungen");
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("link", { name: "KI-Schulung" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /KI-Assistenten/ })).toBeNull();
   });
 
-  it("opens on click with all four services and an overview link", () => {
+  it("opens on click with the three services", () => {
     render(<LeistungenMenu pathname="/" />);
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: "KI-Automatisierung" })).toHaveAttribute("href", "/leistungen/ki-automatisierung");
-    expect(screen.getByRole("link", { name: /Alle Leistungen/ })).toHaveAttribute("href", "/leistungen");
+    expect(screen.getByRole("link", { name: /^KI-Assistenten/ })).toHaveAttribute("href", "/leistungen/ki-agenten");
+    expect(document.querySelectorAll("#leistungen-menu a")).toHaveLength(3);
   });
 
   it("closes on Escape and returns focus to the toggle", () => {
@@ -47,7 +47,7 @@ describe("LeistungenMenu", () => {
     render(<LeistungenMenu pathname="/leistungen/betreuung" />);
     expect(screen.getByRole("link", { name: "Leistungen" })).toHaveClass("text-vrelo-petrol");
     fireEvent.click(toggle());
-    expect(screen.getByRole("link", { name: "Betreuung & Wartung" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: /^Betreuung & Wartung/ })).toHaveAttribute("aria-current", "page");
   });
 
   it("closes when the route changes (Header persists across navigation)", () => {

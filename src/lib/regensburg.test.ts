@@ -45,12 +45,11 @@ describe("Regensburg page copy", () => {
     expect(REGENSBURG.bloecke.some((b) => b.text.includes("Betrieb meines Vaters"))).toBe(true);
   });
 
-  it("links the three build doors and the references", () => {
+  it("links what I build and the references", () => {
     const hrefs = REGENSBURG.bloecke.flatMap((b) => (b.links ?? []).map((l) => l.href));
     expect(hrefs).toEqual([
-      "/leistungen/prozess-audit",
+      "/leistungen/ki-agenten",
       "/leistungen/prozessautomatisierung",
-      "/leistungen/ki-automatisierung",
       "/referenzen",
     ]);
   });

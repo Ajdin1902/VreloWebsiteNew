@@ -1,5 +1,5 @@
 import { BAUPLAN_BASE } from "@/lib/bauplan";
-import { leistungGroups, leistungEintraege } from "@/lib/leistungenPages";
+import { leistungen } from "@/lib/leistungenPages";
 
 export type NavLink = { href: string; label: string };
 
@@ -74,11 +74,5 @@ export function isBareRoute(pathname: string | null): boolean {
   return pathname !== null && bareRoutes.includes(pathname);
 }
 
-export type NavGroup = { label: string; items: NavLink[] };
-
-// The Leistungen dropdown (spec 2026-10-01 §3.3), derived from the page data so
-// the nav can never list a service that has no page.
-export const leistungenMenu: NavGroup[] = leistungGroups.map((g) => ({
-  label: g.label,
-  items: leistungEintraege(g.id).map(({ href, label }) => ({ href, label })),
-}));
+// The Leistungen dropdown: the three services (Ajdin 2026-12-02).
+export const leistungenMenu = leistungen;

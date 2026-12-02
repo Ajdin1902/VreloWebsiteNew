@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { getLeistungPage, type LeistungSlug } from "@/lib/leistungenPages";
+import { getLeistung, type LeistungSlug } from "@/lib/leistungenPages";
 import { vorlageBauplaene } from "@/lib/vorlagen";
 
 // "Meinung" holds the founder's opinion pieces, kept apart from the search-driven guides.
@@ -54,7 +54,7 @@ export function parseArticle(filename: string, raw: string): Article {
     throw new Error(`Ratgeber article "${slug}" has an unknown kategorie: ${kategorie}`);
   }
   const leistung = data.leistung === undefined ? undefined : String(data.leistung);
-  if (leistung !== undefined && !getLeistungPage(leistung)) {
+  if (leistung !== undefined && !getLeistung(leistung)) {
     throw new Error(`Ratgeber article "${slug}" has an unknown leistung: ${leistung}`);
   }
   const bauplan = data.bauplan === undefined ? undefined : String(data.bauplan);

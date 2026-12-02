@@ -14,7 +14,7 @@ import { getArticleSlugs, getArticleBySlug, draftsVisible, type Article } from "
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { canonical } from "@/lib/site";
 import Link from "next/link";
-import { getLeistungPage } from "@/lib/leistungenPages";
+import { getLeistung } from "@/lib/leistungenPages";
 import { VORLAGEN_PATH, vorlageBauplaene } from "@/lib/vorlagen";
 
 export function generateStaticParams() {
@@ -75,7 +75,7 @@ export default async function ArticlePage(
                 href={`/leistungen/${article.leistung}`}
                 className="rounded-sm font-medium text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-lesepapier focus-visible:ring-vrelo-petrol"
               >
-                {getLeistungPage(article.leistung)?.navLabel}
+                {getLeistung(article.leistung)?.label}
               </Link>
             </p>
           ) : null}

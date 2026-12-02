@@ -1,4 +1,4 @@
-import { WARTUNG_HINWEIS, WARTUNG_PREIS_LABEL, WARTUNG_PREIS_ZUSATZ, wartungPreis, wartungTiers, wartungZeilen, type WartungTier } from "@/lib/wartung";
+import { WARTUNG_PREIS_LABEL, WARTUNG_PREIS_ZUSATZ, wartungPreis, wartungTiers, wartungZeilen, type WartungTier } from "@/lib/wartung";
 
 // The four Wartung tiers side by side with their prices (Ajdin 2026-11-11, four
 // tiers and Partner on request since 2026-11-12). A real table from lg up (four
@@ -63,7 +63,7 @@ const bandLabel = "text-sm font-semibold uppercase tracking-wide text-honig";
 export function WartungTabelle() {
   return (
     <>
-      <div className="mt-10 hidden lg:block">
+      <div className="mt-6 hidden lg:block">
         <table className="w-full table-fixed border-separate border-spacing-0 text-left">
           <thead>
             <tr>
@@ -125,7 +125,7 @@ export function WartungTabelle() {
         </table>
       </div>
 
-      <div className="mt-10 flex flex-col gap-6 lg:hidden">
+      <div className="mt-6 flex flex-col gap-6 lg:hidden">
         {wartungTiers.map((t) => (
           <article
             key={t.id}
@@ -160,8 +160,6 @@ export function WartungTabelle() {
           </article>
         ))}
       </div>
-
-      <p className="mt-8 max-w-3xl text-pretty text-tinte">{WARTUNG_HINWEIS}</p>
     </>
   );
 }

@@ -2,8 +2,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
 import { getAllArticles } from "@/lib/ratgeber";
-import { leistungenPages } from "@/lib/leistungenPages";
-import { KI_AGENTEN_PATH } from "@/lib/kiAgenten";
+import { leistungen } from "@/lib/leistungenPages";
 import { VORLAGEN_PATH, vorlageBauplaene } from "@/lib/vorlagen";
 import { REGENSBURG_PATH } from "@/lib/regensburg";
 
@@ -11,8 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/leistungen",
-    ...leistungenPages.map((p) => `/leistungen/${p.slug}`),
-    KI_AGENTEN_PATH,
+    ...leistungen.map((l) => l.href),
     "/referenzen",
     REGENSBURG_PATH,
     "/prozess-check",

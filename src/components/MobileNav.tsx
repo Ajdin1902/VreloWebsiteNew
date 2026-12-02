@@ -90,26 +90,19 @@ export function MobileNav() {
                   {l.label}
                 </Link>
                 {l.href === "/leistungen" ? (
-                  <div className="mb-2 ml-1 border-l border-gletscher/25 pl-4">
-                    {leistungenMenu.map((g) => (
-                      <div key={g.label} className="mt-2">
-                        <p className="text-xs uppercase tracking-wider text-gletscher/70">{g.label}</p>
-                        <ul className="mt-1 flex flex-col">
-                          {g.items.map((it) => (
-                            <li key={it.href}>
-                              <Link
-                                href={it.href}
-                                onClick={() => setOpen(false)}
-                                className="block rounded-sm py-1.5 text-base text-gletscher hover:text-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser focus-visible:ring-honig"
-                              >
-                                {it.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                  <ul className="mb-2 ml-1 border-l border-gletscher/25 pl-4">
+                    {leistungenMenu.map((it) => (
+                      <li key={it.href}>
+                        <Link
+                          href={it.href}
+                          onClick={() => setOpen(false)}
+                          className="block rounded-sm py-2 text-base text-gletscher hover:text-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser focus-visible:ring-honig"
+                        >
+                          {it.label}
+                        </Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 ) : null}
               </li>
             ))}

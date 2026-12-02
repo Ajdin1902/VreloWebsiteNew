@@ -3,7 +3,7 @@
 // approved; stop-slop applied). One honest page, never a template doorway (Knowledge/todos.md).
 // Visits are promised for Regensburg only (Ajdin 2026-11-12). MDZ appears only as
 // „der Betrieb meines Vaters“ (UWG §5, same as /referenzen).
-import { leistungHref } from "@/lib/leistungenPages";
+import { leistungen } from "@/lib/leistungenPages";
 
 export const REGENSBURG_PATH = "/automatisierung-regensburg";
 
@@ -32,11 +32,7 @@ export const REGENSBURG = {
     {
       heading: "Was ich baue",
       text: "Zuerst prüfe ich, wo bei dir die Zeit hingeht. Dann automatisiere ich die Aufgabe, die dich am meisten kostet, zum Beispiel Rechnungen oder Angebote. Das System läuft auf deinem eigenen Server und gehört dir.",
-      links: [
-        { label: "Prozess-Audit", href: leistungHref("prozess-audit") },
-        { label: "Prozessautomatisierung", href: leistungHref("prozessautomatisierung") },
-        { label: "KI-Automatisierung", href: leistungHref("ki-automatisierung") },
-      ],
+      links: leistungen.slice(0, 2).map(({ label, href }) => ({ label, href })),
     },
     {
       heading: "Schon gebaut in Regensburg",

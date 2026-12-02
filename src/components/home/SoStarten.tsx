@@ -5,9 +5,10 @@ import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 
 const FELDER: Feld[] = ["gletscher", "sonnenlicht", "vrelo-petrol"];
 
-// The first three steps, then the guarantee.
-export function SoStarten() {
-  const { heading, schritte, garantie } = HOME.start;
+// The first three steps, then the guarantee. /leistungen names its own third step.
+export function SoStarten({ dritter }: { dritter?: { titel: string; text: string } }) {
+  const { heading, garantie } = HOME.start;
+  const schritte = dritter ? [...HOME.start.schritte.slice(0, 2), dritter] : HOME.start.schritte;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 py-8 md:py-16">

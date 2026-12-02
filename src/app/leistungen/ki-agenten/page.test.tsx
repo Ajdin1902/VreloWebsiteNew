@@ -14,7 +14,7 @@ const NAMEN = /\b(Henri|Hugo|Alma|Mila|Odin|Nora)\b/;
 
 describe("/leistungen/ki-agenten", () => {
   it("sets title, description and canonical", () => {
-    expect(metadata.title).toBe(KI_AGENTEN.title);
+    expect(metadata.title).toBe(KI_AGENTEN.metaTitle);
     expect(metadata.description).toBe(KI_AGENTEN.metaDescription);
     expect(metadata.alternates?.canonical).toBe(canonical(KI_AGENTEN_PATH));
   });

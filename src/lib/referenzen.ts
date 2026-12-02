@@ -13,7 +13,7 @@ export type Referenz = {
   logo: { src: string; width: number; height: number };
   familie?: string;
   stimme: { text: string; name: string }; // the owner's approved quote
-  zahl?: { wert: string; text: string }; // Velp: none until Alen approves one
+  zahl?: { wert: string; text: string }; // confirmed by the owner (Velp: Alen, 2026-12-02)
   titel: string;
   vorher: string;
   jetzt: string[];
@@ -63,6 +63,7 @@ export const referenzen: Referenz[] = [
       text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten.“",
       name: "Alen Purisic",
     },
+    zahl: { wert: "Rund 5 Std.", text: "Arbeit weniger pro Kunde" },
     titel: "Vom Angebot bis zum Kundenordner läuft alles von selbst.",
     vorher: "Früher: jede Info von Hand in drei Programmen nachgetragen.",
     jetzt: [

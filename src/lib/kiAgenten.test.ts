@@ -20,7 +20,10 @@ function strings(v: unknown): string[] {
 describe("KI-Agenten: the eight assistants", () => {
   it("keeps the menu fields", () => {
     expect(KI_AGENTEN_PATH).toBe("/leistungen/ki-agenten");
-    expect(KI_AGENTEN.title).toBe("KI-Agenten");
+    expect(KI_AGENTEN.title).toBe("KI-Assistenten");
+    expect(KI_AGENTEN.hero.eyebrow).toBe("KI-Assistenten");
+    // Both words people search for; the address stays /ki-agenten.
+    expect(KI_AGENTEN.metaTitle).toBe("KI-Assistenten und KI-Agenten für Betriebe");
     expect(KI_AGENTEN.line).toBe("Acht digitale Assistenten nehmen deinem Team die stressige Arbeit ab.");
     expect(KI_AGENTEN.line.length).toBeLessThanOrEqual(90);
     expect(KI_AGENTEN.src).toBe("agenten");
