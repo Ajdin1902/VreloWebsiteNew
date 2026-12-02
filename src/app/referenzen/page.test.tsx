@@ -75,6 +75,11 @@ describe("/referenzen", () => {
     expect(screen.getByRole("link", { name: "Erstgespräch buchen" })).toHaveAttribute("href", "/kontakt?src=linkedin");
   });
 
+  it("shows Ajdin's business number beside the button, tappable", () => {
+    render(<ReferenzenPage />);
+    expect(screen.getByRole("link", { name: "+49 160 8525339" })).toHaveAttribute("href", "tel:+491608525339");
+  });
+
   it("keeps its description in the search-snippet budget and the layout's share card", () => {
     expect(String(metadata.description).length).toBeLessThanOrEqual(170);
     expect(metadata.openGraph).toBeUndefined();

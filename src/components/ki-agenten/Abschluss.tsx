@@ -12,11 +12,13 @@ export function Abschluss({
   abschluss,
   src,
   variant = "inverse",
+  telefon,
 }: {
   abschluss: (typeof KI_AGENTEN)["abschluss"];
   src: CheckSrc;
   /** The homepage keeps every call button amber. */
   variant?: "primary" | "inverse";
+  telefon?: string;
 }) {
   return (
     <section className="bg-papier text-tiefes-wasser">
@@ -34,7 +36,17 @@ export function Abschluss({
                 height={44}
                 className="h-11 w-11 rounded-full object-cover object-top"
               />
-              <span className="text-sm font-semibold">Ajdin Dzafic</span>
+              <span className="text-left text-sm font-semibold">
+                Ajdin Dzafic
+                {telefon ? (
+                  <a
+                    href={`tel:${telefon.replace(/\s+/g, "")}`}
+                    className="flex min-h-11 items-center whitespace-nowrap rounded-sm text-base font-bold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
+                  >
+                    {telefon}
+                  </a>
+                ) : null}
+              </span>
             </div>
           </div>
           <div className="mx-auto mt-12 max-w-4xl pb-8">
