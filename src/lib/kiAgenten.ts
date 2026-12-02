@@ -70,9 +70,9 @@ export const KI_AGENTEN: {
       {
         label: "Für dich",
         claim: "Abends ist der Kopf frei.",
-        text: "Du weißt, wo alles steht. Nichts geht ohne dein OK raus.",
+        text: "Du weißt, wo alles steht. Nichts geht ohne dein OK raus. Automatisch läuft nur, was du vorher freigegeben hast.",
         bild: `${BILD}/fuer-dich.webp`,
-        alt: "Ein Inhaber sitzt abends entspannt am Küchentisch",
+        alt: "Ein digitaler Assistent steht mit einem Tablet neben dem Schreibtisch im Büro",
         feld: "vrelo-petrol",
       },
       {
@@ -80,7 +80,7 @@ export const KI_AGENTEN: {
         claim: "Gut aufgehoben bis zur Wartung.",
         text: "Antwort in Minuten. Sie wissen immer, wer wann kommt.",
         bild: `${BILD}/fuer-kunden.webp`,
-        alt: "Eine Kundin begrüßt einen Monteur an der Haustür",
+        alt: "Ein digitaler Assistent mit großen Hörschalen winkt freundlich",
         feld: "gletscher",
       },
       {
@@ -88,7 +88,7 @@ export const KI_AGENTEN: {
         claim: "Weniger Monotonie, mehr wertvolle Arbeit.",
         text: "Berichte per Chat. Jeder erhält kompetente Unterstützung.",
         bild: `${BILD}/fuer-team.webp`,
-        alt: "Eine Mitarbeiterin sitzt entspannt an einem aufgeräumten Schreibtisch im Büro",
+        alt: "Ein digitaler Assistent prüft mit Lupe und Klemmbrett die Fotos eines Auftrags",
         feld: "sonnenlicht",
       },
     ],
@@ -187,7 +187,7 @@ export const KI_AGENTEN: {
     dabei: "Mit dabei: neuer Tagesplan, Nachricht an Huber, Nachricht an Familie Maier.",
     knoepfe: ["Jetzt senden", "Später senden", "Ändern"],
     versprechen: [
-      "Nichts geht ohne dein OK raus. Du bestimmst auch, wann.",
+      "Nichts geht ohne dein OK raus. Du bestimmst auch, wann. Automatisch läuft nur, was du vorher freigegeben hast.",
       "Deine Daten bleiben bei dir. Die Assistenten verarbeiten sie innerhalb der EU.",
       "Sie arbeiten direkt in deinen Programmen: E-Mail, Kalender, Kunden, Aufträge und Buchhaltung.",
     ],

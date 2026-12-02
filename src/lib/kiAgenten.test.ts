@@ -86,6 +86,18 @@ describe("KI-Agenten: the eight assistants", () => {
     expect(KI_AGENTEN.letztesWort.versprechen[1]).toContain("innerhalb der EU");
   });
 
+  // Ajdin 2026-12-02: the OK promise always names what runs on its own (UWG §5).
+  it("never promises the OK without saying what runs automatically", () => {
+    const ok = strings(KI_AGENTEN).filter((t) => t.includes("Nichts geht ohne dein OK raus"));
+    expect(ok).toHaveLength(2);
+    for (const t of ok) expect(t).toContain("Automatisch läuft nur, was du vorher freigegeben hast.");
+  });
+
+  // Ajdin 2026-12-02: robot scenes instead of generated people on the three outcome cards.
+  it("shows an assistant on every outcome card", () => {
+    for (const k of KI_AGENTEN.ergebnisse.karten) expect(k.alt, k.label).toMatch(/^Ein digitaler Assistent /);
+  });
+
   it("passes the German copy guards", () => {
     for (const s of strings(KI_AGENTEN)) expect(findCopyIssues(s), s).toEqual([]);
   });
