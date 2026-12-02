@@ -110,9 +110,9 @@ export const referenzen: Referenz[] = [
       ],
     },
     werkzeuge: ["HubSpot", "sevDesk", "BoldSign", "Google Drive", "Google Docs", "Gmail", "ClickUp", "n8n", "Hetzner Server"],
-    // Approved by Alen 2026-11-09; last sentence swapped 2026-12-02 for another one he said (Ajdin).
+    // Approved by Alen 2026-11-09; last sentence left out 2026-12-02 (Ajdin).
     stimme: {
-      text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten. Ich muss nicht mehr an alles denken.“",
+      text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten.“",
       name: "Alen Purisic",
     },
     titel: "Vom Angebot bis zur Kundenkarte läuft alles von selbst.",

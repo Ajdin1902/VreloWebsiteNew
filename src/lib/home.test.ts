@@ -53,13 +53,11 @@ describe("homepage copy", () => {
     expect(HOME.abteilungen.ok.text).toContain("innerhalb der EU");
   });
 
-  it("quotes Mirsad word for word", () => {
-    const mdz = referenzen.find((r) => r.slug === "mdz")!;
-    const satz = HOME.harmonie.stimme.text.replace(/[„“]/g, "");
-    expect(satz.length).toBeGreaterThan(40);
-    expect(mdz.stimme!.text).toContain(satz);
-    expect(HOME.harmonie.stimme.name).toBe(mdz.stimme!.name);
-    expect(HOME.harmonie.stimme.betrieb).toBe(mdz.name);
+  // Ajdin 2026-12-02: Alen's sentence stands alone here and is gone from his longer quote.
+  it("praises with Alen's one sentence, not said twice on the page", () => {
+    const velp = referenzen.find((r) => r.slug === "velp")!;
+    expect(HOME.harmonie.stimme).toEqual({ text: "„Ich muss nicht mehr an alles denken.“", name: velp.stimme!.name, betrieb: velp.name });
+    expect(velp.stimme!.text).not.toContain("an alles denken");
   });
 
   it("has one short line for each of the eight", () => {
@@ -73,7 +71,7 @@ describe("homepage copy", () => {
   it("names no price and that running costs remain", () => {
     expect(alles).not.toMatch(/€|Euro|EUR/);
     expect(alles).toContain("Lexware Office"); // lexoffice is the old name
-    expect(alles).toContain("Die laufenden Kosten bleiben im zweistelligen Bereich pro Monat.");
+    expect(alles).toContain("Die laufenden Kosten sind ein Bruchteil der Gehaltskosten.");
     expect(alles).not.toMatch(/keine monatlichen|kostet nichts/i);
   });
 

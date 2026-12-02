@@ -14,7 +14,7 @@ function Kopf({ r, farbe }: { r: Referenz; farbe: string }) {
   );
 }
 
-// MDZ with its number, Velp with Alen's words (Mirsad's quote stands under „Harmonie“).
+// MDZ with its number, Velp with Alen's words.
 export function Referenzen() {
   const mdz = referenz("mdz");
   const velp = referenz("velp");

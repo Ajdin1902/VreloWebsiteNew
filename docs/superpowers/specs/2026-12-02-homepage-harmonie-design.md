@@ -7,6 +7,8 @@ Design, 2026-12-02 (Ajdin + Claude). Status: approved by Ajdin 2026-12-02.
 > **Second round (Ajdin 2026-12-02):** „Es ist mehr Arbeit vorhanden als Mitarbeiter.“ with only „Und wenn alle Stellen besetzt sind? …“ below it, in honig · no „Jede Aufgabe für sich …“, no „Dein Team hat den Rücken frei …“, no „Automatisch läuft nur …“ on the homepage · „Zusammen bringen sie dir HARMONIE.“ marked in amber under „Für jede Abteilung einer.“ · guarantee text on the homepage: „Der erste Assistent läuft zwei Wochen nach dem Onboarding. Wenn nicht, …“, in Fraunces and petrol.
 >
 > **Third round (Ajdin 2026-12-02):** „Zusammen bringen sie dir HARMONIE.“ is the big centred heading of the eight (HARMONIE marked in amber), „Für jede Abteilung einer.“ is gone · Iskra: „Aus Beiträgen werden Aufträge.“ · the button on the OK card is vertically centred.
+>
+> **Fourth round (Ajdin 2026-12-02):** guarantee „Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. …“ (the old promise) · the amber quote card is Alen's „Ich muss nicht mehr an alles denken.“ instead of Mirsad's, and that sentence is gone from his longer quote · „Die laufenden Kosten sind ein Bruchteil der Gehaltskosten.“
 
 ## Intent
 

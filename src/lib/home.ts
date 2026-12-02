@@ -87,16 +87,13 @@ export const HOME: {
       },
       {
         titel: "Kein zusätzliches Gehalt.",
-        text: "Du zahlst einmal den Aufbau. Die laufenden Kosten bleiben im zweistelligen Bereich pro Monat.",
+        text: "Du zahlst einmal den Aufbau. Die laufenden Kosten sind ein Bruchteil der Gehaltskosten.",
         assistent: "buchhaltung",
         feld: "gletscher",
       },
     ],
-    stimme: {
-      text: "„Endlich kann ich, wenn ich nach Hause komme, wirklich Feierabend machen.“",
-      name: "Mirsad Dzafic",
-      betrieb: "MDZ Hausmeisterservice",
-    },
+    // Alen's words (Ajdin 2026-12-02); his longer quote stands at the references.
+    stimme: { text: "„Ich muss nicht mehr an alles denken.“", name: "Alen Purisic", betrieb: "Velp" },
   },
   abteilungen: {
     heading: "Zusammen bringen sie dir HARMONIE.",
@@ -125,8 +122,8 @@ export const HOME: {
       { titel: "Fahrplan", text: "Ein bis zwei Werktage später hast du ihn, kostenlos. Er gehört dir, auch ohne mich." },
       { titel: "Dein erster Assistent", text: "Ich baue ihn für deinen Betrieb und richte ihn ein. Du musst nichts lernen." },
     ],
-    // Ajdin's words for the homepage (2026-12-02): the assistant, where GARANTIE.text says „der erste Punkt“ of the list.
+    // Ajdin's short form of GARANTIE.text (2026-12-02), same promise: the first result = the first point of the list.
     garantie:
-      "Der erste Assistent läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+      "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
   },
 };

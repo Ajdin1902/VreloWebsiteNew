@@ -93,7 +93,8 @@ describe("homepage", () => {
   it("shows MDZ's number and Alen's words, with the way to both projects", () => {
     render(<Home />);
     expect(within(karte("2 Std./Tag")).getByText(/MDZ Hausmeisterservice/)).toBeInTheDocument();
-    expect(screen.getByText(/Ich muss nicht mehr an alles denken\.“$/)).toBeInTheDocument();
+    expect(screen.getByText(/Nichts bleibt liegen und alle Deadlines werden eingehalten\.“$/)).toBeInTheDocument();
+    expect(screen.getAllByText("Alen Purisic")).toHaveLength(2);
     expect(screen.getByRole("link", { name: HOME.referenzen.link })).toHaveAttribute("href", "/referenzen");
   });
 
@@ -102,7 +103,7 @@ describe("homepage", () => {
     for (const s of HOME.start.schritte) expect(screen.getByRole("heading", { level: 3, name: s.titel })).toBeInTheDocument();
     expect(
       within(karte(GARANTIE.titel)).getByText(
-        "Der erste Assistent läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+        "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
       ),
     ).toHaveClass("font-serif");
   });
