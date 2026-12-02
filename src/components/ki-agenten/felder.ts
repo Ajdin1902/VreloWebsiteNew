@@ -8,7 +8,7 @@ export const FELD: Record<Feld, { bg: string; text: string; muted: string; linie
   "vrelo-petrol": { bg: "bg-vrelo-petrol", text: "text-papier", muted: "text-gletscher/80", linie: "border-gletscher/25", haken: "text-honig", initiale: "text-honig" },
   gletscher: { bg: "bg-gletscher", text: "text-tiefes-wasser", muted: "text-vrelo-petrol", linie: "border-tiefes-wasser/15", haken: "text-ember", initiale: "text-ember" },
   sonnenlicht: { bg: "bg-sonnenlicht", text: "text-tiefes-wasser", muted: "text-ember", linie: "border-tiefes-wasser/15", haken: "text-ember", initiale: "text-ember" },
-  honig: { bg: "bg-honig", text: "text-tiefes-wasser", muted: "text-tiefes-wasser/75", linie: "border-tiefes-wasser/20", haken: "text-tiefes-wasser", initiale: "text-papier" },
+  honig: { bg: "bg-honig", text: "text-tiefes-wasser", muted: "text-tiefes-wasser/75", linie: "border-tiefes-wasser/20", haken: "text-tiefes-wasser", initiale: "text-vrelo-petrol" },
 };
 
 /** The PDF's headline: extra bold, tight tracking. */

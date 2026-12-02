@@ -71,7 +71,8 @@ describe("homepage copy", () => {
 
   // No Vrelo price; the running costs are named, never denied (UWG §5).
   it("names only the server cost and that the AI usage runs on", () => {
-    expect(alles.match(/[^\s]+ [^\s]+ €/g)).toEqual(["rund 30 €"]);
+    expect(alles.match(/(\S+ )?\d[\d.,]*\s*(€|Euro|EUR)/g)).toEqual(["rund 30 €"]);
+    expect(alles).toContain("Lexware Office"); // lexoffice is the old name
     expect(alles).toContain("KI-Nutzung");
     expect(alles).not.toMatch(/keine monatlichen|kostet nichts/i);
   });

@@ -10,6 +10,7 @@ import { ErgebnisKarten } from "./ErgebnisKarten";
 import { AssistentenRaster } from "./AssistentenRaster";
 import { LetztesWort } from "./LetztesWort";
 import { Abschluss } from "./Abschluss";
+import { FELD } from "./felder";
 
 const { src } = KI_AGENTEN;
 
@@ -48,6 +49,12 @@ describe("KI-Agenten sections", () => {
       expect(k.textContent).not.toMatch(/Assistent/i);
     });
     expect([...container.querySelectorAll("[data-oberste]")].map((k) => k.getAttribute("data-assistent"))).toEqual(["inhaber"]);
+  });
+
+  // Review 2026-12-02: papier on honig is 1.59:1, the card read „dmor“.
+  it("raster: the coloured initial is readable on every field", () => {
+    const hell = ["gletscher", "sonnenlicht", "honig"] as const;
+    for (const f of hell) expect(FELD[f].initiale, f).not.toMatch(/text-(papier|honig|amber)/);
   });
 
   it("letztes wort: the three choices are text, not controls", () => {

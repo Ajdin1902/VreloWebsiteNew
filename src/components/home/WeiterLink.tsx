@@ -1,0 +1,24 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { SrcLink } from "@/components/vorlagen/SrcLink";
+
+const stil =
+  "rounded-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol";
+
+// A text link to the next page that keeps the visitor's ?src=. The fallback puts
+// the plain link into the static HTML, so search engines see it too.
+export function WeiterLink({ href, children }: { href: string; children: string }) {
+  return (
+    <Suspense
+      fallback={
+        <Link href={href} className={stil}>
+          {children}
+        </Link>
+      }
+    >
+      <SrcLink href={href} className={stil}>
+        {children}
+      </SrcLink>
+    </Suspense>
+  );
+}

@@ -37,7 +37,9 @@ Legal pages (`/impressum`, `/datenschutz`) and `/newsletter/bestaetigt` get no i
 ### 0 · Hero — full-bleed background (centered overlay text) — `16:9`
 > **Changed 2026-06-16:** the hero is now a **full-bleed background image** with centered overlay text over a petrol scrim (`.hero-overlay-scrim` in `globals.css`), not a side panel. So the image must be **wide (16:9, center-safe)**, calm and low-detail through the middle, and tolerate a dark petrol scrim so the Papier H1 + CTA stay AA-legible. Decorative (`alt=""`) — the H1 carries the meaning.
 >
-> ✅ **Chosen & wired: Direction C** (flowing water) → `public/images/hero-flow.webp` (rendered with Nano Banana, 2026-06-16). The other two directions are kept below for future re-rolls.
+> **Retired 2026-12-02:** the homepage opens with the film, `hero-flow.webp` and `Hero.tsx` are deleted (git has both).
+>
+> ✅ **Chosen & wired until then: Direction C** (flowing water) → `public/images/hero-flow.webp` (rendered with Nano Banana, 2026-06-16). The other two directions are kept below for future re-rolls.
 >
 > **Three directions** — a spectrum from the *Merak* feeling to the automation itself. All keep the brand rules: **no people, no on-screen UI, no text, calm over hype, cool-dominant except where noted.** Trade-off: **A/B keep the deliberate warm break** (the payoff, a finished day); **C is the abstract-water world** as a calm background (a system that runs itself) — the founder picked C.
 

@@ -1,10 +1,10 @@
 // A decorative full-bleed backdrop for a Section (or any panel): a water image
-// under a solid-colour tint that keeps content legible. Homepage sections use it
-// for the "rising from the deep" ascent; subpages follow the rule "dark band =
+// under a solid-colour tint that keeps content legible. The pages
+// not reworked yet follow the rule "dark band =
 // image, paper band = paper, one sunlit close" (ClosingCta). Drop it as the FIRST
 // child of a `relative isolate overflow-hidden` container (the `isolate` is required — without
 // it the -z- layers paint behind the section's own opaque background; see
-// Steps/Proof/MerakClose). The image is decorative (empty alt + aria-hidden);
+// ClosingCta). The image is decorative (empty alt + aria-hidden);
 // the section's own text carries all meaning.
 //
 // The tint is an inline rgba of the section's own base colour: `tintRgb` is the

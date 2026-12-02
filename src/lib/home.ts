@@ -86,7 +86,7 @@ export const HOME: {
       },
       {
         titel: "Sie arbeiten, wie ihr arbeitet.",
-        text: "In euren Programmen, nach euren Abläufen, so wie es dein Team am liebsten hat. Zum Beispiel mit Outlook, HubSpot, DATEV oder lexoffice.",
+        text: "In euren Programmen, nach euren Abläufen, so wie es dein Team am liebsten hat. Zum Beispiel mit Outlook, HubSpot, DATEV oder Lexware Office.",
         assistent: "buero",
         feld: "sonnenlicht",
       },

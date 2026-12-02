@@ -1,6 +1,6 @@
 // The named references (spec 2026-11-05-referenzen-page-design.md). Both owners
 // agreed to be named on 2026-11-05. The full card lives on /referenzen; the
-// homepage and the /leistungen hub show the compact card only.
+// homepage shows `titel`, the number (MDZ) and the quotes.
 // MDZ is Ajdin's father's business: wherever the MDZ name appears, the family
 // tie appears with it (UWG §5).
 // Velp lists the HubSpot → Angebot → BoldSign → Drive → ClickUp chain, which is
@@ -20,10 +20,9 @@ export type Referenz = {
   visual:
     | { kind: "clip"; mp4: string; poster: string }
     | { kind: "ablauf"; schritte: { titel: string; werkzeug: string }[] };
-  werkzeuge: string[]; // tool names only, never tool logos (trademark rule, Werkzeuge.tsx)
+  werkzeuge: string[]; // tool names only, never tool logos (trademark rule)
   stimme?: { text: string; name: string }; // the owner's approved quote
   titel: string; // compact headline
-  kompakt: string; // compact one-liner
   kennzahl: string; // compact number (Velp: none until Alen approves one)
   kennzahlLabel: string;
 };
@@ -77,7 +76,6 @@ export const referenzen: Referenz[] = [
       name: "Mirsad Dzafic",
     },
     titel: "Das Büro läuft per Sprachnachricht.",
-    kompakt: "Ein KI-Assistent, in alle Systeme integriert, erledigt die täglichen Verwaltungsaufgaben.",
     kennzahl: "2 Std./Tag",
     kennzahlLabel: "Büroarbeit weniger",
   },
@@ -118,7 +116,6 @@ export const referenzen: Referenz[] = [
       name: "Alen Purisic",
     },
     titel: "Vom Angebot bis zur Kundenkarte läuft alles von selbst.",
-    kompakt: "Eine Quelle der Wahrheit in HubSpot: Angebot, Unterschrift, Kundenordner und Aufgaben entstehen automatisch.",
     kennzahl: "Projektdokumentation",
     kennzahlLabel: "läuft von selbst",
   },

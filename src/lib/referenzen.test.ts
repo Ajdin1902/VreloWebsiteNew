@@ -24,7 +24,7 @@ describe("referenzen copy", () => {
 
   it("gives every card its required fields, a logo and its tools", () => {
     for (const r of referenzen) {
-      for (const f of ["name", "label", "inhaber", "intro", "titel", "kompakt", "kennzahl", "kennzahlLabel"] as const) {
+      for (const f of ["name", "label", "inhaber", "intro", "titel", "kennzahl", "kennzahlLabel"] as const) {
         expect(r[f].length, `${r.slug}.${f}`).toBeGreaterThan(0);
       }
       expect(r.logo.src.startsWith("/images/referenzen/"), r.slug).toBe(true);

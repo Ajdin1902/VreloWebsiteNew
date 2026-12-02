@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 
-vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
+const params = vi.hoisted(() => ({ value: new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 
 import { HOME } from "@/lib/home";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
@@ -11,6 +12,7 @@ import { portraits } from "@/lib/portraits";
 import Home from "./page";
 
 beforeEach(() => {
+  params.value = new URLSearchParams();
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
   vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
 });
@@ -43,6 +45,13 @@ describe("homepage", () => {
       "/kontakt?src=home-close",
     ]);
     expect(container.querySelector('a[href^="/vorlagen"]')).toBeNull();
+  });
+
+  it("keeps a LinkedIn visitor's source on the way to the eight and the references", () => {
+    params.value = new URLSearchParams("src=linkedin");
+    render(<Home />);
+    expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten?src=linkedin");
+    expect(screen.getByRole("link", { name: HOME.referenzen.link })).toHaveAttribute("href", "/referenzen?src=linkedin");
   });
 
   // Ajdin 2026-12-02: blank paper, colour only in the cards, no photo backgrounds.

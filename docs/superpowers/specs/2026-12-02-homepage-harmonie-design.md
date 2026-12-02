@@ -115,7 +115,7 @@ Three cards, each with one robot:
 | Card | Text | Robot |
 |---|---|---|
 | **Immer da.** | „Auch abends, am Wochenende und wenn jemand krank ist.“ | Mirna (Kundenservice) |
-| **Sie arbeiten, wie ihr arbeitet.** | „In euren Programmen, nach euren Abläufen, so wie es dein Team am liebsten hat. Zum Beispiel mit Outlook, HubSpot, DATEV oder lexoffice.“ | Rada (Büro) |
+| **Sie arbeiten, wie ihr arbeitet.** | „In euren Programmen, nach euren Abläufen, so wie es dein Team am liebsten hat. Zum Beispiel mit Outlook, HubSpot, DATEV oder Lexware Office.“ | Rada (Büro) |
 | **Kein zusätzliches Gehalt.** | „Du zahlst einmal den Aufbau. Laufend kommen der Server mit rund 30 € im Monat und die KI-Nutzung dazu.“ | Nehira (Buchhaltung) |
 
 Below, a wide quote card (Gletscher):

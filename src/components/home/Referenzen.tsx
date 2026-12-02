@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { HOME } from "@/lib/home";
 import { referenzen, type Referenz } from "@/lib/referenzen";
 import { KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
+import { WeiterLink } from "./WeiterLink";
 
 const referenz = (slug: string) => referenzen.find((r) => r.slug === slug)!;
 
@@ -27,7 +27,7 @@ export function Referenzen() {
           <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-tiefes-wasser p-7 text-papier md:p-9`}>
             <Kopf r={mdz} farbe="text-honig" />
             <div>
-              <p className={`whitespace-nowrap text-5xl text-honig md:text-7xl ${TITEL}`}>{mdz.kennzahl}</p>
+              <p className={`whitespace-nowrap text-4xl text-honig min-[360px]:text-5xl lg:text-7xl ${TITEL}`}>{mdz.kennzahl}</p>
               <p className="mt-2 text-lg font-semibold">{mdz.kennzahlLabel}</p>
             </div>
           </article>
@@ -40,12 +40,7 @@ export function Referenzen() {
           </article>
         </div>
         <p className="mt-6">
-          <Link
-            href="/referenzen"
-            className="rounded-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
-          >
-            {HOME.referenzen.link}
-          </Link>
+          <WeiterLink href="/referenzen">{HOME.referenzen.link}</WeiterLink>
         </p>
       </div>
     </section>

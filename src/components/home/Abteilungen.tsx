@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import { HOME } from "@/lib/home";
 import { KI_AGENTEN, KI_AGENTEN_PATH } from "@/lib/kiAgenten";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
+import { WeiterLink } from "./WeiterLink";
 
 // The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
 export function Abteilungen() {
@@ -34,12 +34,7 @@ export function Abteilungen() {
           })}
         </ul>
         <p className="mt-6">
-          <Link
-            href={KI_AGENTEN_PATH}
-            className="rounded-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
-          >
-            {link}
-          </Link>
+          <WeiterLink href={KI_AGENTEN_PATH}>{link}</WeiterLink>
         </p>
         <div data-karte className={`${KARTE} mt-8 flex flex-col gap-6 bg-vrelo-petrol p-7 text-papier md:flex-row md:items-end md:justify-between md:p-10`}>
           <div>
