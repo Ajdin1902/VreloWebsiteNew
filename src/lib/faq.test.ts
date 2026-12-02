@@ -8,46 +8,26 @@ const all = faqGroups.flatMap((g) => g.entries);
 const entry = (q: string) => all.find((e) => e.question === q);
 
 describe("faq data", () => {
-  it("has three themed groups in order", () => {
-    expect(faqGroups.map((g) => g.theme)).toEqual([
-      "Zusammenarbeit",
-      "Technik & Sicherheit",
-      "Kosten & Ablauf",
+  // Ajdin 2026-12-02: eleven questions, the price first.
+  it("asks what an owner asks, in his order", () => {
+    expect(faqGroups.map((g) => [g.theme, ...g.entries.map((e) => e.question)])).toEqual([
+      ["Was kostet das?", "Was kostet eine Automatisierung?", "Fallen laufende Kosten an?", GARANTIE.faqFrage, "Gibt es eine Förderung?"],
+      ["Wie läuft das ab?", "Wie fange ich an?", "Wie lange dauert die Umsetzung?", "Muss ich meine bestehenden Tools wechseln?", "Müssen meine Mitarbeiter etwas Neues lernen?"],
+      ["Kann ich mich darauf verlassen?", "Macht die KI etwas ohne mich?", "Was passiert mit meinen Daten?", "Was, wenn etwas nicht mehr funktioniert?"],
     ]);
   });
 
   // Ajdin 2026-11-12: every answer is a short bullet list, concrete, no decoration.
-  it("answers every question with at least two short bullets", () => {
+  it("answers every question with two to five short bullets", () => {
     for (const e of all) {
       expect(e.answer.length, e.question).toBeGreaterThanOrEqual(2);
+      expect(e.answer.length, e.question).toBeLessThanOrEqual(5);
       for (const b of e.answer) {
-        expect(b, e.question).toMatch(/\S/);
-        expect(b.length, b).toBeLessThanOrEqual(130);
+        expect(b.length, b).toBeLessThanOrEqual(125);
+        expect(b, "no full stop, the JSON-LD adds it").not.toMatch(/\.$/);
         expect(findCopyIssues(b), b).toEqual([]);
       }
     }
-  });
-
-  it("has unique questions across all groups", () => {
-    const questions = all.map((e) => e.question);
-    expect(new Set(questions).size).toBe(questions.length);
-  });
-
-  // Ajdin 2026-11-12: fewer questions.
-  it("drops the questions Ajdin cut", () => {
-    for (const q of [
-      "Ersetzt die Automatisierung mich oder meine Mitarbeiter?",
-      "Arbeitest du auch remote?",
-      "Für welche Betriebe baust du?",
-      "Ist der Prozess-Check wirklich kostenlos?",
-    ])
-      expect(entry(q), q).toBeUndefined();
-  });
-
-  it("answers what happens after the project (the long-term-partner cue)", () => {
-    const after = entry("Was passiert nach dem Projekt?")!;
-    expect(after.answer.join(" ")).toMatch(/erreichbar/);
-    expect(after.answer.join(" ")).not.toMatch(/vollen Betrag|zurück/);
   });
 
   it("explains the 2-week guarantee with its conditions (2026-11-11)", () => {
@@ -61,51 +41,46 @@ describe("faq data", () => {
     expect(kosten.join(" ")).not.toMatch(/219|420|1\.019|nach Absprache|9\.?900/);
   });
 
-  // Ajdin 2026-11-12, second pass.
-  it("uses Ajdin's three points for the staff question", () => {
-    expect(entry("Müssen meine Mitarbeiter etwas Neues lernen?")!.answer).toEqual([
-      "Die Prozesse werden intuitiver, weil sie nun automatisiert laufen",
-      "Deine Mitarbeiter müssen nur entscheiden und eventuell einen Button klicken",
-      "Ihr erhaltet eine Einweisung und eine Dokumentation zu den Neuerungen",
-    ]);
-  });
-
-  it("drops the decision line, the holiday notice and joins the refund lines", () => {
-    expect(entry("Muss ich meine bestehenden Tools wechseln?")!.answer).not.toContain("Du entscheidest");
-    expect(entry("Was ist, wenn du mal nicht erreichbar bist?")!.answer.join(" ")).not.toMatch(/Bescheid/);
-    const g = entry(GARANTIE.faqFrage)!.answer;
-    expect(g).toContain("Läuft der erste Punkt dann nicht, bekommst du alles zurück, was du bis dahin gezahlt hast");
-    expect(g.join(" ")).not.toMatch(/baue ich alles zurück/);
-  });
-
   it("promises first results within the first two weeks", () => {
     expect(entry("Wie lange dauert die Umsetzung?")!.answer[0]).toBe(
       "Erste Ergebnisse siehst du in den ersten zwei Wochen nach dem Onboarding",
     );
   });
 
-  it("starts people with the Vorlagen, then the talk and the free Fahrplan", () => {
-    expect(entry("Wie fange ich an?")!.answer).toEqual([
-      "Schau dir die kostenlosen Vorlagen an",
-      "Geh die Vorlage für deine Branche durch",
-      "Dann vereinbarst du ein Gespräch mit mir und wir erstellen deinen Fahrplan",
-      "Alles kostenlos",
-    ]);
+  // Every button books the Erstgespräch since 2026-12-02, so the first step is the talk, not the Vorlagen.
+  it("starts with the talk, then the free Fahrplan, then his decision", () => {
+    const a = entry("Wie fange ich an?")!.answer;
+    expect(a).toHaveLength(3);
+    expect(a[0]).toContain("Erstgespräch");
+    expect(a[1]).toMatch(/Fahrplan.*kostenlos/);
+    expect(a[2]).toContain("entscheidest du");
+  });
+
+  it("says that nothing leaves without his OK and that a KI makes mistakes", () => {
+    const a = entry("Macht die KI etwas ohne mich?")!.answer.join(" ");
+    expect(a).toContain("Nichts geht ohne dein OK raus");
+    expect(a).toContain("macht auch mal Fehler");
+  });
+
+  // Was "Was passiert nach dem Projekt?" and "Was ist, wenn du mal nicht erreichbar bist?".
+  it("covers the time after the project in one answer, with and without Betreuung", () => {
+    const a = entry("Was, wenn etwas nicht mehr funktioniert?")!.answer.join(" ");
+    for (const s of ["14 Tage", "Mit Betreuung", "Ohne Betreuung", "gehören dir", "krank"]) expect(a).toContain(s);
+    expect(a).not.toMatch(/zurück|sicher weiter/);
   });
 });
 
-// Ajdin 2026-11-12: AVV + Telegram in the FAQ; every build on the client's own server.
-describe("data protection answers", () => {
-  it("answers the AVV question right after the data question", () => {
-    const i = all.findIndex((e) => e.question === "Was passiert mit meinen Daten?");
-    expect(all[i + 1].question).toBe("Unterschreibst du einen Vertrag zur Auftragsverarbeitung?");
-    expect(all[i + 1].answer.join(" ")).toMatch(/Art\. 28 DSGVO/);
-    // Ajdin 2026-11-12: the Telegram line is gone.
-    expect(all[i + 1].answer.join(" ")).not.toMatch(/Telegram/);
+// Ajdin 2026-11-12: AVV in the FAQ; every build on the client's own server.
+describe("data protection answer", () => {
+  const a = entry("Was passiert mit meinen Daten?")!.answer.join(" ");
+
+  it("holds the AVV, which had its own question before", () => {
+    expect(a).toMatch(/Vertrag zur Auftragsverarbeitung.*Art\. 28 DSGVO/);
   });
 
-  it("keeps Claude out of the data answer", () => {
-    expect(entry("Was passiert mit meinen Daten?")!.answer.join(" ")).not.toMatch(/Claude|Anthropic|Amazon|Google/);
+  it("says innerhalb der EU for the KI and names no KI vendor", () => {
+    expect(a).toContain("innerhalb der EU");
+    expect(a).not.toMatch(/Claude|Anthropic|Amazon|Google|Telegram/);
   });
 
   it("never offers a cloud account instead of the client's own server", () => {

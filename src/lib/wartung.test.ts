@@ -163,9 +163,7 @@ describe("wartung tiers (Ajdin 2026-11-11, four tiers since 2026-11-12)", () => 
   it("builds the FAQ price bullets from the tiers, Partner without a number", () => {
     expect(wartungPreisPunkte()).toEqual([
       "Betreuung, wenn du willst: Minimum 95, Basis 249 oder Standard 945 Euro im Monat, netto",
-      "Partner auf Anfrage, für höchstens zwei Betriebe",
       "Ab dem 3. Monat monatlich kündbar",
-      "Ohne Betreuung läuft dein System weiter, nur ohne Updates und Anpassungen von mir",
     ]);
     expect(wartungPreisPunkte().join(" ")).not.toMatch(/9\.?900|undefined|NaN/);
   });

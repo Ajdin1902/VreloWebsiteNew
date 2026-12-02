@@ -3,12 +3,14 @@ export function FaqItem({
   question,
   answer,
   onDark = false,
+  open = false,
 }: {
   id?: string;
   question: string;
   /** A list renders as bullets (FAQ); a string stays one paragraph (parked /makler). */
   answer: string | readonly string[];
   onDark?: boolean;
+  open?: boolean;
 }) {
   // On a petrol band the accordion adopts the on-dark palette (papier question,
   // gletscher answer, honig marker + focus ring).
@@ -24,7 +26,7 @@ export function FaqItem({
   const answerColor = onDark ? "text-gletscher" : "text-tinte";
   return (
     // scroll-mt on the element carrying the id (sticky header, see CLAUDE.md gotchas).
-    <details id={id} className={`group scroll-mt-24 border-b ${border} py-3`}>
+    <details id={id} open={open} className={`group scroll-mt-24 border-b ${border} py-3`}>
       <summary
         className={`flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium ${summaryColor} transition-colors ${hover} [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ringOffset} ${ring}`}
       >

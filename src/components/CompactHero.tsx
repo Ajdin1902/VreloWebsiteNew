@@ -8,7 +8,7 @@ import { CHECK_CTA, VORLAGEN_CTA, kontaktHref, vorlagenHref, type CheckSrc } fro
 // primary="vorlagen" leads with the Vorlagen, "kontakt" with the
 // Erstgespräch; the button stands alone, no second link (Ajdin 2026-11-11).
 // Without `cta` the hero carries no button (the hub, Ajdin 2026-10-01).
-// Used by /faq, /ratgeber and the Regensburg page.
+// Used by /ratgeber and the Regensburg page.
 export function CompactHero({
   eyebrow,
   title,

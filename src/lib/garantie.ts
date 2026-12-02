@@ -13,12 +13,10 @@ export const GARANTIE = {
   faqLink: "So funktioniert die Garantie",
   // FAQ bullets (Ajdin 2026-11-12: every FAQ answer is a short list).
   faqAntwort: [
-    "Im Angebot steht die Liste deiner Anforderungen",
-    "Der erste Punkt läuft zwei Wochen nach dem Onboarding",
-    "Die zwei Wochen beginnen, sobald ich alle Zugänge habe",
-    "Warte ich auf etwas von dir, etwa Daten oder eine Antwort, ruht die Frist",
-    "Läuft der erste Punkt dann nicht, bekommst du alles zurück, was du bis dahin gezahlt hast",
-    "Gilt für jeden Bau nach dem kostenlosen Prozess-Audit",
+    "Im Angebot steht die Liste deiner Anforderungen. Der erste Punkt läuft zwei Wochen nach dem Onboarding",
+    "Läuft er nicht, bekommst du alles zurück, was du bis dahin gezahlt hast",
+    "Die zwei Wochen beginnen, sobald ich alle Zugänge habe. Warte ich auf etwas von dir, ruht die Frist",
+    "Gilt für jeden Bau nach dem kostenlosen Prozess-Audit, also nach Erstgespräch und Fahrplan",
     "Danach 14 Tage Feinschliff, ohne Erstattung",
   ],
 } as const;

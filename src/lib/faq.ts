@@ -21,94 +21,23 @@ export function faqHref(question: string): string {
   return `/faq#${faqAnchor(question)}`;
 }
 
+export const FAQ_SEITE = {
+  kicker: "Kosten · Ablauf · Sicherheit",
+  titel: "Häufige Fragen.",
+  abschluss: { heading: "Noch eine Frage?", lead: "Ruf an oder such dir einen Termin aus. 30 Minuten, kostenlos." },
+};
+
+// Eleven questions, the price first (Ajdin 2026-12-02). The homepage shows four of them (HOME.fragen).
 export const faqGroups: FaqGroup[] = [
   {
-    theme: "Zusammenarbeit",
-    entries: [
-      {
-        question: "Wie läuft ein Projekt mit dir ab?",
-        answer: [
-          "Erstgespräch: womit du arbeitest, wo es hakt, wo du hinwillst",
-          "Fahrplan: welche Abläufe sich automatisieren lassen und was dir das bringt",
-          "Du entscheidest, ob und wann wir bauen",
-          "Nach dem Projekt bleibe ich für Anpassungen erreichbar",
-        ],
-      },
-      {
-        question: GARANTIE.faqFrage,
-        answer: GARANTIE.faqAntwort,
-      },
-      {
-        question: "Was passiert nach dem Projekt?",
-        answer: [
-          "14 Tage beobachte ich dein System und justiere nach",
-          "Danach bin ich weiter erreichbar",
-          "Alles ist dokumentiert, also lässt sich dein System später anpassen",
-        ],
-      },
-      {
-        question: "Was ist, wenn du mal nicht erreichbar bist?",
-        answer: [
-          "Server, Konten, Daten und Doku gehören dir",
-          "Dein System läuft weiter, auch wenn ich im Urlaub oder krank bin",
-        ],
-      },
-      {
-        question: "Müssen meine Mitarbeiter etwas Neues lernen?",
-        answer: [
-          "Die Prozesse werden intuitiver, weil sie nun automatisiert laufen",
-          "Deine Mitarbeiter müssen nur entscheiden und eventuell einen Button klicken",
-          "Ihr erhaltet eine Einweisung und eine Dokumentation zu den Neuerungen",
-        ],
-      },
-    ],
-  },
-  {
-    theme: "Technik & Sicherheit",
-    entries: [
-      {
-        question: "Muss ich meine bestehenden Tools wechseln?",
-        answer: [
-          "Meistens nicht: Ich verbinde die Programme, die du schon nutzt",
-          "Löst ein anderes Programm dein Problem an der Wurzel, schlage ich es dir vor",
-        ],
-      },
-      {
-        question: "Was passiert mit meinen Daten?",
-        answer: [
-          "Dein System läuft auf einem eigenen Server bei Hetzner, auf deinen Namen",
-          "Rechenzentrum in Deutschland, nach ISO 27001 zertifiziert",
-          "DSGVO-konform, nur die nötigen Zugänge, dokumentiert, was wohin fließt",
-          "KI mit sensiblen Daten läuft über Server innerhalb der EU, in deinem eigenen Konto",
-        ],
-      },
-      {
-        question: "Unterschreibst du einen Vertrag zur Auftragsverarbeitung?",
-        answer: [
-          "Ja, vor dem Start, nach Art. 28 DSGVO",
-          "Sobald dein System personenbezogene Daten verarbeitet, etwa von Kunden oder Mitarbeitern",
-          "Für sensible Daten: E-Mail oder ein Kanal, den dein Betrieb schon nutzt",
-        ],
-      },
-      {
-        question: "Was, wenn etwas nicht mehr funktioniert?",
-        answer: [
-          "In der Testphase schaue ich genau hin und reagiere sofort",
-          "Jede Automatisierung ist dokumentiert",
-          "Danach entscheidest du, ob du eine Betreuung möchtest",
-        ],
-      },
-    ],
-  },
-  {
-    theme: "Kosten & Ablauf",
+    theme: "Was kostet das?",
     entries: [
       {
         question: "Was kostet eine Automatisierung?",
         answer: [
           "1.500 bis 25.000 Euro netto, je nach Umfang",
-          "Vom kleinen Baustein bis zum ganzen Ablauf",
-          "Den genauen Betrag rechne ich für deinen Fall aus und erkläre ihn dir im Gespräch",
+          "Erstgespräch und Fahrplan sind kostenlos",
+          "Danach bekommst du ein Angebot mit festem Preis",
         ],
       },
       {
@@ -116,17 +45,33 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           "Server: rund 30 Euro im Monat, direkt beim Anbieter und auf deinen Namen",
           "KI, wenn dein System sie nutzt: meist 5 bis 10 Euro im Monat",
-          "Verlangt eines deiner Programme einen bezahlten Tarif für die Schnittstelle, klären wir das vorher",
+          "Braucht eines deiner Programme dafür einen teureren Tarif, klären wir das vorher",
           ...wartungPreisPunkte(),
         ],
+      },
+      {
+        question: GARANTIE.faqFrage,
+        answer: GARANTIE.faqAntwort,
       },
       {
         question: "Gibt es eine Förderung?",
         answer: [
           "Digitalbonus Bayern: oft bis zur Hälfte der Kosten",
-          "Für gewerbesteuerpflichtige Betriebe in Bayern mit weniger als 50 Mitarbeitern",
-          "Der Antrag muss vor dem Auftrag gestellt sein, auch vor einer mündlichen Zusage",
-          "Arztpraxen und freie Berufe sind nicht förderfähig",
+          "Für gewerbesteuerpflichtige Betriebe in Bayern mit weniger als 50 Mitarbeitern, nicht für Arztpraxen und freie Berufe",
+          "Stell den Antrag vor dem Auftrag, auch vor einer mündlichen Zusage",
+        ],
+      },
+    ],
+  },
+  {
+    theme: "Wie läuft das ab?",
+    entries: [
+      {
+        question: "Wie fange ich an?",
+        answer: [
+          "Im Erstgespräch erzählst du mir 30 Minuten, was jeden Tag liegen bleibt",
+          "Ein bis zwei Werktage später bekommst du deinen Fahrplan. Er ist kostenlos und gehört dir",
+          "Dann entscheidest du, ob und wann ich baue",
         ],
       },
       {
@@ -137,12 +82,48 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
-        question: "Wie fange ich an?",
+        question: "Muss ich meine bestehenden Tools wechseln?",
         answer: [
-          "Schau dir die kostenlosen Vorlagen an",
-          "Geh die Vorlage für deine Branche durch",
-          "Dann vereinbarst du ein Gespräch mit mir und wir erstellen deinen Fahrplan",
-          "Alles kostenlos",
+          "Meistens nicht: Ich verbinde die Programme, die du schon nutzt",
+          "Löst ein anderes Programm dein Problem besser, sage ich es dir",
+        ],
+      },
+      {
+        question: "Müssen meine Mitarbeiter etwas Neues lernen?",
+        answer: [
+          "Kaum: Sie schauen drüber und geben mit einem Klick frei",
+          "Ihr bekommt eine Einweisung und eine Anleitung",
+        ],
+      },
+    ],
+  },
+  {
+    theme: "Kann ich mich darauf verlassen?",
+    entries: [
+      {
+        question: "Macht die KI etwas ohne mich?",
+        answer: [
+          "Nichts geht ohne dein OK raus",
+          "Eine KI macht auch mal Fehler. Deshalb legt sie dir Angebote, Rechnungen und Antworten als Entwurf hin",
+          "Automatisch läuft nur, was du vorher freigegeben hast",
+        ],
+      },
+      {
+        question: "Was passiert mit meinen Daten?",
+        answer: [
+          "Dein System läuft auf deinem eigenen Server bei Hetzner, in einem deutschen Rechenzentrum nach ISO 27001",
+          "KI mit sensiblen Daten läuft innerhalb der EU, in deinem eigenen Konto",
+          "Ich bekomme nur die Zugänge, die ich brauche. Du siehst in der Anleitung, was wohin fließt",
+          "Vor dem Start unterschreibe ich einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO",
+        ],
+      },
+      {
+        question: "Was, wenn etwas nicht mehr funktioniert?",
+        answer: [
+          "In den ersten 14 Tagen beobachte ich dein System und justiere nach",
+          "Mit Betreuung behebe ich Fehler in höchstens 3 Werktagen",
+          "Ohne Betreuung läuft dein System weiter, nur ohne Updates und Anpassungen von mir",
+          "Server, Konten, Daten und Anleitung gehören dir. Es läuft auch, wenn ich krank oder im Urlaub bin",
         ],
       },
     ],

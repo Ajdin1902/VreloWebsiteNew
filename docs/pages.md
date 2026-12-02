@@ -35,7 +35,7 @@ Redirect mechanics and un-parking → CLAUDE.md *Routes*. `/makler` + `/lead-che
 
 ## /faq
 
-- **FAQ:** every answer is a short bullet list (`FaqEntry.answer: string[]`, fragments without full stops, only the concrete points), 14 questions, compact bands (`Section dense`); JSON-LD joins the bullets into sentences. `FaqItem` still takes a plain string for the parked `/makler`.
+- **FAQ:** homepage look (Ajdin 2026-12-02), eleven questions in three cards, the price first and open: „Was kostet das?“ · „Wie läuft das ab?“ · „Kann ich mich darauf verlassen?“ → `Abschluss`. Every answer is a list of two to five short points without a full stop at the end (`FaqEntry.answer`); the JSON-LD joins them into sentences. ⚠ The guarantee answer holds the conditions (UWG §5): shorten it only without losing one. Four questions also stand on the homepage (`HOME.fragen`, by their exact wording). `FaqItem` still takes a plain string for the parked `/makler`.
 
 ## /leistungen + subpages
 

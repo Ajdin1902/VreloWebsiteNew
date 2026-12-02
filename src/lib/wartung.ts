@@ -134,14 +134,12 @@ export const WARTUNG_PREIS_ZUSATZ = "im Monat, netto";
 /** Label of the price row, the last row of the Betreuung table. */
 export const WARTUNG_PREIS_LABEL = "Preis";
 
-/** The FAQ's price bullets (the Betreuung table shows the same prices). */
+/** The FAQ's price bullets (the Betreuung page shows the same prices and Partner). */
 export function wartungPreisPunkte(): string[] {
-  const [m, b, s, p] = wartungTiers;
+  const [m, b, s] = wartungTiers;
   const n = (t: WartungTier) => eur.format(t.preisNetto!);
   return [
     `Betreuung, wenn du willst: ${m.name} ${n(m)}, ${b.name} ${n(b)} oder ${s.name} ${n(s)} Euro im Monat, netto`,
-    `${p.name} auf Anfrage, für höchstens zwei Betriebe`,
     WARTUNG_KUENDIGUNG.replace(/\.$/, ""),
-    "Ohne Betreuung läuft dein System weiter, nur ohne Updates und Anpassungen von mir",
   ];
 }

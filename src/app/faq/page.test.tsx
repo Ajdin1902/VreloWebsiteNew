@@ -1,20 +1,31 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import FaqPage from "./page";
 
-// Ajdin 2026-10-01: FAQ opens with the compact hero (line on the image, no
-// button, no separate lead band), like /leistungen.
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
+
+import FaqPage from "./page";
+import { faqGroups } from "@/lib/faq";
+
+// Ajdin 2026-12-02: the homepage's look, no banner picture.
 describe("/faq", () => {
-  it("puts the line on the hero image, without a button", () => {
-    render(<FaqPage />);
-    const hero = screen.getByRole("heading", { level: 1, name: "Häufige Fragen" }).closest("section")!;
-    expect(hero.querySelector("img")).not.toBeNull();
-    expect(hero).toHaveTextContent("Was Betriebe und Unternehmen vor der Zusammenarbeit am häufigsten fragen.");
-    expect(hero.querySelectorAll("a")).toHaveLength(0);
+  it("opens on the headline without a picture", () => {
+    const { container } = render(<FaqPage />);
+    const h1 = screen.getByRole("heading", { level: 1, name: "Häufige Fragen." });
+    expect(container.querySelector("h1")!.parentElement!.querySelector("img")).toBeNull();
+    expect(h1).toBeInTheDocument();
   });
 
-  it("drops the separate lead band", () => {
+  it("shows every group with its questions, only the first one open", () => {
     const { container } = render(<FaqPage />);
-    expect(container.textContent).not.toContain("Deine Frage ist nicht dabei?");
+    for (const g of faqGroups) expect(screen.getByRole("heading", { level: 2, name: g.theme })).toBeInTheDocument();
+    const fragen = [...container.querySelectorAll("details")];
+    expect(fragen).toHaveLength(11);
+    expect(fragen.map((d) => d.open)).toEqual(fragen.map((_, i) => i === 0));
+  });
+
+  it("closes on the Erstgespräch and the phone number", () => {
+    render(<FaqPage />);
+    expect(screen.getByRole("link", { name: /Erstgespräch buchen/ })).toHaveAttribute("href", "/kontakt?src=faq");
+    expect(screen.getByRole("link", { name: "+49 160 8525339" })).toBeInTheDocument();
   });
 });

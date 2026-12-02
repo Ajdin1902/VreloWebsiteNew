@@ -1,52 +1,37 @@
-import { Section } from "@/components/Section";
-import { faqAnchor, type FaqGroup } from "@/lib/faq";
 import { FaqItem } from "@/components/faq/FaqItem";
 import { OpenFaqFromHash } from "@/components/faq/OpenFaqFromHash";
-import { Reveal } from "@/components/Reveal";
-import { SectionBackdrop } from "@/components/SectionBackdrop";
+import { KARTE, TITEL } from "@/components/ki-agenten/felder";
+import { faqAnchor, type FaqGroup } from "@/lib/faq";
 
+const FARBE = ["bg-sonnenlicht", "bg-gletscher", "bg-tiefes-wasser text-papier"];
+
+// One card per group, its title beside the questions. The first question (the price) stands open.
 export function FaqAccordion({ groups }: { groups: FaqGroup[] }) {
   return (
     <>
       <OpenFaqFromHash />
-      {groups.map((group, i) => {
-        // Every other theme group is a petrol-dark band (for the three real
-        // groups: the middle one), giving the FAQ a light/dark reading rhythm.
-        const onDark = i % 2 === 1;
-        const labelColor = onDark ? "text-gletscher" : "text-stumm";
-        const borderColor = onDark ? "border-gletscher/20" : "border-faden";
-        return (
-          <Section
-            key={group.theme}
-            tone={onDark ? "petrol" : "paper"}
-            dense
-            className={onDark ? "relative isolate overflow-hidden" : undefined}
-          >
-            {/* Petrol bands carry the calm water texture (subpage rule: dark =
-                image, paper = paper). Text sits directly on it, so the tint stays
-                heavy (0.65) — the texture is grain under the petrol, not a scene. */}
-            {onDark ? (
-              <SectionBackdrop src="/images/section-texture.webp" tintRgb="27 80 99" tintOpacity={0.65} />
-            ) : null}
-            <Reveal>
-              <h2 className={`text-sm font-medium uppercase tracking-wider ${labelColor}`}>
-                {group.theme}
-              </h2>
-              <div className={`mt-4 border-t ${borderColor}`}>
-                {group.entries.map((entry) => (
+      <div className="grid gap-3 sm:gap-4">
+        {groups.map((group, i) => {
+          const farbe = FARBE[i % FARBE.length];
+          return (
+            <section key={group.theme} className={`${KARTE} grid gap-4 p-6 md:p-10 lg:grid-cols-[1fr_2fr] lg:gap-12 ${farbe}`}>
+              <h2 className={`text-balance text-3xl md:text-4xl ${TITEL}`}>{group.theme}</h2>
+              <div className="lg:-my-3 [&>details:last-child]:border-b-0">
+                {group.entries.map((entry, j) => (
                   <FaqItem
                     key={entry.question}
                     id={faqAnchor(entry.question)}
                     question={entry.question}
                     answer={entry.answer}
-                    onDark={onDark}
+                    onDark={farbe.includes("text-papier")}
+                    open={i === 0 && j === 0}
                   />
                 ))}
               </div>
-            </Reveal>
-          </Section>
-        );
-      })}
+            </section>
+          );
+        })}
+      </div>
     </>
   );
 }
