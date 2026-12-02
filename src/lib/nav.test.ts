@@ -42,14 +42,12 @@ describe("focus routes", () => {
     expect(isFocusRoute("/prozess-check")).toBe(true);
     expect(focusChrome["/prozess-check"].cta).toBeUndefined();
     expect(navLinks.map((l) => l.href)).not.toContain("/prozess-check");
-    // 2026-11-11: the header button goes to /vorlagen, so the nav drops its own link there.
-    expect(navLinks.map((l) => l.href)).not.toContain("/vorlagen");
   });
 });
 
 describe("top nav", () => {
-  it("puts Referenzen right after Leistungen and drops Newsletter from the nav", () => {
-    expect(navLinks.map((l) => l.href)).toEqual(["/leistungen", "/referenzen", "/ueber-mich", "/faq", "/ratgeber", "/kontakt"]);
+  it("lists Vorlagen since the header button books the Erstgespräch (2026-12-02), no Newsletter", () => {
+    expect(navLinks.map((l) => l.href)).toEqual(["/leistungen", "/vorlagen", "/referenzen", "/ueber-mich", "/faq", "/ratgeber", "/kontakt"]);
   });
 });
 

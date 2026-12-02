@@ -73,6 +73,14 @@ describe("FilmPlayer", () => {
     expect(spielt).toBe(true);
   });
 
+  // The observer reports „not in view“ first when the film starts below the fold.
+  it("still starts when it was below the fold at first", () => {
+    film_();
+    sichtbar(false);
+    sichtbar(true);
+    expect(spielt).toBe(true);
+  });
+
   it("stays paused when the visitor paused it", () => {
     const v = film_();
     sichtbar(true);

@@ -1,6 +1,8 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { MobileNav } from "./MobileNav";
+
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
 
 afterEach(cleanup);
 
@@ -50,13 +52,13 @@ describe("MobileNav", () => {
     expect(document.body.contains(dialog)).toBe(true);
   });
 
-  it("puts the Prozess-Check CTA at the bottom of the open drawer", () => {
+  it("books the Erstgespräch at the bottom of the open drawer and closes it", () => {
     render(<MobileNav />);
     fireEvent.click(screen.getByRole("button", { name: /menü öffnen/i }));
-    expect(screen.getByRole("link", { name: "Kostenlose Vorlagen ansehen" })).toHaveAttribute(
-      "href",
-      "/vorlagen?src=header",
-    );
+    const link = screen.getByRole("link", { name: "Erstgespräch buchen" });
+    expect(link).toHaveAttribute("href", "/kontakt?src=header");
+    fireEvent.click(link);
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
   it("lists the Leistungen subpages under Leistungen in the drawer", () => {
     render(<MobileNav />);

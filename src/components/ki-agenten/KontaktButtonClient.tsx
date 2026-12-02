@@ -9,15 +9,17 @@ export function KontaktButtonClient({
   src,
   tone,
   variant,
+  size,
 }: {
   src: CheckSrc;
   tone?: "papier" | "dark" | "petrol";
   variant?: "primary" | "inverse";
+  size?: "default" | "compact";
 }) {
   const params = useSearchParams();
   return (
-    <CTAButton href={withSrc(kontaktHref(src), params?.get("src"))} tone={tone} variant={variant}>
-      {CHECK_CTA.directLabel}
+    <CTAButton href={withSrc(kontaktHref(src), params?.get("src"))} tone={tone} variant={variant} size={size}>
+      {size === "compact" ? CHECK_CTA.directShort : CHECK_CTA.directLabel}
     </CTAButton>
   );
 }

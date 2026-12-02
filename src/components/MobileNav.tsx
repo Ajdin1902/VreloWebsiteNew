@@ -5,8 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { navLinks, leistungenMenu } from "@/lib/nav";
 import { BrandLockup } from "@/components/BrandLockup";
-import { CTAButton } from "@/components/CTAButton";
-import { VORLAGEN_CTA, CHECK_SRC, vorlagenHref } from "@/lib/prozessCheckCta";
+import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
+import { CHECK_SRC } from "@/lib/prozessCheckCta";
 
 // Mobile-only navigation: a burger that opens a full-screen tiefes-wasser drawer.
 // Hidden at md+ (the desktop nav in Header takes over). a11y: aria-expanded,
@@ -118,10 +118,9 @@ export function MobileNav() {
             ))}
           </ul>
 
-          <div className="mt-auto pt-8">
-            <CTAButton href={vorlagenHref(CHECK_SRC.header)} tone="dark">
-              {VORLAGEN_CTA.label}
-            </CTAButton>
+          {/* The click bubbles up from the link, so the drawer closes on the way to /kontakt. */}
+          <div className="mt-auto pt-8" onClick={() => setOpen(false)}>
+            <KontaktButton src={CHECK_SRC.header} tone="dark" />
           </div>
             </div>,
             document.body,

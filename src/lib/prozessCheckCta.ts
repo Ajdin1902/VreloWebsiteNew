@@ -80,6 +80,8 @@ export const CHECK_CTA = {
   closeMicrocopy: "Check, Audit und Fahrplan: alles kostenlos.",
   // Label of the Erstgespräch button on /kontakt-first pages.
   directLabel: "Erstgespräch buchen",
+  // The header button on a phone, beside the burger.
+  directShort: "Erstgespräch",
 } as const;
 
 // The question count is promised in the FAQ, spelled from STEPS.length there, so adding or removing a quiz step can never leave a stale

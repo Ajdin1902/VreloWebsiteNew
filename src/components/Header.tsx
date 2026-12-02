@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/nav";
 import { BrandLockup } from "@/components/BrandLockup";
-import { CTAButton } from "@/components/CTAButton";
 import { MobileNav } from "@/components/MobileNav";
 import { LeistungenMenu } from "@/components/LeistungenMenu";
-import { VORLAGEN_CTA, CHECK_SRC, vorlagenHref } from "@/lib/prozessCheckCta";
+import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
+import { CHECK_SRC } from "@/lib/prozessCheckCta";
 
 export function Header() {
   const pathname = usePathname();
@@ -52,17 +52,14 @@ export function Header() {
         </ul>
 
         <div className="hidden md:block">
-          <CTAButton href={vorlagenHref(CHECK_SRC.header)}>{VORLAGEN_CTA.label}</CTAButton>
+          <KontaktButton src={CHECK_SRC.header} />
         </div>
 
         {/* Mobile: keep conversion one tap away — a compact CTA beside the burger
             (the full-label CTA above is desktop-only, the drawer costs two taps).
-            Front door since 2026-09-26: the check, not the call; „Kontakt“ in
-            the nav stays the path to a call. */}
+            Books the Erstgespräch since 2026-12-02; the Vorlagen are in the menu. */}
         <div className="flex items-center gap-1 md:hidden">
-          <CTAButton href={vorlagenHref(CHECK_SRC.header)} size="compact">
-            {VORLAGEN_CTA.short}
-          </CTAButton>
+          <KontaktButton src={CHECK_SRC.header} size="compact" />
           <MobileNav />
         </div>
       </nav>

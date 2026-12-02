@@ -8,10 +8,10 @@ describe("Footer", () => {
     expect(container.querySelector('svg path[fill="#f4efe6"]')).not.toBeNull();
   });
 
-  // Ajdin 2026-11-12: no Vorlagen line in the footer, every page already ends on the Vorlagen CTA.
-  it("does not repeat the Vorlagen link that every page CTA already carries", () => {
+  // Since 2026-12-02 the homepage ends on the Erstgespräch, so the footer lists the Vorlagen again.
+  it("links the Vorlagen", () => {
     render(<Footer />);
-    expect(screen.queryByRole("link", { name: "Vorlagen" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Vorlagen" })).toHaveAttribute("href", "/vorlagen");
   });
 
   it("links the local Regensburg page so it is never orphaned", () => {
