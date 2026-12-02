@@ -9,7 +9,7 @@ export function Ich() {
   const { heading, text, link } = HOME.ich;
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-6 py-8 md:py-16">
         <div data-karte className={`${KARTE} grid bg-sonnenlicht md:grid-cols-[18rem_1fr]`}>
           <Image
             src={portraits.stehend.src}

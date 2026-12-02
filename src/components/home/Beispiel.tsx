@@ -7,7 +7,7 @@ export function Beispiel() {
   const { heading, punkte, quelle, mp4, poster } = HOME.beispiel;
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-6 py-8 md:py-16">
         <div data-karte className={`${KARTE} grid gap-8 bg-tiefes-wasser p-7 text-papier md:grid-cols-[1fr_22rem] md:items-center md:gap-12 md:p-10`}>
           <div>
             <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>

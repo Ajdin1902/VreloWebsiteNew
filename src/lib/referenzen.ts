@@ -115,7 +115,7 @@ export const referenzen: Referenz[] = [
       text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten.“",
       name: "Alen Purisic",
     },
-    titel: "Vom Angebot bis zur Kundenkarte läuft alles von selbst.",
+    titel: "Vom Angebot bis zum Kundenordner läuft alles von selbst.",
     kennzahl: "Projektdokumentation",
     kennzahlLabel: "läuft von selbst",
   },

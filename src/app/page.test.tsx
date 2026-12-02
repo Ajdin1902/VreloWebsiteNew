@@ -105,6 +105,7 @@ describe("homepage", () => {
     expect(within(karte("2 Std./Tag")).getByText(/MDZ Hausmeisterservice.*Betrieb meines Vaters/)).toBeInTheDocument();
     expect(screen.getByText(/Nichts bleibt liegen und alle Deadlines werden eingehalten\.“$/)).toBeInTheDocument();
     expect(screen.getAllByText("Alen Purisic")).toHaveLength(2);
+    expect(screen.getByRole("heading", { level: 3, name: "Vom Angebot bis zum Kundenordner läuft alles von selbst." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: HOME.referenzen.link })).toHaveAttribute("href", "/referenzen");
   });
 

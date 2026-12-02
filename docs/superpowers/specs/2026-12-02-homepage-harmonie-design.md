@@ -12,7 +12,7 @@ Design, 2026-12-02 (Ajdin + Claude). Status: approved by Ajdin 2026-12-02.
 >
 > **Critique, first wave (2026-12-02, Ajdin: „add the suggestions“):** beside the first button „30 Minuten, kostenlos.“ and the guarantee's title · eyebrow „Digitale KI-Assistenten für deinen Betrieb“ · new block after the eight: MDZ's Telegram assistant as a clip („Du sagst es. Der Assistent erledigt es.“) · new block before the steps: Ajdin's photo and two sentences („Du sprichst mit dem, der es baut.“), which also carry „Prozessautomatisierung“ and „Regensburg“ · the family tie is back on the MDZ card (UWG §5a) · own meta description · on phones the film's captions repeat as text under it. Open for the second wave: the design details of the critique.
 >
-> **Second wave (Ajdin 2026-12-02: „Harmonie is not that clear and it comes up twice“):** Harmonie is said once, at the eight, with what it means („Dein Arbeitsalltag läuft. Dein Kopf ist frei.“, below it „Ihre Anfangsbuchstaben ergeben das Wort.“); the section before is now „Helfer, die zu deinem Betrieb passen.“ and has no robots · the eight share one card colour and one initial colour · each phone message fits its task · step 3 names the fixed-price offer and the onboarding · four FAQ entries before the close, the cost question as a link (no price here) · every call button amber and 44 px high, text links and burger 44 px. Left as they are: the guarantee card's two texts (Ajdin's wording), „Es ist mehr Arbeit vorhanden als Mitarbeiter.“, the film's poster and controls, the footer line.
+> **Second wave (Ajdin 2026-12-02: „Harmonie is not that clear and it comes up twice“):** Harmonie is said once, at the eight, with what it means („Dein Arbeitsalltag läuft. Dein Kopf ist frei.“, below it „Ihre Anfangsbuchstaben ergeben das Wort.“); the section before is now „Helfer, die zu deinem Betrieb passen.“ and has no robots · the eight share one card colour and one initial colour · each phone message fits its task · step 3 names the fixed-price offer and the onboarding · four FAQ entries before the close, the cost question as a link (no price here) · every call button amber and 44 px high, text links and burger 44 px. Then: the poster is the film's first frame, the pain cards stand in two columns on phones, phone spacing tightened. Left as they are: the guarantee card's two texts (Ajdin's wording), „Es ist mehr Arbeit vorhanden als Mitarbeiter.“, the film's controls, the footer line.
 
 ## Intent
 
@@ -167,7 +167,7 @@ H2: „So läuft es in echten Betrieben.“ (as today)
 Two cards from `referenzen.ts`, in the new look:
 
 - MDZ Hausmeisterservice · Regensburg · Betrieb meines Vaters: „Das Büro läuft per Sprachnachricht.“, large „2 Std./Tag“, „Büroarbeit weniger“.
-- Velp · Videoagentur · Regensburg: „Vom Angebot bis zur Kundenkarte läuft alles von selbst.“, Alen's approved quote with his name.
+- Velp · Videoagentur · Regensburg: „Vom Angebot bis zum Kundenordner läuft alles von selbst.“, Alen's approved quote with his name.
 
 Link: „Beide Projekte im Detail ansehen“ → `/referenzen`.
 

@@ -12,7 +12,7 @@ export function Abteilungen() {
   const [vor, nach] = heading.split(wort);
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-6 py-8 md:py-16">
         {/* Marked in amber like a highlighter: amber letters on paper would be 2:1. */}
         <h2 className={`text-balance text-center text-4xl md:text-6xl xl:text-7xl ${TITEL} leading-[1.25]`}>
           {vor}
@@ -21,7 +21,7 @@ export function Abteilungen() {
         </h2>
         <p className="mt-6 text-balance text-center text-xl font-semibold leading-snug text-vrelo-petrol md:text-3xl">{erklaerung}</p>
         <p className="mt-3 text-balance text-center">{buchstaben}</p>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:mt-10 lg:grid-cols-4">
           {KI_AGENTEN.assistenten.liste.map((a) => {
             return (
               // One card colour and one initial colour (not the PDF's per-assistant fields): the initials read as one word.

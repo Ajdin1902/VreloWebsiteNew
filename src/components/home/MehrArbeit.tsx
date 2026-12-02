@@ -6,7 +6,7 @@ export function MehrArbeit() {
   const { heading, text, zahl, zahlText, quelle } = HOME.mehrArbeit;
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto grid max-w-6xl gap-4 px-6 py-8 md:grid-cols-[1fr_20rem]">
+      <div className="mx-auto grid max-w-6xl gap-3 px-6 py-4 sm:gap-4 md:py-8 md:grid-cols-[1fr_20rem]">
         <div className={`${KARTE} flex flex-col justify-between bg-tiefes-wasser p-7 text-papier md:p-10`}>
           <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
           <p className="mt-8 max-w-xl text-pretty text-xl font-semibold leading-snug text-honig md:text-2xl">{text}</p>

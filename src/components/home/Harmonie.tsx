@@ -6,13 +6,13 @@ export function Harmonie() {
   const { heading, karten, stimme } = HOME.harmonie;
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-6 py-8 md:py-16">
         <h2 className={`max-w-3xl text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-3 sm:gap-4 md:mt-10 md:grid-cols-3">
           {karten.map((k) => (
-            <li key={k.titel} className={`${KARTE} p-6 md:p-7 ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>
+            <li key={k.titel} className={`${KARTE} p-5 md:p-7 ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>
               <h3 className={`text-balance text-3xl ${TITEL}`}>{k.titel}</h3>
-              <p className="mt-4 text-pretty">{k.text}</p>
+              <p className="mt-3 text-pretty md:mt-4">{k.text}</p>
             </li>
           ))}
         </ul>

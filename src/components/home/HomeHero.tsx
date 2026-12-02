@@ -12,7 +12,7 @@ export function HomeHero() {
   preload(film.poster, { as: "image", fetchPriority: "high" });
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto max-w-6xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
+      <div className="mx-auto max-w-6xl px-6 pb-6 pt-8 md:pb-16 md:pt-16">
         <p className={`${KICKER} text-vrelo-petrol`}>{eyebrow}</p>
         <h1 className={`mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
         {/* The button stands on the reading path, with what the call costs and the guarantee beside it. */}

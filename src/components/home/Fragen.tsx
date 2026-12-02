@@ -11,7 +11,7 @@ export function Fragen() {
   const { heading, fragen, kostenFrage, kostenLink } = HOME.fragen;
   return (
     <section className="bg-papier text-tiefes-wasser">
-      <div className="mx-auto max-w-3xl px-6 py-12 md:py-16">
+      <div className="mx-auto max-w-3xl px-6 py-8 md:py-16">
         <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
         <div className="mt-8">
           {fragen.map((f) => (
