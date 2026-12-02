@@ -123,6 +123,8 @@ export const VORLAGEN: {
   /** In place of the form once he has sent it, and in his mail. Public pages only, the coded ones ask for nothing. */
   danach: { titel: string; text: string };
   danachElektro: { titel: string; text: string };
+  /** The guarantee is for everyone, not only Elektro (Ajdin 2026-12-02). Promise and conditions: garantie.ts. */
+  garantie: string;
   /** The close, also under every public Bauplan. */
   abschluss: { heading: string; lead: string };
 } = {
@@ -167,5 +169,6 @@ export const VORLAGEN: {
   checkBauplan: { titel: "Keine Zeit für acht Seiten?", text: `Mach ${CHECK_SATZ}` },
   danach: { titel: "Keine Zeit zum Ausfüllen?", text: "Dann machen wir es zusammen in 30 Minuten." },
   danachElektro: { titel: "Keine Zeit zum Selbstbauen?", text: "Dann sprechen wir 30 Minuten und du sagst mir, was dein Assistent können soll." },
+  garantie: "Ich baue es dir auch. Mit Geld-zurück-Garantie.",
   abschluss: { heading: "Lieber gleich reden?", lead: "Du erzählst, was jeden Tag liegen bleibt. Danach bekommst du kostenlos deinen Fahrplan." },
 };

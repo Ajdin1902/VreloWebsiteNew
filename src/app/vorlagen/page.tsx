@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { BauplanAbschluss } from "@/components/bauplan/BauplanAbschluss";
 import { CHECK_KNOPF } from "@/components/bauplan/BauplanCheck";
+import { BauplanGarantie } from "@/components/bauplan/BauplanGarantie";
 import { WeiterLink } from "@/components/home/WeiterLink";
 import { KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,6 +63,9 @@ export default function VorlagenPage() {
                 <WeiterLink href={claude.link.href}>{claude.link.text}</WeiterLink>
               </p>
             </section>
+          </div>
+          <div className="mt-3 sm:mt-4">
+            <BauplanGarantie />
           </div>
         </div>
       </div>

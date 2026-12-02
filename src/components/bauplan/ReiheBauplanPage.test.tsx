@@ -15,7 +15,7 @@ describe("ReiheBauplanPage", () => {
     const { container } = render(<ReiheBauplanPage data={shk} form={<div data-testid="slot" />} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`${shk.schmerz}.`);
     expect(screen.getByText(shk.kicker)).toBeInTheDocument();
-    expect([...container.querySelectorAll("section[id]")].map((s) => s.id)).toEqual(["schmerz", "pdf", "inhalt", "prozess-check"]);
+    expect([...container.querySelectorAll("section[id]")].map((s) => s.id)).toEqual(["schmerz", "pdf", "inhalt", "prozess-check", "garantie"]);
     expect(container.querySelector("#pdf")).toContainElement(screen.getByTestId("slot"));
     expect(container.querySelector("#pdf")).toHaveTextContent("Kostenlos, 8 Seiten. Ich schicke ihn dir per E-Mail.");
     expect(screen.getByText(web.wegSatz)).toBeInTheDocument();

@@ -7,6 +7,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 import VorlagenPage from "./page";
+import { faqHref } from "@/lib/faq";
+import { GARANTIE } from "@/lib/garantie";
+import { HOME } from "@/lib/home";
 import { VORLAGEN } from "@/lib/vorlagen";
 
 describe("/vorlagen", () => {
@@ -25,6 +28,15 @@ describe("/vorlagen", () => {
     expect(screen.getByRole("link", { name: VORLAGEN.check.link.text })).toHaveAttribute("href", "/prozess-check?src=vorlagen");
     expect(screen.getByRole("link", { name: VORLAGEN.claude.link.text })).toHaveAttribute("href", "/claude-gehirn");
     expect(container.querySelectorAll("a[href='/kontakt?src=vorlagen']")).toHaveLength(1);
+  });
+
+  // Ajdin 2026-12-02: the guarantee is for everyone. Never without the link to its conditions (UWG §5).
+  it("shows the guarantee with its conditions", () => {
+    params.src = null;
+    const { container } = render(<VorlagenPage />);
+    const karte = container.querySelector("#garantie")!;
+    expect(karte).toHaveTextContent(`${VORLAGEN.garantie}${HOME.start.garantie}`);
+    expect(karte.querySelector("a")).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
   });
 
   it("passes the visitor's src on to every next page", () => {
