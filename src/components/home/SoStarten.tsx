@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { HOME } from "@/lib/home";
 import { GARANTIE } from "@/lib/garantie";
-import { faqHref } from "@/lib/faq";
 import type { Feld } from "@/lib/kiAgenten";
 import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 
@@ -30,15 +28,7 @@ export function SoStarten() {
         </ol>
         <div data-karte className={`${KARTE} mt-4 grid gap-6 bg-honig p-7 md:grid-cols-2 md:items-end md:p-10`}>
           <p className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{GARANTIE.titel}</p>
-          <div>
-            <p className="text-pretty">{GARANTIE.text}</p>
-            <Link
-              href={faqHref(GARANTIE.faqFrage)}
-              className="mt-3 inline-block rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tiefes-wasser"
-            >
-              {GARANTIE.faqLink}
-            </Link>
-          </div>
+          <p className="text-pretty">{GARANTIE.text}</p>
         </div>
       </div>
     </section>

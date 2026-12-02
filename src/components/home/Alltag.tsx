@@ -3,11 +3,12 @@ import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 
 // The owner's day: a phone message like the ones in the film, below it the small task.
 export function Alltag() {
-  const { heading, karten, schluss } = HOME.alltag;
+  const { heading, lead, karten, schluss } = HOME.alltag;
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-4 pt-12 md:pt-16">
         <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
+        <p className="mt-5 max-w-2xl text-balance text-xl font-semibold leading-snug text-vrelo-petrol md:text-2xl">{lead}</p>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {karten.map((k) => (
             <li key={k.satz} className={`${KARTE} flex flex-col justify-between gap-10 p-5 ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>

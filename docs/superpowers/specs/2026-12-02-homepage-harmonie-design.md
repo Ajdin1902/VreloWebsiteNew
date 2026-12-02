@@ -2,6 +2,8 @@
 
 Design, 2026-12-02 (Ajdin + Claude). Status: approved by Ajdin 2026-12-02.
 
+> **Changes after the first look (Ajdin 2026-12-02, they replace the texts below):** no sub line in the hero · „Es ist mehr Arbeit vorhanden als Menschen.“ · „Die laufenden Kosten bleiben im zweistelligen Bereich pro Monat.“ instead of server + KI-Nutzung · no „Betrieb meines Vaters“ and no small line under Mirsad's quote on the homepage (the family tie stays on `/referenzen`) · Alen's quote ends on „Ich muss nicht mehr an alles denken.“ · no guarantee link on the card · one more line for the owner's pain under the first heading: „Jeder braucht etwas von dir. Was liegen bleibt, nimmst du mit nach Hause.“ (Claude's proposal).
+
 ## Intent
 
 The homepage tells one story to the owner of a business: there is more work than people, the small manual tasks eat the day, and eight digital assistants take that load off him and his team. It opens with the HARMONIE film and ends on booking a 30-minute Erstgespräch. It wears the look of `/leistungen/ki-agenten` (team-PDF cards, our fonts and colours). It is the first page of the site relaunch; the others follow later, one by one.

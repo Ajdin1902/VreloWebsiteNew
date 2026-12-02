@@ -5,11 +5,10 @@ import { WeiterLink } from "./WeiterLink";
 
 const referenz = (slug: string) => referenzen.find((r) => r.slug === slug)!;
 
-// The kicker carries the family tie for MDZ, so the name never stands without it (UWG §5).
 function Kopf({ r, farbe }: { r: Referenz; farbe: string }) {
   return (
     <div>
-      <p className={`${KICKER} ${farbe}`}>{[r.name, r.label, r.familie?.kurz].filter(Boolean).join(" · ")}</p>
+      <p className={`${KICKER} ${farbe}`}>{`${r.name} · ${r.label}`}</p>
       <h3 className={`mt-3 text-balance text-2xl md:text-3xl ${TITEL} leading-[1.04]`}>{r.titel}</h3>
     </div>
   );

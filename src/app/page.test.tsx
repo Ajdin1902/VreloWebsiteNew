@@ -7,7 +7,6 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 import { HOME } from "@/lib/home";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { GARANTIE } from "@/lib/garantie";
-import { faqHref } from "@/lib/faq";
 import { portraits } from "@/lib/portraits";
 import Home from "./page";
 
@@ -61,6 +60,12 @@ describe("homepage", () => {
     expect(container.innerHTML).not.toMatch(/bg-(problem|proof|karst|werkzeuge|wasichbaue)|hero-flow|section-texture/);
   });
 
+  it("says the owner's pain right under the first heading", () => {
+    render(<Home />);
+    const h = screen.getByRole("heading", { level: 2, name: HOME.alltag.heading });
+    expect(h.nextElementSibling).toHaveTextContent("Jeder braucht etwas von dir. Was liegen bleibt, nimmst du mit nach Hause.");
+  });
+
   it("links the DIHK number to its source", () => {
     render(<Home />);
     const { zahl, zahlText, quelle } = HOME.mehrArbeit;
@@ -82,21 +87,18 @@ describe("homepage", () => {
     expect(within(karte(HOME.abteilungen.ok.titel)).getByText(HOME.abteilungen.ok.text)).toBeInTheDocument();
   });
 
-  // UWG §5: MDZ is Ajdin's father's business, wherever it appears.
-  it("shows the family tie at both MDZ mentions and Alen's approved words", () => {
-    const { container } = render(<Home />);
-    expect(container.textContent!.match(/Betrieb meines Vaters/g)).toHaveLength(2);
-    expect(within(karte("2 Std./Tag")).getByText(/Betrieb meines Vaters/)).toBeInTheDocument();
-    expect(screen.getByText(/Nichts bleibt liegen und alle Deadlines werden eingehalten/)).toBeInTheDocument();
+  // Ajdin 2026-12-02: the family tie stands on /referenzen, one click further, not here.
+  it("shows MDZ's number and Alen's words, with the way to both projects", () => {
+    render(<Home />);
+    expect(within(karte("2 Std./Tag")).getByText(/MDZ Hausmeisterservice/)).toBeInTheDocument();
+    expect(screen.getByText(/Ich muss nicht mehr an alles denken\.“$/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: HOME.referenzen.link })).toHaveAttribute("href", "/referenzen");
   });
 
-  it("shows the three steps and the one guarantee with its conditions", () => {
+  it("shows the three steps and the one guarantee", () => {
     render(<Home />);
     for (const s of HOME.start.schritte) expect(screen.getByRole("heading", { level: 3, name: s.titel })).toBeInTheDocument();
-    const g = within(karte(GARANTIE.titel));
-    expect(g.getByText(GARANTIE.text)).toBeInTheDocument();
-    expect(g.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
+    expect(within(karte(GARANTIE.titel)).getByText(GARANTIE.text)).toBeInTheDocument();
   });
 
   it("closes with Ajdin's face", () => {

@@ -1,8 +1,8 @@
 // The named references (spec 2026-11-05-referenzen-page-design.md). Both owners
 // agreed to be named on 2026-11-05. The full card lives on /referenzen; the
 // homepage shows `titel`, the number (MDZ) and the quotes.
-// MDZ is Ajdin's father's business: wherever the MDZ name appears, the family
-// tie appears with it (UWG §5).
+// MDZ is Ajdin's father's business: the family tie stands on
+// /referenzen and the Regensburg page (UWG §5); not on the homepage (Ajdin 2026-12-02).
 // Velp lists the HubSpot → Angebot → BoldSign → Drive → ClickUp chain, which is
 // still in test: the page goes live only once Velp takes it live (Ajdin 2026-11-05).
 
@@ -110,9 +110,9 @@ export const referenzen: Referenz[] = [
       ],
     },
     werkzeuge: ["HubSpot", "sevDesk", "BoldSign", "Google Drive", "Google Docs", "Gmail", "ClickUp", "n8n", "Hetzner Server"],
-    // Approved by Alen 2026-11-09.
+    // Approved by Alen 2026-11-09; last sentence swapped 2026-12-02 for another one he said (Ajdin).
     stimme: {
-      text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten. Das allein nimmt uns schon enorm viel Arbeit ab.“",
+      text: "„Unsere zentrale Übersicht über alle Kundenprojekte wird automatisch aktualisiert. Nichts bleibt liegen und alle Deadlines werden eingehalten. Ich muss nicht mehr an alles denken.“",
       name: "Alen Purisic",
     },
     titel: "Vom Angebot bis zur Kundenkarte läuft alles von selbst.",

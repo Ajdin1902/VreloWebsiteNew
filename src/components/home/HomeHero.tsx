@@ -7,19 +7,16 @@ import { FilmPlayer } from "./FilmPlayer";
 
 // The text stands above the film, never on it: the film has its own captions.
 export function HomeHero() {
-  const { eyebrow, titel, sub, film } = HOME.hero;
+  const { eyebrow, titel, film } = HOME.hero;
   preload(film.poster, { as: "image", fetchPriority: "high" });
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
         <p className={`${KICKER} text-vrelo-petrol`}>{eyebrow}</p>
-        <div className="mt-4 grid items-end gap-x-8 gap-y-7 lg:grid-cols-[1fr_17rem]">
+        <div className="mt-4 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <h1 className={`text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
-          <div>
-            <p className="text-pretty text-lg">{sub}</p>
-            <div className="mt-5">
-              <KontaktButton src={CHECK_SRC.homeHero} variant="inverse" />
-            </div>
+          <div className="shrink-0 lg:pb-2">
+            <KontaktButton src={CHECK_SRC.homeHero} variant="inverse" />
           </div>
         </div>
         <div className="mt-9">

@@ -3,7 +3,7 @@
 // All homepage copy. Story and order from Ajdin, 2026-12-02:
 // docs/superpowers/specs/2026-12-02-homepage-harmonie-design.md.
 // Rules (tested): the eight help the people who are there, never instead of
-// them; the OK promise names what runs on its own; no price except the server.
+// them; the OK promise names what runs on its own; no price, but the running costs are named.
 // The close comes from KI_AGENTEN.abschluss, the guarantee from GARANTIE.
 import type { Assistent, Feld } from "@/lib/kiAgenten";
 
@@ -11,10 +11,9 @@ export const HOME: {
   hero: {
     eyebrow: string;
     titel: string;
-    sub: string;
     film: { mp4: string; poster: string; beschreibung: string; ton: string; kennzeichnung: string };
   };
-  alltag: { heading: string; karten: { von: string; meldung: string; satz: string; feld: Feld }[]; schluss: string };
+  alltag: { heading: string; lead: string; karten: { von: string; meldung: string; satz: string; feld: Feld }[]; schluss: string };
   mehrArbeit: {
     heading: string;
     absaetze: [string, string];
@@ -26,7 +25,7 @@ export const HOME: {
     heading: string;
     lead: string;
     karten: { titel: string; text: string; assistent: Assistent["id"]; feld: Feld }[];
-    stimme: { text: string; name: string; betrieb: string; klein: string };
+    stimme: { text: string; name: string; betrieb: string };
   };
   abteilungen: {
     heading: string;
@@ -40,7 +39,6 @@ export const HOME: {
   hero: {
     eyebrow: "Digitale Assistenten für deinen Betrieb",
     titel: "Mehr Arbeit als Leute? Hol dir acht Helfer dazu.",
-    sub: "Acht digitale Assistenten entlasten dich und dein Team, in jeder Abteilung.",
     film: {
       mp4: "/video/harmonie.mp4",
       poster: "/video/harmonie.webp",
@@ -52,6 +50,7 @@ export const HOME: {
   },
   alltag: {
     heading: "Der Tag geht für Kleinkram drauf.",
+    lead: "Jeder braucht etwas von dir. Was liegen bleibt, nimmst du mit nach Hause.",
     karten: [
       { von: "Aus dem Team", meldung: "Hast du kurz Zeit?", satz: "Dieselben Daten zweimal eintippen.", feld: "gletscher" },
       { von: "Neue E-Mail", meldung: "Wo ist das Angebot?", satz: "Kunden vertrösten, die auf ein Angebot warten.", feld: "sonnenlicht" },
@@ -61,7 +60,7 @@ export const HOME: {
     schluss: "Jede Aufgabe für sich ist klein. Zusammen sind es Stunden.",
   },
   mehrArbeit: {
-    heading: "Es ist mehr Arbeit da als Menschen.",
+    heading: "Es ist mehr Arbeit vorhanden als Menschen.",
     absaetze: [
       "Die Stelle im Büro ist ausgeschrieben. Die Arbeit wartet nicht, bis jemand anfängt.",
       "Und wenn alle Stellen besetzt sind? Solange alles von Hand läuft, bleibt es zu viel.",
@@ -92,7 +91,7 @@ export const HOME: {
       },
       {
         titel: "Kein zusätzliches Gehalt.",
-        text: "Du zahlst einmal den Aufbau. Laufend kommen der Server mit rund 30 € im Monat und die KI-Nutzung dazu.",
+        text: "Du zahlst einmal den Aufbau. Die laufenden Kosten bleiben im zweistelligen Bereich pro Monat.",
         assistent: "buchhaltung",
         feld: "gletscher",
       },
@@ -100,8 +99,7 @@ export const HOME: {
     stimme: {
       text: "„Endlich kann ich, wenn ich nach Hause komme, wirklich Feierabend machen.“",
       name: "Mirsad Dzafic",
-      betrieb: "MDZ Hausmeisterservice · Betrieb meines Vaters",
-      klein: "Seine Büroarbeit erledigt er heute unterwegs per Chatnachricht.",
+      betrieb: "MDZ Hausmeisterservice",
     },
   },
   abteilungen: {

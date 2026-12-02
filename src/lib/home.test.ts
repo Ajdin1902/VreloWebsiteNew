@@ -29,7 +29,7 @@ describe("homepage copy", () => {
       HOME.start.heading,
     ]).toEqual([
       "Der Tag geht für Kleinkram drauf.",
-      "Es ist mehr Arbeit da als Menschen.",
+      "Es ist mehr Arbeit vorhanden als Menschen.",
       "So fühlt sich Harmonie bei der Arbeit an.",
       "Für jede Abteilung einer.",
       "So läuft es in echten Betrieben.",
@@ -53,14 +53,13 @@ describe("homepage copy", () => {
     expect(HOME.abteilungen.ok.text).toContain("innerhalb der EU");
   });
 
-  it("quotes Mirsad word for word, with the family tie", () => {
+  it("quotes Mirsad word for word", () => {
     const mdz = referenzen.find((r) => r.slug === "mdz")!;
     const satz = HOME.harmonie.stimme.text.replace(/[„“]/g, "");
     expect(satz.length).toBeGreaterThan(40);
     expect(mdz.stimme!.text).toContain(satz);
     expect(HOME.harmonie.stimme.name).toBe(mdz.stimme!.name);
-    expect(HOME.harmonie.stimme.betrieb).toContain(mdz.name);
-    expect(HOME.harmonie.stimme.betrieb).toContain(mdz.familie!.kurz);
+    expect(HOME.harmonie.stimme.betrieb).toBe(mdz.name);
   });
 
   it("has one short line for each of the eight", () => {
@@ -70,10 +69,10 @@ describe("homepage copy", () => {
   });
 
   // No Vrelo price; the running costs are named, never denied (UWG §5).
-  it("names only the server cost and that the AI usage runs on", () => {
-    expect(alles.match(/(\S+ )?\d[\d.,]*\s*(€|Euro|EUR)/g)).toEqual(["rund 30 €"]);
+  it("names no price and that running costs remain", () => {
+    expect(alles).not.toMatch(/€|Euro|EUR/);
     expect(alles).toContain("Lexware Office"); // lexoffice is the old name
-    expect(alles).toContain("KI-Nutzung");
+    expect(alles).toContain("Die laufenden Kosten bleiben im zweistelligen Bereich pro Monat.");
     expect(alles).not.toMatch(/keine monatlichen|kostet nichts/i);
   });
 

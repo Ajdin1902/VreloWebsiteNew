@@ -36,7 +36,6 @@ export function Harmonie() {
           <figcaption className="mt-6">
             <span className="block font-bold">{stimme.name}</span>
             <span className="block text-sm">{stimme.betrieb}</span>
-            <span className="mt-3 block text-sm">{stimme.klein}</span>
           </figcaption>
         </figure>
       </div>
