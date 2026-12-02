@@ -1,21 +1,21 @@
 // src/app/ratgeber/[slug]/page.tsx
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { Section } from "@/components/Section";
-import { PageImage } from "@/components/PageImage";
-import { ClosingCta } from "@/components/ClosingCta";
+import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { JsonLd } from "@/components/JsonLd";
+import { ArticleEnde } from "@/components/ratgeber/ArticleEnde";
 import { ArticleHeader } from "@/components/ratgeber/ArticleHeader";
 import { proseComponents } from "@/components/Prose";
 import { remarkBrandword } from "@/lib/remark-brandword";
-import { getArticleSlugs, getArticleBySlug, draftsVisible, type Article } from "@/lib/ratgeber";
+import { getAllArticles, getArticleSlugs, getArticleBySlug, draftsVisible, weiterlesen, type Article } from "@/lib/ratgeber";
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { canonical } from "@/lib/site";
-import Link from "next/link";
-import { getLeistung } from "@/lib/leistungenPages";
-import { VORLAGEN_PATH, vorlageBauplaene } from "@/lib/vorlagen";
+import { KARTE } from "@/lib/karte";
+import { KI_AGENTEN } from "@/lib/kiAgenten";
+import { RATGEBER_SEITE } from "@/lib/ratgeberSeite";
 
 export function generateStaticParams() {
   return getArticleSlugs().map((slug) => ({ slug }));
@@ -55,54 +55,32 @@ export default async function ArticlePage(
 
   return (
     <>
-      <Section tone="reading">
-        <ArticleHeader article={article} />
-        <div className="mx-auto mt-8 max-w-2xl">
-          <PageImage src={article.cover} alt={article.coverAlt} ratio="aspect-[21/9]" />
+      <div className="bg-papier text-tiefes-wasser">
+        {/* One width for text, picture and cards. */}
+        <div className="mx-auto max-w-[45rem] px-6 pt-6 md:pt-12">
+          <article>
+            <ArticleHeader article={article} />
+            <Image
+              src={article.cover}
+              alt={article.coverAlt}
+              width={1376}
+              height={768}
+              priority
+              sizes="(min-width: 768px) 672px, 100vw"
+              className="mt-8 aspect-[21/9] w-full rounded-[22px] object-cover"
+            />
+            <div className="mt-8 md:mt-10">
+              <MDXRemote
+                source={article.body}
+                components={proseComponents}
+                options={{ mdxOptions: { remarkPlugins: [remarkBrandword] } }}
+              />
+            </div>
+          </article>
+          <ArticleEnde article={article} weitere={weiterlesen(article, getAllArticles())} />
         </div>
-        <div className="article-body mx-auto mt-10 max-w-2xl">
-          <MDXRemote
-            source={article.body}
-            components={proseComponents}
-            options={{ mdxOptions: { remarkPlugins: [remarkBrandword] } }}
-          />
-        </div>
-        <div className="mx-auto mt-12 max-w-2xl">
-          {article.leistung ? (
-            <p className="mb-6 text-tinte">
-              Mehr dazu, was ich hier baue:{" "}
-              <Link
-                href={`/leistungen/${article.leistung}`}
-                className="rounded-sm font-medium text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-lesepapier focus-visible:ring-vrelo-petrol"
-              >
-                {getLeistung(article.leistung)?.label}
-              </Link>
-            </p>
-          ) : null}
-          {article.bauplan ? (
-            <p className="mb-6 text-tinte">
-              Die kostenlose Vorlage für deine Branche:{" "}
-              <Link
-                href={`${VORLAGEN_PATH}/${article.bauplan}`}
-                className="rounded-sm font-medium text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-lesepapier focus-visible:ring-vrelo-petrol"
-              >
-                {vorlageBauplaene[article.bauplan].title}
-              </Link>
-            </p>
-          ) : null}
-          <Link
-            href="/ratgeber"
-            className="rounded-sm text-sm font-medium text-stumm underline-offset-4 hover:text-vrelo-petrol hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-lesepapier focus-visible:ring-vrelo-petrol"
-          >
-            <span aria-hidden="true">← </span>Zurück zum Ratgeber
-          </Link>
-        </div>
-      </Section>
-      <ClosingCta
-        heading="Wie viel Zeit kostet dich das?"
-        lead="Unter den kostenlosen Vorlagen findest du den Prozess-Check. Er zeigt dir in fünf Minuten, wie viele Stunden pro Woche bei dir in solchen Aufgaben stecken."
-        src={CHECK_SRC.ratgeber}
-      />
+      </div>
+      <Abschluss abschluss={{ ...KI_AGENTEN.abschluss, ...RATGEBER_SEITE.abschluss }} src={CHECK_SRC.ratgeber} telefon={KARTE.phone} />
       <JsonLd data={articleLd(article)} />
       <JsonLd
         data={breadcrumbLd([

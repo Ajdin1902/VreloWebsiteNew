@@ -6,24 +6,23 @@ import type { Article } from "@/lib/ratgeber";
 
 const article: Article = {
   slug: "x", title: "Der Titel", description: "Die kurze Einleitung.",
-  date: "2026-05-28", tags: ["Termine", "Automatisierung"],
+  date: "2026-05-28", tags: ["Termine", "Automatisierung"], kategorie: "Praxis",
   draft: false, readingMinutes: 6, body: "b",
   cover: "/images/ratgeber-termine.webp", coverAlt: "Wasser.",
 };
 
 describe("ArticleHeader", () => {
-  it("renders an editorial header: left-aligned, lede, meta with date/reading/tags", () => {
-    const { container } = render(<ArticleHeader article={article} />);
-    const header = container.querySelector("header")!;
-    expect(header.className).toContain("max-w-2xl");
-    expect(header.className).not.toContain("text-center");
-    const h1 = screen.getByRole("heading", { level: 1, name: "Der Titel" });
-    expect(h1).toHaveClass("font-serif");
-    expect(screen.getByText(/Die kurze Einleitung/)).toBeInTheDocument();
-    expect(screen.getByText(/28\. Mai 2026/)).toBeInTheDocument();
-    expect(screen.getByText(/6 Min Lesezeit/)).toBeInTheDocument();
-    expect(screen.getByText(/Termine/)).toBeInTheDocument();
-    expect(screen.getByText(/Automatisierung/)).toBeInTheDocument();
+  it("shows title, first lines and date, reading time, topic", () => {
+    render(<ArticleHeader article={article} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Der Titel" })).toBeInTheDocument();
+    expect(screen.getByText("Die kurze Einleitung.")).toBeInTheDocument();
+    expect(screen.getByText("28. Mai 2026 · 6 Min · Praxis")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Alle Artikel/ })).toHaveAttribute("href", "/ratgeber");
+  });
+
+  it("breaks the long compounds at the joint", () => {
+    render(<ArticleHeader article={{ ...article, title: "Was ist Prozessautomatisierung? Termine, Prozesse" }} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Was ist Prozess\u00ADautomatisierung? Termine, Prozesse");
   });
 
   it("marks drafts", () => {

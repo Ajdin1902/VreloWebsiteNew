@@ -4,6 +4,8 @@ import {
   formatDate,
   parseArticle,
   selectArticles,
+  weiterlesen,
+  getAllArticles,
   getArticleBySlug,
   type Article,
 } from "./ratgeber";
@@ -170,4 +172,30 @@ Text.`)).toThrow(/has an unknown bauplan/);
       expect(getArticleBySlug(slug).bauplan).toBe("makler-bauplan");
     },
   );
+});
+
+describe("weiterlesen", () => {
+  const x = (slug: string, date: string, kategorie: Article["kategorie"]): Article => ({
+    slug, date, kategorie, title: slug, description: "d", tags: [], draft: false, readingMinutes: 1, body: "b", cover: "/c.webp", coverAlt: "c",
+  });
+  const alle = [x("m3", "2026-06-05", "Meinung"), x("k", "2026-06-04", "Kosten"), x("m2", "2026-06-03", "Meinung"), x("p", "2026-06-02", "Praxis"), x("m1", "2026-06-01", "Meinung")];
+  const slugs = (s: string) => weiterlesen(alle.find((a) => a.slug === s)!, alle).map((a) => a.slug);
+
+  it("takes the next two of the same topic and starts over after the oldest", () => {
+    expect(slugs("m3")).toEqual(["m2", "m1"]);
+    expect(slugs("m2")).toEqual(["m1", "m3"]);
+  });
+
+  it("fills up with the newest others when the topic is too small", () => {
+    expect(slugs("k")).toEqual(["m3", "m2"]);
+  });
+
+  it("finds two for every real article, never itself", () => {
+    const echte = getAllArticles({ includeDrafts: false });
+    for (const a of echte) {
+      const w = weiterlesen(a, echte).map((b) => b.slug);
+      expect(new Set(w).size, a.slug).toBe(2);
+      expect(w).not.toContain(a.slug);
+    }
+  });
 });

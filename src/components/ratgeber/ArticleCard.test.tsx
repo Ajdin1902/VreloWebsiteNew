@@ -1,7 +1,7 @@
 // src/components/ratgeber/ArticleCard.test.tsx
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ArticleCard } from "./ArticleCard";
+import { ArticleCard, NeuesterArtikel } from "./ArticleCard";
 import type { Article } from "@/lib/ratgeber";
 
 const article: Article = {
@@ -11,16 +11,12 @@ const article: Article = {
 };
 
 describe("ArticleCard", () => {
-  it("renders a typographic row: link, meta, lede, no thumbnail", () => {
+  // Ajdin 2026-12-02: only title, topic and reading time, the whole card is the link.
+  it("shows topic, reading time and title, nothing else", () => {
     const { container } = render(<ArticleCard article={article} />);
-    const link = screen.getByRole("link", { name: "Mein Artikel" });
+    const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/ratgeber/mein-artikel");
-    expect(screen.getByText(/28\. Mai 2026/)).toBeInTheDocument();
-    expect(screen.getByText(/6 Min/)).toBeInTheDocument();
-    // The meta row names the category the filter uses, never a tag.
-    expect(screen.getByText(/Praxis/)).toBeInTheDocument();
-    expect(screen.queryByText(/Termine/)).toBeNull();
-    expect(screen.getByText("Worum es geht.")).toBeInTheDocument();
+    expect(link.textContent).toBe("Praxis · 6 MinMein Artikel");
     expect(container.querySelector("img")).toBeNull();
   });
 
@@ -29,8 +25,18 @@ describe("ArticleCard", () => {
     expect(screen.getByText(/Entwurf/)).toBeInTheDocument();
   });
 
-  it("can render its title one level down, under a group heading", () => {
+  it("can render its title one level down, under a heading", () => {
     render(<ArticleCard article={article} headingLevel="h3" />);
     expect(screen.getByRole("heading", { level: 3, name: "Mein Artikel" })).toBeInTheDocument();
+  });
+});
+
+describe("NeuesterArtikel", () => {
+  it("adds the picture and the first lines", () => {
+    render(<NeuesterArtikel article={article} />);
+    const link = screen.getByRole("link");
+    expect(link).toHaveAttribute("href", "/ratgeber/mein-artikel");
+    expect(link).toHaveTextContent("Worum es geht.");
+    expect(screen.getByAltText("Ruhige Wasserringe.")).toBeInTheDocument();
   });
 });

@@ -118,3 +118,12 @@ export function getArticleBySlug(slug: string, opts: { dir?: string } = {}): Art
   if (!found) throw new Error(`Ratgeber article not found: ${slug}`);
   return found;
 }
+
+/** Two more articles for the end of one: the next of its topic, round and round, so every article gets linked. */
+export function weiterlesen(article: Article, alle: Article[]): Article[] {
+  const sorted = selectArticles(alle, { includeDrafts: true });
+  const thema = sorted.filter((a) => a.kategorie === article.kategorie);
+  const i = thema.findIndex((a) => a.slug === article.slug);
+  const folgende = [...thema.slice(i + 1), ...thema.slice(0, i)];
+  return [...folgende, ...sorted.filter((a) => a.kategorie !== article.kategorie)].slice(0, 2);
+}

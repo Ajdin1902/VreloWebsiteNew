@@ -50,7 +50,7 @@ A forward hook („Aber dazu ein anderes Mal mehr.“) is allowed once, where it
 Length: short ≈ 600 to 750 words (~4 min; the voice model is ~650), standard ≈ 900 to 1100 words (~6 min). `readingMinutes` is computed from the body. **Default to short.** Length is a ceiling, never a target.
 
 ## Markdown the renderer supports (`src/components/Prose.tsx`)
-`##` / `###` headings · `-`/`1.` lists · `>` blockquote · `[label](url)` links · `**bold**` · `*italic*`. Body renders at 18px on the deeper article reading surface. No raw HTML, no images inside the body (the cover is the only image).
+`##` / `###` headings · `-`/`1.` lists · `>` blockquote · `[label](url)` links · `**bold**` · `*italic*`. Body renders at 18px; a `>` quote becomes a yellow card. No raw HTML, no images inside the body (the cover is the only image).
 
 ## Cover
 Pick the motif from `image_prompt.md` §9 that matches the article's theme (e.g. „getting started“ → a single clean ripple; „saubere Quelle“ → a deep clear pool revealing pebbles). Fill the base prompt, keep it dark/low-contrast/cool with one warm accent. `coverAlt` is a plain German description of that image. **Meinung exception:** the cover may be an absurd AI scene that stages the article's running image (the voice model: a Betriebsrat of robots), photoreal people allowed only if **not real and not look-alike** (a Schwarzenegger-like figure was dropped: § 22 KUG, Art. 50 deepfake label). A celebrity may be *named* in the text, never depicted.

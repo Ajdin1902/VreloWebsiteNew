@@ -4,12 +4,14 @@ import { render, screen } from "@testing-library/react";
 import { proseComponents } from "./Prose";
 
 describe("proseComponents", () => {
-  it("styles h2 with the Fraunces serif token", () => {
+  // Ajdin 2026-12-02: the headlines of the new pages, Fraunces only for the brand words.
+  it("styles h2 bold, without the serif", () => {
     const H2 = proseComponents.h2;
     render(<H2>Überschrift</H2>);
     const el = screen.getByText("Überschrift");
     expect(el.tagName).toBe("H2");
-    expect(el).toHaveClass("font-serif");
+    expect(el).toHaveClass("font-extrabold");
+    expect(el).not.toHaveClass("font-serif");
   });
 
   it("styles links with the petrol token", () => {
@@ -24,7 +26,7 @@ describe("proseComponents", () => {
 });
 
 describe("proseComponents.blockquote (pull-quote)", () => {
-  it("renders a centered pull-quote with an amber drop mark and no left stripe", () => {
+  it("renders the quote as a card without a left stripe", () => {
     const Blockquote = proseComponents.blockquote;
     const { container } = render(
       <Blockquote>
@@ -33,9 +35,8 @@ describe("proseComponents.blockquote (pull-quote)", () => {
     );
     const bq = container.querySelector("blockquote")!;
     expect(bq).toBeTruthy();
-    expect(bq).toHaveClass("text-center");
+    expect(bq).toHaveClass("bg-sonnenlicht");
     expect(bq).not.toHaveClass("border-l");
-    expect(bq.querySelector('span[aria-hidden="true"]')).toBeTruthy();
     expect(bq.textContent).toContain("Ein ruhiger Satz.");
   });
 });
