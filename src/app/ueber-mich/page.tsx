@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LazyVideo } from "@/components/LazyVideo";
+import { LinkedInMark } from "@/components/LinkedInMark";
 import { withBrandWords } from "@/components/BrandWord";
 import { WeiterLink } from "@/components/home/WeiterLink";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
@@ -39,22 +40,25 @@ export default function UeberMichPage() {
       <div className="bg-papier pb-4 text-tiefes-wasser md:pb-6">
         <section className="mx-auto grid max-w-6xl items-center gap-8 px-6 pb-9 pt-8 md:grid-cols-[1fr_20rem] md:gap-12 md:pb-14 md:pt-16 lg:grid-cols-[1fr_26rem]">
           <div>
-            <p className={`${KICKER} text-vrelo-petrol`}>{hero.eyebrow}</p>
-            <h1 className={`mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{hero.titel}</h1>
+            <div className="flex flex-wrap items-center gap-x-5">
+              <p className={`${KICKER} text-vrelo-petrol`}>{hero.eyebrow}</p>
+              <a
+                href={linkedinProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
+              >
+                <LinkedInMark />
+                {hero.linkedin}
+              </a>
+            </div>
+            <h1 className={`mt-2 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{hero.titel}</h1>
             <p className="mt-6 max-w-xl text-pretty text-lg md:text-xl">{hero.text}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <KontaktButton src={CHECK_SRC.ueberMich} />
               <p className="text-sm font-semibold">{HOME.hero.zusage}</p>
             </div>
             <p className="mt-7 text-sm text-vrelo-petrol">{hero.fakten}</p>
-            <a
-              href={linkedinProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
-            >
-              {hero.linkedin}
-            </a>
           </div>
           <Image
             src={portraits.tshirt.src}

@@ -51,9 +51,11 @@ describe("/ueber-mich", () => {
     expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
   });
 
-  it("links his own LinkedIn profile", () => {
+  it("links his own LinkedIn profile at the top, above his name", () => {
     render(<UeberMichPage />);
-    expect(screen.getByRole("link", { name: UEBER_MICH.hero.linkedin })).toHaveAttribute("href", linkedinProfileUrl);
+    const link = screen.getByRole("link", { name: UEBER_MICH.hero.linkedin });
+    expect(link).toHaveAttribute("href", linkedinProfileUrl);
+    expect(link.compareDocumentPosition(screen.getByRole("heading", { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("opens on his real photo and shows him again beside the last button", () => {
