@@ -2,7 +2,7 @@
 // agreed to be named on 2026-11-05. The full card lives on /referenzen; the
 // homepage shows `titel`, the number (MDZ) and the quotes.
 // MDZ is Ajdin's father's business: the family tie stands on
-// /referenzen and the Regensburg page (UWG §5); not on the homepage (Ajdin 2026-12-02).
+// /referenzen, the Regensburg page and the homepage card (UWG §5).
 // Velp lists the HubSpot → Angebot → BoldSign → Drive → ClickUp chain, which is
 // still in test: the page goes live only once Velp takes it live (Ajdin 2026-11-05).
 

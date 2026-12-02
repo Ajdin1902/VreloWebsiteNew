@@ -22,7 +22,7 @@ Redirect mechanics and un-parking → CLAUDE.md *Routes*. `/makler` + `/lead-che
 
 ## Homepage
 
-- **Homepage (spec `docs/superpowers/specs/2026-12-02-homepage-harmonie-design.md`):** `HomeHero` (text above, `FilmPlayer` below) → `Alltag` (phone messages like in the film + four small tasks) → `MehrArbeit` (DIHK number with source) → `Harmonie` (three cards with robots, Alen's one sentence) → `Abteilungen` (the eight, one line each, link to `/leistungen/ki-agenten`, OK promise) → `Referenzen` (MDZ number, Alen's quote) → `SoStarten` (three steps + `GARANTIE`) → `Abschluss` (shared with the KI-Agenten page). Every section is `bg-papier`; colour only inside cards via `FELD`. The old water homepage („rising from the deep“: Problem, DerWeg, WasIchBaue, Werkzeuge, Proof ring, MerakClose) is in git before 2026-12-02.
+- **Homepage (spec `docs/superpowers/specs/2026-12-02-homepage-harmonie-design.md`):** `HomeHero` (text, the button with „30 Minuten, kostenlos.“ and the guarantee's title beside it, `FilmPlayer` below; on phones the film's captions repeat as text under it, `film.untertitel`) → `Alltag` (phone messages like in the film + four small tasks) → `MehrArbeit` (DIHK number with source) → `Harmonie` (three cards with robots, Alen's one sentence) → `Abteilungen` (the eight, one line each, link to `/leistungen/ki-agenten`, OK promise) → `Beispiel` (MDZ's Telegram assistant as a clip: the product itself, once) → `Referenzen` (MDZ number with the family tie, Alen's quote) → `Ich` (Ajdin's photo, two sentences that also carry the search words) → `SoStarten` (three steps + `GARANTIE`) → `Abschluss` (shared with the KI-Agenten page). Every section is `bg-papier`; colour only inside cards via `FELD`. The old water homepage („rising from the deep“: Problem, DerWeg, WasIchBaue, Werkzeuge, Proof ring, MerakClose) is in git before 2026-12-02.
 - **Film player:** silent and looping while in view; the visitor's own pause stays a pause (the observer remembers on leaving whether it was running); reduced motion = poster until a click; „Mit Ton ansehen“ restarts with sound. Button and KI mark stand under the film because the browser controls cover the mark burned into it. The web version drops the film's end card (it names `/prozess-check`).
 
 ## Subpage backdrops
@@ -75,7 +75,7 @@ One list newest first under a `KategorieFilter` row (Alle/Grundlagen/Praxis/Kost
 
 ## The guarantee source
 
-- **Guarantee:** no guarantee line in the hero; it sits on the homepage card in `SoStarten` and on every Leistungen Warum-ich card, each linked to its conditions. `GARANTIE` from `src/lib/garantie.ts` is the one source (those cards, the FAQ entry „Wie funktioniert die Garantie?“, the Weg phase `ergebnis`); `garantie.test.ts` fails on any leftover 14-day money-back line in `src/`.
+- **Guarantee:** the homepage hero shows `GARANTIE.titel` beside the first button (2026-12-02); the full promise sits on the homepage card in `SoStarten` and on every Leistungen Warum-ich card, each linked to its conditions. `GARANTIE` from `src/lib/garantie.ts` is the one source (those cards, the FAQ entry „Wie funktioniert die Garantie?“, the Weg phase `ergebnis`); `garantie.test.ts` fails on any leftover 14-day money-back line in `src/`.
 
 ## External review calls (2026-11-04)
 

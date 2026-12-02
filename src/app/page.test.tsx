@@ -12,7 +12,7 @@ import Home from "./page";
 
 beforeEach(() => {
   params.value = new URLSearchParams();
-  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
   vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -29,7 +29,9 @@ describe("homepage", () => {
       HOME.mehrArbeit.heading,
       HOME.harmonie.heading,
       HOME.abteilungen.heading,
+      HOME.beispiel.heading,
       HOME.referenzen.heading,
+      HOME.ich.heading,
       HOME.start.heading,
       "Fang mit einem an.",
     ]);
@@ -89,10 +91,10 @@ describe("homepage", () => {
     expect(within(karte(HOME.abteilungen.ok.titel)).getByText(HOME.abteilungen.ok.text)).toBeInTheDocument();
   });
 
-  // Ajdin 2026-12-02: the family tie stands on /referenzen, one click further, not here.
-  it("shows MDZ's number and Alen's words, with the way to both projects", () => {
+  // The family tie stands beside MDZ's name wherever MDZ is a reference (UWG §5a; back on the homepage 2026-12-02).
+  it("shows MDZ's number with the family tie and Alen's words, with the way to both projects", () => {
     render(<Home />);
-    expect(within(karte("2 Std./Tag")).getByText(/MDZ Hausmeisterservice/)).toBeInTheDocument();
+    expect(within(karte("2 Std./Tag")).getByText(/MDZ Hausmeisterservice.*Betrieb meines Vaters/)).toBeInTheDocument();
     expect(screen.getByText(/Nichts bleibt liegen und alle Deadlines werden eingehalten\.“$/)).toBeInTheDocument();
     expect(screen.getAllByText("Alen Purisic")).toHaveLength(2);
     expect(screen.getByRole("link", { name: HOME.referenzen.link })).toHaveAttribute("href", "/referenzen");
@@ -101,11 +103,31 @@ describe("homepage", () => {
   it("shows the three steps and the one guarantee", () => {
     render(<Home />);
     for (const s of HOME.start.schritte) expect(screen.getByRole("heading", { level: 3, name: s.titel })).toBeInTheDocument();
-    expect(
-      within(karte(GARANTIE.titel)).getByText(
-        "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
-      ),
-    ).toHaveClass("font-serif");
+    const text = screen.getByText(HOME.start.garantie);
+    expect(text).toHaveClass("font-serif");
+    expect(within(text.closest<HTMLElement>("[data-karte]")!).getByText(GARANTIE.titel)).toBeInTheDocument();
+  });
+
+  // Critique 2026-12-02: the ask gives something back right at the first button.
+  it("says what the call costs and the guarantee beside the first button", () => {
+    render(<Home />);
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(within(hero).getByText(/30 Minuten, kostenlos\./)).toBeInTheDocument();
+    expect(within(hero).getByText(GARANTIE.titel)).toBeInTheDocument();
+  });
+
+  it("shows a real assistant at work, named as MDZ's", () => {
+    render(<Home />);
+    const k = karte(HOME.beispiel.quelle);
+    for (const p of HOME.beispiel.punkte) expect(screen.getByText(p)).toBeInTheDocument();
+    expect(k.querySelector("video, img")).not.toBeNull();
+  });
+
+  it("introduces Ajdin with a real photo before the steps say ich", () => {
+    render(<Home />);
+    const k = screen.getByRole("heading", { level: 2, name: HOME.ich.heading }).closest("section")!;
+    expect(within(k).getByAltText(portraits.stehend.alt)).toBeInTheDocument();
+    expect(within(k).getByRole("link", { name: HOME.ich.link })).toHaveAttribute("href", "/ueber-mich");
   });
 
   it("closes with Ajdin's face", () => {

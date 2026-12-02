@@ -1,5 +1,6 @@
 import { preload } from "react-dom";
 import { HOME } from "@/lib/home";
+import { GARANTIE } from "@/lib/garantie";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { KICKER, TITEL } from "@/components/ki-agenten/felder";
@@ -7,17 +8,20 @@ import { FilmPlayer } from "./FilmPlayer";
 
 // The text stands above the film, never on it: the film has its own captions.
 export function HomeHero() {
-  const { eyebrow, titel, film } = HOME.hero;
+  const { eyebrow, titel, zusage, film } = HOME.hero;
   preload(film.poster, { as: "image", fetchPriority: "high" });
   return (
     <section className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
         <p className={`${KICKER} text-vrelo-petrol`}>{eyebrow}</p>
-        <div className="mt-4 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
-          <h1 className={`text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
-          <div className="shrink-0 lg:pb-2">
-            <KontaktButton src={CHECK_SRC.homeHero} variant="inverse" />
-          </div>
+        <h1 className={`mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
+        {/* The button stands on the reading path, with what the call costs and the guarantee beside it. */}
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <KontaktButton src={CHECK_SRC.homeHero} variant="inverse" />
+          <p className="text-sm font-semibold leading-snug">
+            <span className="block">{zusage}</span>
+            <span className="block text-vrelo-petrol">{GARANTIE.titel}</span>
+          </p>
         </div>
         <div className="mt-9">
           <FilmPlayer film={film} />

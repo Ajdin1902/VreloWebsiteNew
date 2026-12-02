@@ -9,6 +9,8 @@ Design, 2026-12-02 (Ajdin + Claude). Status: approved by Ajdin 2026-12-02.
 > **Third round (Ajdin 2026-12-02):** „Zusammen bringen sie dir HARMONIE.“ is the big centred heading of the eight (HARMONIE marked in amber), „Für jede Abteilung einer.“ is gone · Iskra: „Aus Beiträgen werden Aufträge.“ · the button on the OK card is vertically centred.
 >
 > **Fourth round (Ajdin 2026-12-02):** guarantee „Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. …“ (the old promise) · the amber quote card is Alen's „Ich muss nicht mehr an alles denken.“ instead of Mirsad's, and that sentence is gone from his longer quote · „Die laufenden Kosten sind ein Bruchteil der Gehaltskosten.“
+>
+> **Critique, first wave (2026-12-02, Ajdin: „add the suggestions“):** beside the first button „30 Minuten, kostenlos.“ and the guarantee's title · eyebrow „Digitale KI-Assistenten für deinen Betrieb“ · new block after the eight: MDZ's Telegram assistant as a clip („Du sagst es. Der Assistent erledigt es.“) · new block before the steps: Ajdin's photo and two sentences („Du sprichst mit dem, der es baut.“), which also carry „Prozessautomatisierung“ and „Regensburg“ · the family tie is back on the MDZ card (UWG §5a) · own meta description · on phones the film's captions repeat as text under it. Open for the second wave: the design details of the critique.
 
 ## Intent
 

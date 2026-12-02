@@ -129,4 +129,18 @@ describe("FilmPlayer", () => {
     expect(fehler).not.toHaveBeenCalled();
     expect(tonKnopf()).not.toBeNull();
   });
+
+  // On a phone the burnt-in captions are too small to read: the same line stands under the film.
+  it("shows the caption of the running scene as text", () => {
+    const { container } = render(<FilmPlayer film={film} />);
+    const video = container.querySelector("video")!;
+    const zeile = container.querySelector("[data-untertitel]")!;
+    expect(zeile).toHaveTextContent(film.untertitel[0][2]);
+    Object.defineProperty(video, "currentTime", { value: 21, configurable: true });
+    fireEvent.timeUpdate(video);
+    expect(zeile).toHaveTextContent("Du musst das nicht mehr alleine machen.");
+    Object.defineProperty(video, "currentTime", { value: 5, configurable: true });
+    fireEvent.timeUpdate(video);
+    expect(zeile).toHaveTextContent(/^$/);
+  });
 });

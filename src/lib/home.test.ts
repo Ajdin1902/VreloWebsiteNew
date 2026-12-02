@@ -86,6 +86,31 @@ describe("homepage copy", () => {
     expect(HOME.hero.film.kennzeichnung).toBe("KI-generiertes Video");
   });
 
+  // The body carries the words people search for (the title promises them).
+  it("names KI, Prozessautomatisierung and Regensburg in the body", () => {
+    expect(HOME.hero.eyebrow).toContain("KI-Assistenten");
+    expect(HOME.ich.text.join(" ")).toMatch(/Prozessautomatisierung.*Regensburg/);
+  });
+
+  // The film has no speaker: on a phone its burnt-in captions are about 8 px, so they repeat as text.
+  it("repeats the film's captions as text, in order, inside the film", () => {
+    const u = HOME.hero.film.untertitel;
+    expect(u[0]).toEqual([0, 4, "Der Tag ist vorbei. Deine Arbeit nicht."]);
+    expect(u.at(-1)![2]).toBe("Für mehr Harmonie bei der Arbeit.");
+    u.forEach(([a, b], i) => {
+      expect(a).toBeLessThan(b);
+      if (i) expect(a).toBeGreaterThanOrEqual(u[i - 1][1]);
+    });
+    expect(u.at(-1)![1]).toBeLessThanOrEqual(60.3);
+  });
+
+  // Ajdin's own wording (2026-12-02).
+  it("keeps the guarantee sentence as Ajdin wrote it", () => {
+    expect(HOME.start.garantie).toBe(
+      "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+    );
+  });
+
   it("passes the German copy guards", () => {
     for (const s of strings(HOME)) expect(findCopyIssues(s), s).toEqual([]);
     expect(alles).not.toMatch(/, und /);

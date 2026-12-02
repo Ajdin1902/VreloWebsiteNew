@@ -10,6 +10,7 @@ import { KARTE } from "@/components/ki-agenten/felder";
 export function FilmPlayer({ film }: { film: (typeof HOME)["hero"]["film"] }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [mitTon, setMitTon] = useState(false);
+  const [zeile, setZeile] = useState(film.untertitel[0][2]);
 
   useEffect(() => {
     const el = ref.current;
@@ -58,8 +59,16 @@ export function FilmPlayer({ film }: { film: (typeof HOME)["hero"]["film"] }) {
         preload="none"
         tabIndex={0}
         onVolumeChange={(e) => setMitTon(!e.currentTarget.muted)}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime;
+          setZeile(film.untertitel.find(([von, bis]) => t >= von && t < bis)?.[2] ?? "");
+        }}
         className={`${KARTE} aspect-video w-full bg-tiefes-wasser object-cover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2 focus-visible:ring-offset-papier`}
       />
+      {/* Phones only: the burnt-in captions are about 8 px there. Hidden from screen readers, the film's label tells the story. */}
+      <p aria-hidden data-untertitel className="mt-3 flex min-h-14 items-center justify-center text-balance text-center text-lg font-bold leading-snug sm:hidden">
+        {zeile}
+      </p>
       <div className="mt-3 flex min-h-11 items-center justify-between gap-4">
         {mitTon ? (
           <span />

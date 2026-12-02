@@ -11,7 +11,17 @@ export const HOME: {
   hero: {
     eyebrow: string;
     titel: string;
-    film: { mp4: string; poster: string; beschreibung: string; ton: string; kennzeichnung: string };
+    /** Beside the first button; the guarantee's title follows it (from GARANTIE). */
+    zusage: string;
+    film: {
+      mp4: string;
+      poster: string;
+      beschreibung: string;
+      ton: string;
+      kennzeichnung: string;
+      /** [from, to, text] in seconds: the film's burnt-in captions, shown as text on phones. */
+      untertitel: [number, number, string][];
+    };
   };
   alltag: { heading: string; lead: string; karten: { von: string; meldung: string; satz: string; feld: Feld }[] };
   mehrArbeit: {
@@ -34,11 +44,14 @@ export const HOME: {
     link: string;
     ok: { titel: string; text: string };
   };
+  beispiel: { heading: string; punkte: string[]; quelle: string; mp4: string; poster: string };
   referenzen: { heading: string; link: string };
+  ich: { heading: string; text: string[]; link: string };
   start: { heading: string; schritte: { titel: string; text: string }[]; garantie: string };
 } = {
   hero: {
-    eyebrow: "Digitale Assistenten für deinen Betrieb",
+    eyebrow: "Digitale KI-Assistenten für deinen Betrieb",
+    zusage: "30 Minuten, kostenlos.",
     titel: "Mehr Arbeit als Leute? Hol dir acht Helfer dazu.",
     film: {
       mp4: "/video/harmonie.mp4",
@@ -47,6 +60,25 @@ export const HOME: {
         "Film, eine Minute, ohne Sprecher: Ein Inhaber sitzt abends noch über Mails, Anrufen und Fragen vom Team. Dann übernehmen acht digitale Assistenten und er hat abends den Kopf frei.",
       ton: "Mit Ton ansehen",
       kennzeichnung: "KI-generiertes Video",
+      // From film-real/shots.json (v19); the web cut keeps its timeline.
+      untertitel: [
+        [0, 4, "Der Tag ist vorbei. Deine Arbeit nicht."],
+        [6.5, 10, "Mails, Anrufe, Fragen vom Team."],
+        [10, 13.5, "Ein Kunde wartet seit drei Tagen auf Antwort."],
+        [13.5, 18, "Was liegen bleibt, nimmst du mit nach Hause."],
+        [20, 23, "Du musst das nicht mehr alleine machen."],
+        [23, 25.5, "Büro"],
+        [25.5, 28, "Vertrieb"],
+        [28, 31.5, "Kundenservice"],
+        [31.5, 34, "Buchhaltung"],
+        [34, 36.5, "Projektdoku"],
+        [36.5, 39.2, "Personal"],
+        [39.2, 41.8, "Marketing"],
+        [41.8, 45.8, "Dein Assistent: Was dich braucht, liegt fertig vor dir."],
+        [45.8, 48.8, "Nichts geht ohne dein OK raus."],
+        [48.8, 54.3, "Abends ist dein Kopf frei."],
+        [54.3, 60.3, "Für mehr Harmonie bei der Arbeit."],
+      ],
     },
   },
   alltag: {
@@ -114,7 +146,28 @@ export const HOME: {
       text: "Deine Daten verarbeiten die Assistenten innerhalb der EU.",
     },
   },
+  // The product itself, once: MDZ's assistant in Telegram (the clip of /referenzen).
+  beispiel: {
+    heading: "Du sagst es. Der Assistent erledigt es.",
+    punkte: [
+      "Du schreibst oder sprichst, wie mit einem Kollegen.",
+      "Er arbeitet in deinen Programmen: E-Mail, Kalender, Aufgaben, Rechnungen.",
+      "Du musst kein neues Programm lernen.",
+    ],
+    quelle: "Aufnahme: der Assistent von MDZ Hausmeisterservice in Telegram.",
+    mp4: "/video/ki-assistent.mp4",
+    poster: "/video/ki-assistent.webp",
+  },
   referenzen: { heading: "So läuft es in echten Betrieben.", link: "Beide Projekte im Detail ansehen" },
+  // The numbers are the ones on /ueber-mich.
+  ich: {
+    heading: "Du sprichst mit dem, der es baut.",
+    text: [
+      "Ich bin Ajdin Dzafic aus Regensburg. Ich baue KI-Assistenten und Prozessautomatisierung für Betriebe in Regensburg, der Oberpfalz und darüber hinaus.",
+      "Über drei Jahre lang habe ich in der Logistik eines internationalen Automobilkonzerns mehr als zehn Automatisierungen gebaut und betreut. Zusammen sparen sie dort jede Woche über 160 Stunden.",
+    ],
+    link: "Mehr über mich",
+  },
   start: {
     heading: "So fangen wir an.",
     schritte: [

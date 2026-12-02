@@ -8,13 +8,13 @@ const referenz = (slug: string) => referenzen.find((r) => r.slug === slug)!;
 function Kopf({ r, farbe }: { r: Referenz; farbe: string }) {
   return (
     <div>
-      <p className={`${KICKER} ${farbe}`}>{`${r.name} · ${r.label}`}</p>
+      <p className={`${KICKER} ${farbe}`}>{[r.name, r.label, r.familie?.kurz].filter(Boolean).join(" · ")}</p>
       <h3 className={`mt-3 text-balance text-2xl md:text-3xl ${TITEL} leading-[1.04]`}>{r.titel}</h3>
     </div>
   );
 }
 
-// MDZ with its number, Velp with Alen's words.
+// MDZ with its number and the family tie (UWG §5a), Velp with Alen's words.
 export function Referenzen() {
   const mdz = referenz("mdz");
   const velp = referenz("velp");
