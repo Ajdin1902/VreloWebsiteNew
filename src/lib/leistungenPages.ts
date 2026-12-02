@@ -71,7 +71,6 @@ export const PROZESS = {
   // One job instead of four before/after cards (Ajdin 2026-12-02). `ok` marks what waits for him.
   auftrag: {
     heading: "Du hakst den Auftrag ab. Der Rest passiert von allein.",
-    heute: "Heute sitzt du dafür abends noch am Rechner.",
     du: "Das machst du",
     ausloeser: "Auftrag Huber ist fertig.",
     system: "Das passiert von allein",

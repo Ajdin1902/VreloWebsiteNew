@@ -34,7 +34,6 @@ export default function ProzessautomatisierungPage() {
       <section className="bg-papier text-tiefes-wasser">
         <div className="mx-auto max-w-6xl px-6 py-8 md:py-12">
           <h2 className={`max-w-4xl text-balance text-3xl md:text-5xl ${TITEL}`}>{auftrag.heading}</h2>
-          <p className="mt-4 text-pretty text-lg md:text-xl">{auftrag.heute}</p>
           <div className={`${FORM} mt-6 grid bg-gletscher md:mt-10 md:grid-cols-[2fr_3fr]`}>
             <div className="flex flex-col justify-center bg-honig p-6 md:p-10">
               <p className={KICKER}>{auftrag.du}</p>

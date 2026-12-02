@@ -40,9 +40,8 @@ describe("the three Leistungen", () => {
     for (const d of PROZESS.auftrag.danach) expect(d.text.split(" ").length, d.text).toBeLessThanOrEqual(7);
   });
 
-  // Review with Ajdin 2026-12-02: the pain in the owner's words, not the task.
-  it("says what hurts today and who decides what goes out", () => {
-    expect(PROZESS.auftrag.heute).toContain("abends");
+  // Review with Ajdin 2026-12-02.
+  it("says who decides what goes out and that he need not know what fits", () => {
     // Everything that reaches the customer waits for his OK.
     expect(PROZESS.auftrag.danach.filter((d) => "ok" in d).map((d) => d.text)).toEqual(["Sie geht an den Kunden.", "Zahlt er nicht, geht eine Erinnerung raus."]);
     expect(LEISTUNGEN.hero.sub).toContain("Nicht sicher, was passt?");
