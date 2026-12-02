@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { KI_AGENTEN } from "@/lib/kiAgenten";
-import { FELD, KARTE, KICKER, TITEL } from "./felder";
+import { FELD, KARTE, TITEL } from "./felder";
 
 // The eight, four per row from lg (two from sm, one on a phone), every card in
-// a row as tall as the tallest: robot on its field, kicker, the name with its
+// a row as tall as the tallest: robot on its field, the name with its
 // HARMONIE initial in colour, the job, three ticks (no self-description, Ajdin
 // 2026-12-01). The owner's assistant stands out in honig.
 export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGENTEN)["assistenten"] }) {
@@ -31,8 +31,7 @@ export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGE
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className={`${KICKER} ${f.muted}`}>{a.kicker}</p>
-                  <h3 className={`mt-2 text-4xl ${TITEL}`}>
+                  <h3 className={`text-4xl ${TITEL}`}>
                     <span className={f.initiale}>{a.name[0]}</span>
                     {a.name.slice(1)}
                   </h3>

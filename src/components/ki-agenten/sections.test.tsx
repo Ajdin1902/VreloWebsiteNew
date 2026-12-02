@@ -44,6 +44,8 @@ describe("KI-Agenten sections", () => {
       expect(k.querySelectorAll("[data-haken] li")).toHaveLength(3);
       // Ajdin 2026-12-01: no self-description sentence on the cards, only the ticks.
       expect(k.textContent).not.toContain("„");
+      // Ajdin 2026-12-02: only the name and the job, no „Digitaler Assistent“ line.
+      expect(k.textContent).not.toMatch(/Assistent/i);
     });
     expect([...container.querySelectorAll("[data-oberste]")].map((k) => k.getAttribute("data-assistent"))).toEqual(["inhaber"]);
   });

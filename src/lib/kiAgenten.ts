@@ -18,7 +18,6 @@ export type Assistent = {
   /** Current cast names (Ajdin 2026-12-02); their initials spell HARMONIE in this order. */
   name: string;
   job: string;
-  kicker: string;
   haken: [string, string, string];
   bild: string;
   alt: string;
@@ -103,7 +102,6 @@ export const KI_AGENTEN: {
         id: "vertrieb",
         name: "Hilario",
         job: "Vertrieb",
-        kicker: "Digitaler Assistent",
         haken: ["Antwort in Minuten", "Termine von selbst gebucht", "Kein Angebot vergessen"],
         bild: `${BILD}/vertrieb.webp`,
         alt: "Hilario, digitaler Assistent für den Vertrieb",
@@ -114,7 +112,6 @@ export const KI_AGENTEN: {
         id: "personal",
         name: "Amabel",
         job: "Personal",
-        kicker: "Digitale Assistentin",
         haken: ["Bewerbungen sofort bestätigt", "Unterlagen vor dem ersten Tag", "Fristen und Nachweise im Blick"],
         bild: `${BILD}/personal.webp`,
         alt: "Amabel, digitale Assistentin für das Personal",
@@ -125,7 +122,6 @@ export const KI_AGENTEN: {
         id: "buero",
         name: "Rada",
         job: "Büro",
-        kicker: "Digitale Assistentin",
         haken: ["Postfach sortiert und verteilt", "Neuer Plan am Krankheitstag", "Auftrag direkt aufs Handy"],
         bild: `${BILD}/buero.webp`,
         alt: "Rada, digitale Assistentin für das Büro",
@@ -136,7 +132,6 @@ export const KI_AGENTEN: {
         id: "kundenservice",
         name: "Mirna",
         job: "Kundenservice",
-        kicker: "Digitale Assistentin",
         haken: ["Willkommen nach der Unterschrift", "Am Vortag: wer kommt wann", "Bewertung und Wartung im Blick"],
         bild: `${BILD}/kundenservice.webp`,
         alt: "Mirna, digitale Assistentin für den Kundenservice",
@@ -147,7 +142,6 @@ export const KI_AGENTEN: {
         id: "inhaber",
         name: "Odmor",
         job: "Für dich",
-        kicker: "Dein digitaler Assistent",
         haken: ["Morgens Überblick, abends Abschluss", "Alle Freigaben an einem Ort", "Fragen per Sprachnachricht"],
         bild: `${BILD}/inhaber.webp`,
         alt: "Odmor, dein digitaler Assistent",
@@ -159,7 +153,6 @@ export const KI_AGENTEN: {
         id: "buchhaltung",
         name: "Nehira",
         job: "Buchhaltung",
-        kicker: "Digitale Assistentin",
         haken: ["Kein Abtippen mehr", "Zahlungen im Blick", "Belege komplett für den Steuerberater"],
         bild: `${BILD}/buchhaltung.webp`,
         alt: "Nehira, digitale Assistentin für die Buchhaltung",
@@ -170,7 +163,6 @@ export const KI_AGENTEN: {
         id: "marketing",
         name: "Iskra",
         job: "Marketing",
-        kicker: "Digitale Assistentin",
         haken: ["Beiträge aus fertigen Aufträgen", "Anzeigen jeden Tag geprüft", "Online erst nach deinem Ja"],
         bild: `${BILD}/marketing.webp`,
         alt: "Iskra, digitale Assistentin für das Marketing",
@@ -181,7 +173,6 @@ export const KI_AGENTEN: {
         id: "projektdoku",
         name: "Edib",
         job: "Projektdoku",
-        kicker: "Digitaler Assistent",
         haken: ["Berichte und Fotos per Chat", "Alles am richtigen Auftrag", "Keine Zusatzarbeit geht verloren"],
         bild: `${BILD}/projektdoku.webp`,
         alt: "Edib, digitaler Assistent für die Projektdoku",

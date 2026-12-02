@@ -48,8 +48,6 @@ describe("KI-Agenten: the eight assistants", () => {
     expect(liste.filter((a) => a.oberste).map((a) => a.id)).toEqual(["inhaber"]);
     const inhaber = liste[4];
     expect(inhaber.feld).toBe("honig");
-    expect(inhaber.kicker).toBe("Dein digitaler Assistent");
-    for (const a of liste.filter((x) => !x.oberste)) expect(a.kicker).toMatch(/^Digitale[r]? Assistent(in)?$/);
   });
 
   it("alternates the card colours", () => {

@@ -2,7 +2,7 @@
 
 Design, 2026-12-01 (Ajdin + Claude). Status: draft for Ajdin's approval.
 
-> **Names (Ajdin 2026-12-02, replaces every „no names“ rule below):** the cards show the current names with their job, in the order that spells HARMONIE; the word lies over the hero picture, one letter per robot (HTML, not in the image file); H1 „Acht digitale Assistenten für mehr Harmonie bei der Arbeit.“ The replaced names stay forbidden (tested).
+> **Names (Ajdin 2026-12-02, replaces every „no names“ rule below):** the cards show the current names with their job (no „Digitaler Assistent“ line above the name), in the order that spells HARMONIE; the word lies over the hero picture, one letter per robot (HTML, not in the image file); H1 „Acht digitale Assistenten für mehr Harmonie bei der Arbeit.“ The replaced names stay forbidden (tested).
 >
 > **Changes (Ajdin 2026-12-02):** the owner's assistant has no drones (removed in `scripts/assistenten-bilder.py`) · the three outcome cards show robot scenes cropped from the film stills (s08, j3, j5) instead of the PDF's 3D people · both OK promises add „Automatisch läuft nur, was du vorher freigegeben hast.“ · the names in this repo's docs, script and tests stay.
 
