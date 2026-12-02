@@ -10,8 +10,8 @@ export const UEBER_MICH: {
   hero: {
     eyebrow: "Über mich",
     titel: "Hallo, ich bin Ajdin.",
-    text: "Ich baue KI-Assistenten und Automatisierungen für Betriebe in Regensburg, der Oberpfalz und darüber hinaus. Du sprichst immer direkt mit mir.",
-    fakten: "Master of Science, OTH Regensburg. Und Kaffeeliebhaber.",
+    text: "Aus Regensburg baue ich KI-Assistenten und Automatisierungen. Du sprichst immer direkt mit mir.",
+    fakten: "Master of Science in Wirtschaftsinformatik, OTH Regensburg. Und Kaffeeliebhaber.",
   },
   frueher: {
     titel: "Aufgaben, die jemand machen muss, aber niemand machen will.",

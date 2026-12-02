@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/ueber-mich") },
   title: "Über mich",
   description:
-    "Ich bin Ajdin Dzafic aus Regensburg. Ich baue KI-Assistenten und Automatisierungen für Betriebe. Wer ich bin, was ich vorher gemacht habe und was Vrelo heißt.",
+    "Ich bin Ajdin Dzafic aus Regensburg. Ich baue KI-Assistenten und Automatisierungen. Wer ich bin, was ich vorher gemacht habe und was Vrelo heißt.",
 };
 
 const REIHE = "mx-auto grid max-w-6xl gap-3 px-6 sm:gap-4";
