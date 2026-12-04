@@ -1,7 +1,11 @@
 // src/components/newsletter/NewsletterForm.test.tsx
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { NewsletterForm } from "./NewsletterForm";
+
+vi.mock("@/app/newsletter/actions", () => ({
+  subscribeToNewsletter: async () => ({ status: "error", message: "Das hat nicht geklappt.", values: {} }),
+}));
 
 describe("NewsletterForm", () => {
   it("renders an email field, a consent link to /datenschutz, and a submit button", () => {
@@ -35,6 +39,15 @@ describe("NewsletterForm", () => {
     const ids = [...container.querySelectorAll("[id]")].map((e) => e.id);
     expect(ids.length).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  // ember on the dark footer was 2.4:1, unreadable
+  it("shows errors in the colour for its own background", async () => {
+    const { container, rerender } = render(<NewsletterForm compact />);
+    fireEvent.submit(container.querySelector("form")!);
+    expect(await screen.findByText("Das hat nicht geklappt.")).toHaveClass("text-signal");
+    rerender(<NewsletterForm />);
+    expect(screen.getByText("Das hat nicht geklappt.")).toHaveClass("text-signal-tief");
   });
 
   it("renders a compact variant without the card heading", () => {

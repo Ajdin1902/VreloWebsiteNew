@@ -39,7 +39,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     : "mt-1 min-h-12 w-full rounded-xl border border-vrelo-petrol/50 bg-papier px-4 py-3 text-tinte focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol focus-visible:ring-offset-2 focus-visible:ring-offset-sonnenlicht";
   const labelClass = compact ? "text-sm text-gletscher" : "font-semibold";
   const consentClass = compact ? "text-xs text-stein" : "text-pretty";
-  const errorClass = compact ? "text-sm text-ember" : "text-sm text-signal-tief";
+  const errorClass = compact ? "text-sm text-signal" : "text-sm text-signal-tief";
   const consentLinkClass = compact ? "underline underline-offset-2" : lightLinkClass;
   const buttonClass = compact
     ? "px-5 py-2.5 text-sm bg-amber text-tiefes-wasser hover:bg-honig focus-visible:ring-amber focus-visible:ring-offset-papier"
