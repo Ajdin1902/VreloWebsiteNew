@@ -70,12 +70,12 @@ Redirect mechanics and un-parking → CLAUDE.md *Routes*. `/makler` + `/lead-che
 
 ## /newsletter
 
-- Homepage look since 2026-12-04 (copy `src/lib/newsletterSeite.ts`): promise and form side by side, then one real issue as the sample (tip, „So nutze ich es“, meme of 2026-10-29). A test compares the sample with `content/newsletter/`, so it stays what was really sent. `NewsletterForm` is on this page twice (card + footer `compact`), each with its own ids. After sending, the card says what to do; `/newsletter/bestaetigt` shows the result as its headline (`ConfirmResult`).
+- Homepage look since 2026-12-04 (copy `src/lib/newsletterSeite.ts`): promise and form side by side, then one real issue as the sample (tip, „So nutze ich es“, meme of 2026-11-30, only memes drawn for Vrelo belong here). A test compares the sample with `content/newsletter/`, so it stays what was really sent. `NewsletterForm` is on this page twice (card + footer `compact`), each with its own ids. After sending, the card says what to do; `/newsletter/bestaetigt` shows the result as its headline (`ConfirmResult`).
 
 ## SEO + /automatisierung-regensburg
 
 - **Titles + structured data:** homepage default title „KI- und Prozessautomatisierung aus Regensburg - Vrelo“ (`src/app/layout.tsx`); Leistungen pages set `metaTitle` (→ /leistungen). Business JSON-LD carries Regensburg/Oberpfalz + phone + mail + logo. The sitemap sets `lastModified` only on articles. Makler articles point to the Makler Bauplan (`bauplan:` frontmatter).
-- **Local page `/automatisierung-regensburg`** (copy `src/lib/regensburg.ts`), homepage look since 2026-12-04, its texts kept because Google finds the page through them: Ajdin's standing portrait beside the H1, Erstgespräch button (`src=regensburg`), two cards, the homepage's two reference cards (`home/Referenzen` with its own heading), the shared `Abschluss` with the phone number. It stands in the footer + sitemap, no link in the homepage body (Ajdin's call); visits promised for Regensburg only; MDZ only with „Betrieb meines Vaters“ beside the name (tested). Plan `docs/superpowers/plans/2026-11-12-seo-pass.md`; owner steps (Search Console, Google profile, directories, backlinks) → [todos.md](../../Knowledge/todos.md).
+- **Local page `/automatisierung-regensburg`** (copy `src/lib/regensburg.ts`), homepage look and short texts since 2026-12-04 (Ajdin): Ajdin's standing portrait beside the H1, Erstgespräch button (`src=regensburg`), two cards, the homepage's two reference cards (`home/Referenzen` with its own heading), the shared `Abschluss` with the phone number. It stands in the footer + sitemap, no link in the homepage body (Ajdin's call); visits promised for Regensburg only; MDZ only with „Betrieb meines Vaters“ beside the name (tested). Plan `docs/superpowers/plans/2026-11-12-seo-pass.md`; owner steps (Search Console, Google profile, directories, backlinks) → [todos.md](../../Knowledge/todos.md).
 
 ## Ratgeber
 

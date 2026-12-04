@@ -55,11 +55,19 @@ export default function RegensburgPage() {
           </div>
           <div className={`${FORM} bg-sonnenlicht p-6 md:p-10`}>
             <h2 className={`text-balance text-2xl min-[360px]:text-3xl lg:text-4xl ${TITEL}`}>{bauen.heading}</h2>
-            <p className="mt-5 text-pretty text-lg leading-snug">{bauen.text}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-6">
-              {bauen.links.map((l) => (
-                <li key={l.href}>
-                  <WeiterLink href={l.href}>{l.label}</WeiterLink>
+            <ul className="mt-5 space-y-4 leading-snug min-[360px]:text-lg">
+              {bauen.punkte.map((p) => (
+                <li key={p.href} className="flex gap-2 min-[360px]:gap-3">
+                  <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-ember" />
+                  <span className="text-pretty">
+                    <WeiterLink
+                      href={p.href}
+                      className="rounded-sm py-2 font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
+                    >
+                      {p.label}
+                    </WeiterLink>{" "}
+                    {p.text}
+                  </span>
                 </li>
               ))}
             </ul>

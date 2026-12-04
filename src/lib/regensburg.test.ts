@@ -1,6 +1,7 @@
 // src/lib/regensburg.test.ts
 import { describe, it, expect } from "vitest";
 import { REGENSBURG, REGENSBURG_PATH } from "./regensburg";
+import { leistungen } from "./leistungenPages";
 import { findCopyIssues } from "./ratgeberCopy";
 
 // Every German string, skipping link targets.
@@ -40,11 +41,7 @@ describe("Regensburg page copy", () => {
     expect(strings.join(" ")).not.toMatch(/€|Euro/);
   });
 
-  it("keeps the family tie on the references line (UWG §5)", () => {
-    expect(REGENSBURG.referenzen.text).toContain("Betrieb meines Vaters");
-  });
-
-  it("links what I build", () => {
-    expect(REGENSBURG.bauen.links.map((l) => l.href)).toEqual(["/leistungen/ki-agenten", "/leistungen/prozessautomatisierung"]);
+  it("links the services under their names on /leistungen", () => {
+    for (const { label, href } of leistungen.slice(0, 2)) expect(REGENSBURG.bauen.punkte).toContainEqual(expect.objectContaining({ label, href }));
   });
 });

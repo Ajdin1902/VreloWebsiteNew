@@ -2,31 +2,34 @@
 export const NEWSLETTER = {
   eyebrow: "Newsletter",
   titel: "KI verständlich erklärt.",
-  text: "Jede Woche eine kurze Mail: eine Neuigkeit zu KI, ein Tipp zum Ausprobieren und wie ich ihn selbst nutze. Zum Schluss kommt das Meme der Woche.",
+  text: "Jede Woche eine kurze Mail:",
+  punkte: ["Eine Neuigkeit zu KI", "Ein Tipp und wie ich ihn selbst nutze", "Das Meme der Woche"],
   form: {
     titel: "Trag dich ein.",
     text: "Deine E-Mail-Adresse genügt. Du kannst dich jederzeit wieder abmelden.",
     geschlossen: "Der Newsletter ist bald verfügbar.",
   },
-  // Tip, own use and meme of the issue of 2026-10-29 (content/newsletter/2026-10-29-was-heisst-merak.md), in its own words.
+  // Parts of the issue of 2026-11-30 (content/newsletter/2026-12-04-die-baustelle-im-betrieb.md), in its own words.
   probe: {
     heading: "So liest sich eine Ausgabe.",
-    kicker: "Tipp der Woche · 29. Oktober 2026",
-    titel: "Schreib dir heute einen Feierabend-Zettel.",
+    kicker: "Tipp der Woche · 30. November 2026",
+    titel: "Welche Aufgabe nervt dich am meisten?",
     text: [
-      "Bevor du Schluss machst, notierst du jede offene Sache und dahinter, wann du sie erledigst: „Rechnung Huber, morgen 8 Uhr.“ Wer lieber spricht, diktiert die Liste in ChatGPT oder Claude und lässt sie sich als Plan für morgen sortieren.",
-      "Das klingt nach wenig, hat aber einen Grund. Die Psychologen Masicampo und Baumeister haben 2011 gezeigt, dass sich unerledigte Aufgaben so lange in die Gedanken drängen, bis es einen konkreten Plan für sie gibt. Erledigt sein müssen sie dafür noch nicht.",
-      "Fünf Minuten am Ende des Tages, damit dein Kopf abends nicht weiterarbeitet.",
+      "Nach dieser Frage suchen sich die meisten aus, was sie zuerst abgeben, also automatisieren.",
+      "Mehr bringt dir die Aufgabe, die dich am meisten Zeit kostet. Machst du genau die effizienter, spürst du die größte Entlastung. Das Gute: Das lässt sich ausrechnen.",
+      "Zähl eine Woche lang mit:",
     ],
-    studie: { label: "Zur Studie", href: "https://pubmed.ncbi.nlm.nih.gov/21688924/" },
+    liste: ["Wie oft am Tag machst du diese Aufgabe?", "Wie lange dauert sie?", "Das Ergebnis mal 220 Arbeitstage."],
+    beispiel: "Ein Beispiel: sechsmal am Tag Rechnungsdaten abtippen, je fünf Minuten. Das sind 6.600 Minuten im Jahr, rund 110 Stunden. Fast drei Arbeitswochen.",
     selbst: {
       kicker: "So nutze ich es",
-      text: "Mein Feierabend-Zettel ist eine Datei. Am Ende jeder Arbeitssitzung trägt Claude dort ein, was offen ist und was der nächste Schritt ist, oft mit Datum. Am nächsten Morgen liest Claude die Datei zuerst und wir machen genau dort weiter.",
+      text: "Eine Woche Strichliste kostet Disziplin. Deshalb habe ich den Prozess-Check gebaut. Er sortiert nach Stunden, nicht nach Gefühl.", // without „rund drei Minuten“: the site says five
+      link: { label: "Zum Prozess-Check", href: "/prozess-check" },
     },
     meme: {
       kicker: "Meme der Woche",
-      src: "/images/newsletter/2026-10-29-meme.png",
-      alt: "Comic in zwei Bildern. 17:00 Uhr: Jemand klappt zufrieden den Laptop zu. 23:40 Uhr: Er liegt wach im Bett und sein Gehirn fragt: Hast du eigentlich die Rechnung an Huber geschickt?",
+      src: "/images/newsletter/2026-12-04-meme.png",
+      alt: "Comic: Ein Mann sitzt rot vor Wut im Stau vor einer Baustelle, die rechte Spur ist leer. Er ruft: Wieso nutzt keiner den Einfädelungsstreifen?? Darunter: Ich, wenn Betriebe die falsche Spur automatisieren.",
     },
   },
   gesendet: {

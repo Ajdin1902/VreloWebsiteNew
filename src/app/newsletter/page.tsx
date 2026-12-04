@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
+import { WeiterLink } from "@/components/home/WeiterLink";
 import { KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import { isNewsletterConfigured } from "@/lib/newsletter";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 // The homepage's look (Ajdin 2026-12-04): the form beside the promise, then one real tip, how he uses it and its meme.
 export default function NewsletterPage() {
-  const { eyebrow, titel, text, form, probe } = NEWSLETTER;
+  const { eyebrow, titel, text, punkte, form, probe } = NEWSLETTER;
   return (
     <div className="bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-24 md:pt-16">
@@ -26,7 +27,15 @@ export default function NewsletterPage() {
           <div>
             <p className={`${KICKER} text-vrelo-petrol`}>{eyebrow}</p>
             <h1 className={`mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{titel}</h1>
-            <p className="mt-5 max-w-xl text-pretty text-lg md:text-xl">{text}</p>
+            <p className="mt-5 text-lg md:text-xl">{text}</p>
+            <ul className="mt-3 space-y-2 text-lg font-semibold leading-snug md:text-xl">
+              {punkte.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-amber" />
+                  <span className="text-pretty">{p}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className={`${KARTE} relative bg-sonnenlicht p-6 md:p-10`}>
             {isNewsletterConfigured() ? <NewsletterForm /> : <p className="text-lg">{form.geschlossen}</p>}
@@ -43,20 +52,26 @@ export default function NewsletterPage() {
                 {probe.text.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
+                <ol className="list-decimal space-y-1 pl-6 font-semibold">
+                  {probe.liste.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ol>
+                <p>{probe.beispiel}</p>
               </div>
-              <a
-                href={probe.studie.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center rounded-sm font-semibold text-vrelo-petrol underline underline-offset-4 hover:text-tiefes-wasser focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol"
-              >
-                {probe.studie.label}
-              </a>
             </article>
             <div className="flex flex-col gap-3 sm:gap-4">
               <article className={`${KARTE} flex-1 bg-vrelo-petrol p-6 text-papier md:px-10 md:py-8`}>
                 <h3 className={`${KICKER} text-honig`}>{probe.selbst.kicker}</h3>
                 <p className="mt-3 text-pretty text-lg leading-snug">{probe.selbst.text}</p>
+                <p className="mt-2">
+                  <WeiterLink
+                    href={probe.selbst.link.href}
+                    className="inline-flex min-h-11 items-center rounded-sm font-semibold text-honig underline underline-offset-4 hover:text-papier focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honig"
+                  >
+                    {probe.selbst.link.label}
+                  </WeiterLink>
+                </p>
               </article>
               <figure className={`${KARTE} bg-tiefes-wasser`}>
                 <figcaption className={`${KICKER} px-6 py-4 text-honig md:px-10`}>{probe.meme.kicker}</figcaption>

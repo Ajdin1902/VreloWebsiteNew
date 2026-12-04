@@ -16,9 +16,8 @@ describe("Newsletter page copy", () => {
 
   // The page says „So liest sich eine Ausgabe“, so the sample must be the text that was sent.
   it("shows the tip, the own use and the meme exactly as sent", () => {
-    const ausgabe = readFileSync("content/newsletter/2026-10-29-was-heisst-merak.md", "utf8").replace(/ \(\[zur Studie\]\([^)]+\)\)/, "");
-    const { titel, text, selbst, meme, studie } = NEWSLETTER.probe;
-    for (const s of [titel, ...text, selbst.text, meme.src]) expect(ausgabe).toContain(s);
-    expect(readFileSync("content/newsletter/2026-10-29-was-heisst-merak.md", "utf8")).toContain(studie.href);
+    const ausgabe = readFileSync("content/newsletter/2026-12-04-die-baustelle-im-betrieb.md", "utf8");
+    const { titel, text, liste, beispiel, selbst, meme } = NEWSLETTER.probe;
+    for (const s of [titel, ...text, ...liste, beispiel, ...selbst.text.split(/(?<=\.) /).map((x) => x.replace(/\.$/, "")), meme.src]) expect(ausgabe).toContain(s);
   });
 });
