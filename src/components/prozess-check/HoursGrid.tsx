@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { AREA_LABEL, type AreaId } from "@/lib/prozessCheck";
 import { StepNav } from "./StepNav";
+import { frageTitel, hinweis } from "./ui";
 
 // One accessible range slider per picked area. Native <input type=range> carries the
 // slider role, keyboard support, and touch for free; we add a visible value
@@ -37,20 +38,20 @@ export function HoursGrid({
 
   return (
     <div>
-      <h2 className="text-balance text-2xl font-semibold text-tiefes-wasser md:text-3xl">{label}</h2>
-      <p className="mt-2 text-sm text-stumm">{hint}</p>
+      <h2 className={frageTitel}>{label}</h2>
+      <p className={`mt-3 ${hinweis}`}>{hint}</p>
 
-      <ul className="mt-6 space-y-5">
+      <ul className="mt-6 grid gap-2 sm:gap-3 lg:grid-cols-2">
         {areas.map((id) => {
           const inputId = `pc-h-${id}`;
           const val = stunden[id] ?? 0;
           return (
-            <li key={id}>
+            <li key={id} className="rounded-xl bg-papier px-4 py-4">
               <div className="flex items-baseline justify-between gap-3">
-                <label htmlFor={inputId} className="text-tinte">
+                <label htmlFor={inputId} className="text-balance font-semibold leading-snug">
                   {AREA_LABEL[id]}
                 </label>
-                <span aria-hidden="true" className="shrink-0 font-medium text-tiefes-wasser">
+                <span aria-hidden="true" className="shrink-0 text-2xl font-extrabold tracking-tight">
                   {val === 1 ? "1 Std." : `${val} Std.`}
                 </span>
               </div>
@@ -63,7 +64,7 @@ export function HoursGrid({
                 value={val}
                 onChange={(e) => setArea(id, Number(e.target.value))}
                 aria-valuetext={`${val} Stunden pro Woche`}
-                className="mt-2 w-full accent-vrelo-petrol"
+                className="mt-3 h-8 w-full accent-vrelo-petrol"
               />
             </li>
           );

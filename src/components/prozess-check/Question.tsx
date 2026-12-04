@@ -2,7 +2,7 @@
 "use client";
 
 import { WIZARD_UI, type Step } from "@/lib/prozessCheck";
-import { backBtn, optionClass } from "./ui";
+import { backBtn, frageTitel, optionClass } from "./ui";
 
 // Renders a single choice step. Choice clicks advance immediately (the parent
 // appends the answer and moves on). The grid step is handled by the parent via
@@ -22,11 +22,11 @@ export function Question({
 
   return (
     <div>
-      <h2 id={headingId} className="text-balance text-2xl font-semibold text-tiefes-wasser md:text-3xl">
+      <h2 id={headingId} className={frageTitel}>
         {step.label}
       </h2>
 
-      <ul role="group" aria-labelledby={headingId} className="mt-6 space-y-3">
+      <ul role="group" aria-labelledby={headingId} className="mt-6 grid gap-2 sm:grid-cols-2 sm:gap-3">
         {step.options.map((o) => (
           <li key={o.value}>
             <button type="button" className={optionClass} onClick={() => onAnswer(o.value)}>
@@ -40,7 +40,7 @@ export function Question({
         <button
           type="button"
           onClick={onBack}
-          className={`mt-6 ${backBtn}`}
+          className={`mt-8 ${backBtn}`}
         >
           {WIZARD_UI.back}
         </button>

@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { VORLAGEN, vorlageBauplaene } from "./vorlagen";
 import { findCopyIssues } from "./ratgeberCopy";
-import { questionCountPhrase } from "./prozessCheckCta";
-import { QUESTION_COUNT } from "./prozessCheck";
+import { schrittePhrase } from "./prozessCheckCta";
+import { SCHRITTE } from "./prozessCheck";
 
 function strings(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
@@ -43,7 +43,7 @@ describe("vorlagen copy", () => {
   it("offers the Prozess-Check with its real length and what comes out of it", () => {
     for (const { text } of [VORLAGEN.check, VORLAGEN.checkBauplan]) {
       expect(text).toContain("fünf Minuten");
-      expect(text).toContain(questionCountPhrase(QUESTION_COUNT));
+      expect(text).toContain(schrittePhrase(SCHRITTE));
       expect(text).toContain("deinen eigenen Plan");
     }
     expect(VORLAGEN.check.link.href).toBe("/prozess-check?src=vorlagen");

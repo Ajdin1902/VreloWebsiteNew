@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Step } from "@/lib/prozessCheck";
-import { inputClass } from "./ui";
+import { frageTitel, hinweis, inputClass, unterfrage } from "./ui";
 import { CheckList, toggle } from "./MultiChoice";
 import { StepNav } from "./StepNav";
 
@@ -24,7 +24,7 @@ export function ProgrammeStep({
   const [text, setText] = useState(initial.text);
   return (
     <div>
-      <h2 id="pc-frage-programme" className="text-balance text-2xl font-semibold text-tiefes-wasser md:text-3xl">
+      <h2 id="pc-frage-programme" className={frageTitel}>
         {step.label}
       </h2>
       <CheckList
@@ -32,11 +32,12 @@ export function ProgrammeStep({
         value={chips}
         onToggle={(c) => setChips((p) => toggle(p, c))}
         labelledBy="pc-frage-programme"
+        kurz
       />
-      <label htmlFor="pc-programme-text" className="mt-6 block font-medium text-tiefes-wasser">
+      <label htmlFor="pc-programme-text" className={`mt-7 block ${unterfrage}`}>
         {step.textLabel}
       </label>
-      <p className="mt-1 text-sm text-stumm">{step.textHint}</p>
+      <p className={`mt-1 ${hinweis}`}>{step.textHint}</p>
       <input
         id="pc-programme-text"
         type="text"

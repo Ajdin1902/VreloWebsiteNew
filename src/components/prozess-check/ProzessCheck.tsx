@@ -2,10 +2,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { KARTE } from "@/components/ki-agenten/felder";
 import {
+  PAGE_UI,
   RESULT_UI,
   WIZARD_UI,
-  activeSteps,
+  activeScreens,
   resultCopy,
   type AreaId,
   type ProzessCheckAnswers,
@@ -15,18 +17,15 @@ import { HoursGrid } from "./HoursGrid";
 import { MultiChoice } from "./MultiChoice";
 import { AufgabeStep } from "./AufgabeStep";
 import { ProgrammeStep } from "./ProgrammeStep";
-import { TextStep } from "./TextStep";
-import { IntroStep } from "./IntroStep";
+import { GruppeStep } from "./GruppeStep";
 import { Result } from "./Result";
 
 type PartialAnswers = Partial<ProzessCheckAnswers>;
 
 export function ProzessCheck({
-  calUrl,
   source,
   research,
 }: {
-  calUrl: string | undefined;
   /** Research configured on the server; decides the consent text of the form. */
   research: boolean;
   /** Attribution slug from `?src=` (e.g. `brief-handwerk`), already normalized. */
@@ -35,22 +34,24 @@ export function ProzessCheck({
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<PartialAnswers>({});
 
-  const steps = activeSteps(answers);
+  const screens = activeScreens(answers);
 
   // The clicked button unmounts on every step change: move focus to the new step.
   // Skipped on first render so the page does not steal focus on load.
   const stepRef = useRef<HTMLDivElement | null>(null);
   const firstRender = useRef(true);
-  const stepId = steps[index]?.id;
+  const screenId = screens[index]?.id;
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
-    stepRef.current?.focus();
-  }, [stepId]);
+    stepRef.current?.focus({ preventScroll: true });
+    // The last screen may have been long: start the next one at its top.
+    stepRef.current?.parentElement?.scrollIntoView?.({ block: "start" });
+  }, [screenId]);
 
-  if (index >= steps.length) {
+  if (index >= screens.length) {
     // Required steps gate their own Weiter, so the defaults only cover skipped optional steps.
     const bereiche = answers.bereiche ?? [];
     const final: ProzessCheckAnswers = {
@@ -70,10 +71,11 @@ export function ProzessCheck({
       arbeitsort: answers.arbeitsort ?? "buero",
       ...(answers.website ? { website: answers.website } : {}),
     };
-    return <Result answers={final} copy={resultCopy(final)} calUrl={calUrl} source={source} research={research} />;
+    return <Result answers={final} copy={resultCopy(final)} source={source} research={research} />;
   }
 
-  const step = steps[index];
+  const screen = screens[index];
+  const step = screen.steps[0];
   const advance = (patch: PartialAnswers) => {
     setAnswers((prev) => ({ ...prev, ...patch }));
     setIndex((i) => i + 1);
@@ -93,10 +95,18 @@ export function ProzessCheck({
   };
 
   let body;
-  switch (step.kind) {
-    case "intro":
-      body = <IntroStep step={step} onStart={() => setIndex(1)} />;
-      break;
+  if (screen.steps.length > 1) {
+    body = (
+      <GruppeStep
+        key={screen.id}
+        screen={screen}
+        initial={answers as Record<string, string | undefined>}
+        onSubmit={(v) => advance(v as PartialAnswers)}
+        onBack={back}
+        showBack={showBack}
+      />
+    );
+  } else switch (step.kind) {
     case "multi":
       body = <MultiChoice step={step} initial={answers.bereiche ?? []} onSubmit={pickAreas} onBack={back} showBack={showBack} />;
       break;
@@ -136,18 +146,6 @@ export function ProzessCheck({
         />
       );
       break;
-    case "text":
-    case "url":
-      body = (
-        <TextStep
-          step={step}
-          initial={(answers[step.id] as string | undefined) ?? ""}
-          onSubmit={(value) => advance({ [step.id]: value } as PartialAnswers)}
-          onBack={back}
-          showBack={showBack}
-        />
-      );
-      break;
     case "choice":
       body = (
         <Question
@@ -160,18 +158,24 @@ export function ProzessCheck({
       break;
   }
 
+  const anteil = `${((index + 1) / screens.length) * 100}%`;
   return (
-    <div className="card-depth rounded-2xl border border-faden bg-lesepapier p-6 md:p-10">
-      {step.kind === "intro" ? null : (
-        // The intro is not a question: the counter starts at 1 on the first real step.
-        <p role="status" aria-live="polite" className="text-sm text-stumm">
-          {WIZARD_UI.progress(index, steps.length - 1)}
-        </p>
-      )}
-      {index === 1 ? <p className="mt-1 text-sm text-stumm">{RESULT_UI.privacyLine}</p> : null}
-      <div ref={stepRef} tabIndex={-1} className="mt-4 outline-none">
-        {body}
+    <>
+      <p className="max-w-3xl text-balance text-lg md:text-xl">{PAGE_UI.sub}</p>
+      <div className={`${KARTE} mt-7 scroll-mt-24 bg-gletscher p-5 sm:p-6 md:mt-10 md:p-10`}>
+        <div className="flex items-center gap-4">
+          <p role="status" aria-live="polite" className="shrink-0 text-sm font-bold text-vrelo-petrol">
+            {WIZARD_UI.progress(index + 1, screens.length)}
+          </p>
+          <div aria-hidden className="h-2 flex-1 overflow-hidden rounded-full bg-papier">
+            <div className="h-full rounded-full bg-vrelo-petrol transition-[width] duration-300 motion-reduce:transition-none" style={{ width: anteil }} />
+          </div>
+        </div>
+        <div ref={stepRef} tabIndex={-1} className="mt-6 outline-none">
+          {body}
+        </div>
+        {index === 0 ? <p className="mt-6 text-sm text-vrelo-petrol">{RESULT_UI.privacyLine}</p> : null}
       </div>
-    </div>
+    </>
   );
 }

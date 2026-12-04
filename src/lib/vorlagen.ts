@@ -4,8 +4,8 @@
 // Claude-Gehirn stays the ungated gift page. The KI-Betriebssystem card is gone, its
 // PDF stays online. The coded /bauplan/<code> outreach pages stay separate and noindex.
 import type { BauplanVariant } from "@/lib/bauplan";
-import { CHECK_SRC, checkHref, questionCountPhrase } from "@/lib/prozessCheckCta";
-import { QUESTION_COUNT } from "@/lib/prozessCheck";
+import { CHECK_SRC, checkHref, schrittePhrase } from "@/lib/prozessCheckCta";
+import { SCHRITTE } from "@/lib/prozessCheck";
 
 export const VORLAGEN_PATH = "/vorlagen";
 
@@ -109,7 +109,7 @@ export const vorlageBauplaene: Record<string, { variant: BauplanVariant; title: 
   },
 };
 
-const CHECK_SATZ = `den Prozess-Check: fünf Minuten, ${questionCountPhrase(QUESTION_COUNT)}. Danach schicke ich dir deinen eigenen Plan. Darin steht, wo ich bei dir anfangen würde.`;
+const CHECK_SATZ = `den Prozess-Check: fünf Minuten, ${schrittePhrase(SCHRITTE)}. Danach schicke ich dir deinen eigenen Plan. Darin steht, wo ich bei dir anfangen würde.`;
 
 export const VORLAGEN: {
   meta: { title: string; description: string };

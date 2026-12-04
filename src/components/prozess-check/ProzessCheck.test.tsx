@@ -1,78 +1,73 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { ProzessCheck } from "./ProzessCheck";
-import { AREA_LABEL, QUESTION_COUNT } from "@/lib/prozessCheck";
+import { AREA_LABEL, SCHRITTE, WIZARD_UI } from "@/lib/prozessCheck";
 
 // The result form posts to a server action; stub it so the wizard test stays a unit.
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams("") }));
 vi.mock("@/app/prozess-check/actions", () => ({ submitVorabFahrplan: vi.fn() }));
 
 const click = (name: string | RegExp, role = "button") => fireEvent.click(screen.getByRole(role, { name }));
 const pick = (...ids: (keyof typeof AREA_LABEL)[]) => ids.forEach((id) => click(AREA_LABEL[id], "checkbox"));
 
 function startAndPick(...ids: (keyof typeof AREA_LABEL)[]) {
-  click("Los geht's");
   pick(...ids);
   click("Weiter");
 }
 
-/** From the Aufgabe step to the end, skipping the optional steps. */
+/** From the Aufgabe screen to the end, without the optional text and website. */
 function finishFromAufgabe() {
   click("Mail", "checkbox");
   click("Bis 5", "radio");
   click("Ich selbst", "radio");
   click("Weiter"); // aufgabe
   click("Weiter"); // programme
-  click("Überspringen"); // arbeitstag
-  click(/^Nein$/); // abende
-  click(/Noch nichts/);
-  click("Handwerk");
-  click(/Ich allein/);
-  click(/^Im Büro$/);
-  click("Überspringen"); // website
+  click("Nein", "radio");
+  click("Noch nichts", "radio");
+  click("Weiter"); // tag
+  click("Handwerk", "radio");
+  click("Ich allein", "radio");
+  click("Im Büro", "radio");
+  click("Weiter"); // betrieb
 }
 
 describe("ProzessCheck wizard", () => {
-  it("starts on the intro and its button opens question 1", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
-    expect(screen.getByText("Dein Vorab-Fahrplan in 5 Minuten")).toBeInTheDocument();
-    click("Los geht's");
+  it("opens on the first question, without a start screen", () => {
+    render(<ProzessCheck research={false} />);
     expect(screen.getByText("Wo möchtest du Hilfe?")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(`Schritt 1 von ${SCHRITTE}`);
   });
 
-  it("moves focus into the new step after Los geht's and after Weiter", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+  it("keeps the focus on load and moves it into the next screen after Weiter", () => {
+    render(<ProzessCheck research={false} />);
     expect(document.activeElement).toBe(document.body);
-    click("Los geht's");
-    expect(document.activeElement).not.toBe(document.body);
-    expect(document.activeElement).toContainElement(screen.getByText("Wo möchtest du Hilfe?"));
     pick("anfragen");
     click("Weiter");
-    expect(document.activeElement).not.toBe(document.body);
     expect(document.activeElement).toContainElement(screen.getByText("Wo geht deine Zeit hin?"));
+    expect(document.activeElement).not.toBe(document.body);
   });
 
   it("disables Weiter until an area is picked", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
-    click("Los geht's");
-    expect(screen.getByRole("button", { name: "Weiter" })).toBeDisabled();
+    render(<ProzessCheck research={false} />);
+      expect(screen.getByRole("button", { name: "Weiter" })).toBeDisabled();
     pick("anfragen");
     expect(screen.getByRole("button", { name: "Weiter" })).toBeEnabled();
   });
 
   it("asks hours only for picked areas", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen", "rechnungen");
     expect(screen.getAllByRole("slider")).toHaveLength(2);
   });
 
   it("progress counts the conditional step", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen");
-    expect(screen.getByRole("status")).toHaveTextContent(`Frage 2 von ${QUESTION_COUNT - 1}`);
+    expect(screen.getByRole("status")).toHaveTextContent(`Schritt 2 von ${SCHRITTE - 1}`);
   });
 
   it("dropping an area drops its hours and nervt", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen", "rechnungen");
     fireEvent.change(screen.getByLabelText(AREA_LABEL.anfragen), { target: { value: "4" } });
     fireEvent.change(screen.getByLabelText(AREA_LABEL.rechnungen), { target: { value: "6" } });
@@ -93,7 +88,7 @@ describe("ProzessCheck wizard", () => {
   });
 
   it("the nervt step shows exactly the picked areas", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen", "rechnungen");
     click("Weiter"); // hours
     expect(screen.getByText("Was nervt am meisten?")).toBeInTheDocument();
@@ -103,7 +98,7 @@ describe("ProzessCheck wizard", () => {
   });
 
   it("asks nervt again when it was dropped and two areas remain", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen", "rechnungen");
     click("Weiter");
     click(AREA_LABEL.rechnungen);
@@ -116,8 +111,9 @@ describe("ProzessCheck wizard", () => {
     expect(screen.getByText("Was nervt am meisten?")).toBeInTheDocument();
   });
 
-  it("optional steps can be skipped", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+  // Ajdin 2026-12-04: several short questions share a screen; only text and website may stay empty.
+  it("asks his day and his business on one screen each and says when an answer is missing", () => {
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen");
     click("Weiter"); // hours
     click("Mail", "checkbox");
@@ -125,19 +121,56 @@ describe("ProzessCheck wizard", () => {
     click("Ich selbst", "radio");
     click("Weiter");
     click("Weiter");
-    expect(screen.getByText("Dein Arbeitstag")).toBeInTheDocument();
-    click("Überspringen");
-    click(/^Nein$/);
-    click(/Noch nichts/);
-    click("Handwerk");
-    click(/Ich allein/);
-    click(/^Im Büro$/);
-    expect(screen.getByText("Deine Website")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Überspringen" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Wie läuft dein Tag?" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Dein Arbeitstag" })).toBeInTheDocument();
+    click("Nein", "radio");
+    expect(screen.getByRole("button", { name: "Weiter" })).toBeDisabled();
+    expect(screen.getByText(WIZARD_UI.fehlt)).toBeInTheDocument();
+    click("Noch nichts", "radio");
+    expect(screen.queryByText(WIZARD_UI.fehlt)).not.toBeInTheDocument();
+    click("Weiter");
+    expect(screen.getByRole("heading", { name: "Dein Betrieb" })).toBeInTheDocument();
+    expect(screen.getAllByRole("radiogroup")).toHaveLength(3);
+    expect(screen.getByRole("textbox", { name: "Deine Website" })).toBeInTheDocument();
+  });
+
+  it("carries every answer of the shared screens into the form and keeps them on the way back", () => {
+    const { container } = render(<ProzessCheck research={false} />);
+    startAndPick("anfragen");
+    fireEvent.change(screen.getByLabelText(AREA_LABEL.anfragen), { target: { value: "4" } });
+    click("Weiter");
+    click("Mail", "checkbox");
+    click("Bis 5", "radio");
+    click("Ich selbst", "radio");
+    click("Weiter");
+    click("Weiter");
+    click("Ab und zu", "radio");
+    click("Freelancer oder Agentur beauftragt", "radio");
+    fireEvent.change(screen.getByRole("textbox", { name: "Dein Arbeitstag" }), { target: { value: " Baustelle, abends Büro " } });
+    click("Weiter");
+    click(WIZARD_UI.back);
+    expect(screen.getByRole("radio", { name: "Ab und zu" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("textbox", { name: "Dein Arbeitstag" })).toHaveValue("Baustelle, abends Büro");
+    click("Weiter");
+    click("Handel", "radio");
+    click("6 bis 20", "radio");
+    click("Beides", "radio");
+    fireEvent.change(screen.getByRole("textbox", { name: "Deine Website" }), { target: { value: "https://muster.de" } });
+    click("Weiter");
+    const feld = (n: string) => container.querySelector<HTMLInputElement>(`input[type="hidden"][name="${n}"]`)?.value;
+    expect(Object.fromEntries(["abende", "versucht", "arbeitstag", "branche", "team", "arbeitsort", "webseite"].map((n) => [n, feld(n)]))).toEqual({
+      abende: "abundzu",
+      versucht: "beauftragt",
+      arbeitstag: "Baustelle, abends Büro",
+      branche: "handel",
+      team: "6bis20",
+      arbeitsort: "beides",
+      webseite: "https://muster.de",
+    });
   });
 
   it("moves focus to the result heading after the last step", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen");
     fireEvent.change(screen.getByLabelText(AREA_LABEL.anfragen), { target: { value: "4" } });
     click("Weiter");
@@ -146,7 +179,7 @@ describe("ProzessCheck wizard", () => {
   });
 
   it("one area at zero hours ends on the honest exit without a form", () => {
-    render(<ProzessCheck calUrl={undefined} research={false} />);
+    render(<ProzessCheck research={false} />);
     startAndPick("anfragen");
     click("Weiter"); // hours stay 0
     finishFromAufgabe();

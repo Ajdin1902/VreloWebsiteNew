@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Step } from "@/lib/prozessCheck";
-import { optionClass } from "./ui";
+import { frageTitel, hinweis, optionClass } from "./ui";
 import { StepNav } from "./StepNav";
 
 export function toggle<T>(list: readonly T[], item: T): T[] {
@@ -15,23 +15,32 @@ export function CheckList({
   value,
   onToggle,
   labelledBy,
+  kurz,
 }: {
   options: readonly { value: string; label: string }[];
   value: readonly string[];
   onToggle: (v: string) => void;
   labelledBy: string;
+  /** One or two words each: they sit side by side instead of one per line. */
+  kurz?: boolean;
 }) {
   return (
-    <ul role="group" aria-labelledby={labelledBy} className="mt-4 space-y-3">
+    <ul role="group" aria-labelledby={labelledBy} className={`mt-4 gap-2 ${kurz ? "grid grid-cols-2 sm:flex sm:flex-wrap" : "grid sm:grid-cols-2 sm:gap-3"}`}>
       {options.map((o) => (
         <li key={o.value}>
           <button
             type="button"
             role="checkbox"
             aria-checked={value.includes(o.value)}
-            className={optionClass}
+            className={`${optionClass} ${kurz ? "h-full max-sm:gap-2 max-sm:px-3" : ""}`}
             onClick={() => onToggle(o.value)}
           >
+            <span
+              aria-hidden
+              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-extrabold leading-none ${value.includes(o.value) ? "border-honig bg-honig text-tiefes-wasser" : "border-vrelo-petrol"}`}
+            >
+              {value.includes(o.value) ? "✓" : null}
+            </span>
             {o.label}
           </button>
         </li>
@@ -58,10 +67,10 @@ export function MultiChoice<V extends string>({
   const headingId = `pc-frage-${step.id}`;
   return (
     <div>
-      <h2 id={headingId} className="text-balance text-2xl font-semibold text-tiefes-wasser md:text-3xl">
+      <h2 id={headingId} className={frageTitel}>
         {step.label}
       </h2>
-      <p className="mt-2 text-sm text-stumm">{step.hint}</p>
+      <p className={`mt-3 ${hinweis}`}>{step.hint}</p>
       <CheckList
         options={step.options}
         value={value}

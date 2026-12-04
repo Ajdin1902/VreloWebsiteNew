@@ -8,6 +8,8 @@
 // call). Spec: docs/superpowers/specs/2026-11-23-prozess-check-v2-vorab-fahrplan-design.md
 // Distinct from leadCheck.ts on purpose: that one does € math, this one never does.
 
+import { schrittePhrase } from "@/lib/prozessCheckCta";
+
 export type Branche = "handwerk" | "immobilien" | "reinigung" | "agentur" | "handel" | "anderes";
 export type Team = "allein" | "2bis5" | "6bis20" | "ueber20";
 export type AreaId = "anfragen" | "angebote" | "auftraege" | "rechnungen" | "postfach" | "daten" | "erinnern" | "orga";
@@ -102,7 +104,6 @@ export const PROGRAMM_CHIPS: readonly string[] = [
 type ChoiceOption<V extends string> = { value: V; label: string };
 
 export type StepId =
-  | "intro"
   | "bereiche"
   | "stunden"
   | "nervt"
@@ -117,7 +118,6 @@ export type StepId =
   | "website";
 
 export type Step =
-  | { id: "intro"; kind: "intro"; title: string; text: string; cta: string; privacy: string }
   | { id: "bereiche"; kind: "multi"; label: string; hint: string; options: readonly ChoiceOption<AreaId>[] }
   | { id: "stunden"; kind: "grid"; label: string; hint: string; max: number }
   | { id: "nervt"; kind: "choice"; label: string; options: readonly ChoiceOption<AreaId>[] }
@@ -154,14 +154,6 @@ export type Step =
 export const STUNDEN_MAX = 20;
 
 export const STEPS: readonly Step[] = [
-  {
-    id: "intro",
-    kind: "intro",
-    title: "Dein Vorab-Fahrplan in 5 Minuten",
-    text: "Je genauer du antwortest, desto konkreter wird dein Vorab-Fahrplan. Du bekommst ihn als PDF per Mail.",
-    cta: "Los geht's",
-    privacy: "Deine Antworten bleiben in deinem Browser, bis du das PDF anforderst.",
-  },
   {
     id: "bereiche",
     kind: "multi",
@@ -222,7 +214,7 @@ export const STEPS: readonly Step[] = [
     id: "arbeitstag",
     kind: "text",
     label: "Dein Arbeitstag",
-    hint: "Optional: Beschreib kurz, wie ein normaler Tag bei dir läuft.",
+    hint: "Freiwillig: Beschreib kurz, wie ein normaler Tag bei dir läuft.",
     maxLength: 500,
   },
   {
@@ -283,22 +275,39 @@ export const STEPS: readonly Step[] = [
     id: "website",
     kind: "url",
     label: "Deine Website",
-    hint: "Dann schaue ich sie mir für deinen Vorab-Fahrplan an.",
+    hint: "Freiwillig: Dann schaue ich sie mir für deinen Vorab-Fahrplan an.",
   },
 ];
 
-/** Steps the visitor actually sees: `nervt` only with two or more areas, offering just those. */
-export function activeSteps(a: Partial<ProzessCheckAnswers>): Step[] {
+/** One screen of the wizard: one step alone, or several short ones under a common title. */
+export type Screen = { id: StepId | "tag" | "betrieb"; titel?: string; steps: Step[] };
+
+// Twelve answers on seven screens (Ajdin 2026-12-04). STEPS stays the list the server and the mails read.
+// COPY: Ajdin approves (titel)
+const SCREENS: readonly { id: Screen["id"]; titel?: string; steps: readonly StepId[] }[] = [
+  { id: "bereiche", steps: ["bereiche"] },
+  { id: "stunden", steps: ["stunden"] },
+  { id: "nervt", steps: ["nervt"] },
+  { id: "aufgabe", steps: ["aufgabe"] },
+  { id: "programme", steps: ["programme"] },
+  { id: "tag", titel: "Wie läuft dein Tag?", steps: ["abende", "versucht", "arbeitstag"] },
+  { id: "betrieb", titel: "Dein Betrieb", steps: ["branche", "team", "arbeitsort", "website"] },
+];
+
+/** Screens the visitor sees: with a single picked area `nervt` is already answered; otherwise it offers just the picked ones. */
+export function activeScreens(a: Partial<ProzessCheckAnswers>): Screen[] {
   const picked = a.bereiche ?? [];
-  return STEPS.flatMap((s): Step[] =>
-    s.id !== "nervt" ? [s]
-    : picked.length >= 2 ? [{ ...s, options: s.options.filter((o) => picked.includes(o.value)) }]
-    : [],
-  );
+  return SCREENS.filter((s) => s.id !== "nervt" || picked.length !== 1).map((s) => ({
+    id: s.id,
+    titel: s.titel,
+    steps: s.steps.map((id) => STEPS.find((x) => x.id === id)!).map((x): Step =>
+      x.id === "nervt" ? { ...x, options: x.options.filter((o) => picked.includes(o.value)) } : x,
+    ),
+  }));
 }
 
-/** Question steps (no intro) when `nervt` is shown: the count the public copy promises. */
-export const QUESTION_COUNT: number = STEPS.filter((s) => s.id !== "intro").length;
+/** Screens when `nervt` is shown: the count the public copy promises. */
+export const SCHRITTE: number = SCREENS.length;
 
 export function totalHours(a: Pick<ProzessCheckAnswers, "bereiche" | "stunden">): number {
   return a.bereiche.reduce((sum, id) => sum + (a.stunden[id] || 0), 0);
@@ -396,11 +405,23 @@ export const RESULT_UI = {
   profileLabel: "Am meisten kostet dich",
   nervtPrefix: "Du sagst, am meisten nervt dich: ",
   reliefTitle: "Das muss nicht so bleiben.",
-  // The form is the primary CTA (spec §5); Cal.com is the secondary link. The
+  // The form is the primary CTA (spec §5); the Erstgespräch is the second way. The
   // Fahrplan is always part of the free path since Ajdin 2026-11-12, no condition.
-  // COPY: Ajdin approves (formTitle, calSecondary, success)
+  // COPY: Ajdin approves (formTitle, success)
   formTitle: "Lass dir deinen Vorab-Fahrplan als PDF schicken. Darin steht, wo ich bei dir anfangen würde.",
-  calSecondary: "Lieber gleich einen Termin?",
+  // The sample: a real research run for a made-up business (fixture research-run-a), drawn by the PDF code.
+  beispiel: {
+    src: "/images/vorab-fahrplan-beispiel.webp",
+    alt: "Erste Seite eines Vorab-Fahrplans: Stunden pro Woche, die größten Zeitfresser und womit man anfangen würde",
+    text: "Beispiel für einen erfundenen Betrieb. Zum Vergrößern antippen.",
+  },
+  // COPY: Ajdin approves (danach, spam, reden)
+  danach: [
+    "Danach rufe ich dich einmal an und kläre ein paar Details.",
+    "Dann bekommst du deinen ausführlichen Fahrplan. Er ist kostenlos und gehört dir.",
+  ],
+  spam: "Keine Mail da? Schau bitte kurz im Spam-Ordner nach.",
+  reden: { titel: "Lieber gleich reden?", text: "Such dir einen Termin aus oder ruf mich an. 30 Minuten, kostenlos." },
   // success: the fallback PDF went out at once; successRecherche: the research run took the job (spec §6).
   success: "Danke. Dein Vorab-Fahrplan ist unterwegs.",
   // COPY: Ajdin approves
@@ -415,10 +436,17 @@ export const RESULT_UI = {
   privacyLine: "Deine Antworten bleiben in deinem Browser, bis du dir den Vorab-Fahrplan schicken lässt.",
 } as const;
 
+// Page head. COPY: Ajdin approves
+export const PAGE_UI = {
+  eyebrow: "Prozess-Check",
+  titel: "Wie viel Zeit frisst der Kleinkram bei dir?",
+  sub: `${schrittePhrase(SCHRITTE, true)}. Dein Ergebnis siehst du sofort, den Vorab-Fahrplan bekommst du kostenlos per Mail.`,
+} as const;
+
 // Wizard chrome (buttons, progress line). COPY: Ajdin approves
 export const WIZARD_UI = {
   next: "Weiter",
-  skip: "Überspringen",
   back: "← Zurück",
-  progress: (n: number, total: number) => `Frage ${n} von ${total}`,
+  fehlt: "Oben fehlt noch eine Antwort.",
+  progress: (n: number, total: number) => `Schritt ${n} von ${total}`,
 } as const;

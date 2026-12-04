@@ -5,8 +5,10 @@ import {
   AREA_LABEL,
   AREA_SENTENCE,
   PROGRAMM_CHIPS,
-  QUESTION_COUNT,
-  activeSteps,
+  PAGE_UI,
+  SCHRITTE,
+  WIZARD_UI,
+  activeScreens,
   totalHours,
   rankAreas,
   resultCopy,
@@ -37,25 +39,37 @@ describe("prozessCheck steps", () => {
     expect(AREA_IDS).toEqual(["anfragen", "angebote", "auftraege", "rechnungen", "postfach", "daten", "erinnern", "orga"]);
   });
 
-  it("has the thirteen steps in order", () => {
+  it("has the twelve questions in order", () => {
     expect(STEPS.map((s) => s.id)).toEqual([
-      "intro", "bereiche", "stunden", "nervt", "aufgabe", "programme", "arbeitstag",
+      "bereiche", "stunden", "nervt", "aufgabe", "programme", "arbeitstag",
       "abende", "versucht", "branche", "team", "arbeitsort", "website",
     ]);
   });
 
+  // Every question the server and the Vorab-Fahrplan read must be asked exactly once.
+  it("asks every question on one of seven screens", () => {
+    expect(SCHRITTE).toBe(7);
+    const screens = activeScreens({});
+    expect(screens).toHaveLength(SCHRITTE);
+    expect(screens.flatMap((s) => s.steps.map((x) => x.id)).sort()).toEqual(STEPS.map((s) => s.id).sort());
+    for (const s of screens) if (s.steps.length > 1) expect(s.titel, s.id).toBeTruthy();
+  });
+
+  it("puts the choices of a shared screen before the optional text", () => {
+    for (const s of activeScreens({})) {
+      const frei = s.steps.map((x) => x.kind === "text" || x.kind === "url");
+      expect(frei.indexOf(true) === -1 || frei.indexOf(true) === frei.length - 1, s.id).toBe(true);
+    }
+  });
+
   it("skips nervt with one picked area", () => {
-    expect(activeSteps({ bereiche: ["anfragen"] }).map((s) => s.id)).not.toContain("nervt");
-    expect(activeSteps({ bereiche: ["anfragen", "orga"] }).map((s) => s.id)).toContain("nervt");
+    expect(activeScreens({ bereiche: ["anfragen"] }).map((s) => s.id)).not.toContain("nervt");
+    expect(activeScreens({ bereiche: ["anfragen", "orga"] }).map((s) => s.id)).toContain("nervt");
   });
 
   it("offers only the picked areas under nervt", () => {
-    const nervt = activeSteps({ bereiche: ["rechnungen", "anfragen"] }).find((s) => s.id === "nervt");
-    expect(nervt && "options" in nervt ? nervt.options.map((o) => o.value) : []).toEqual(["anfragen", "rechnungen"]);
-  });
-
-  it("counts the questions without the intro", () => {
-    expect(QUESTION_COUNT).toBe(12);
+    const nervt = activeScreens({ bereiche: ["rechnungen", "anfragen"] }).find((s) => s.id === "nervt")!.steps[0];
+    expect("options" in nervt ? nervt.options.map((o) => o.value) : []).toEqual(["anfragen", "rechnungen"]);
   });
 
   it("offers at most twelve program chips", () => {
@@ -130,6 +144,9 @@ strings(AREA_LABEL, corpus);
 strings(AREA_SENTENCE, corpus);
 strings(PROGRAMM_CHIPS, corpus);
 strings(RESULT_UI, corpus);
+strings(PAGE_UI, corpus);
+strings(WIZARD_UI, corpus);
+strings(activeScreens({}).map((x) => x.titel), corpus);
 for (const s of SAMPLES) strings(resultCopy(s), corpus);
 
 const CURRENCY = /€|\bEUR\b|\d\s*(Euro|netto)\b/i;
@@ -169,7 +186,6 @@ describe("Fahrplan promise", () => {
   it("promises the Fahrplan without a condition", () => {
     expect(RESULT_UI.success).toBe("Danke. Dein Vorab-Fahrplan ist unterwegs.");
     expect(RESULT_UI.successRecherche).toBe("Danke. Ich recherchiere jetzt deine Programme. Dein Vorab-Fahrplan kommt in etwa 10 Minuten per Mail.");
-    expect(RESULT_UI.calSecondary).toBe("Lieber gleich einen Termin?");
     expect(JSON.stringify(RESULT_UI)).not.toMatch(/Lohnt sich etwas|Wenn sich etwas lohnt|wenn es sich lohnt/i);
   });
 });

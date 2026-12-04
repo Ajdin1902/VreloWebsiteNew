@@ -28,6 +28,7 @@ export const CHECK_SRC = {
   karte: "karte",
   vorlagen: "vorlagen",
   regensburg: "regensburg",
+  prozessCheck: "prozess-check",
 } as const;
 
 /** The buttons' slugs, plus one per Bauplan page. */
@@ -78,12 +79,12 @@ export const CHECK_CTA = {
   directShort: "Erstgespräch",
 } as const;
 
-// The question count is promised in the FAQ, spelled from STEPS.length there, so adding or removing a quiz step can never leave a stale
-// number in public copy (UWG §5).
-const NUMBER_WORDS = ["null", "eine", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+// The length is promised on /vorlagen, the Bauplan pages and the check itself, spelled from SCHRITTE there,
+// so adding or removing a screen can never leave a stale number in public copy (UWG §5).
+const NUMBER_WORDS = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 
-export function questionCountPhrase(n: number): string {
+export function schrittePhrase(n: number, satzanfang = false): string {
   const word = NUMBER_WORDS[n] ?? String(n);
-  return n === 1 ? `${word} kurze Frage` : `${word} kurze Fragen`;
+  return `${satzanfang ? word[0].toUpperCase() + word.slice(1) : word} ${n === 1 ? "kurzer Schritt" : "kurze Schritte"}`;
 }
 

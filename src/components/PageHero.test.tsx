@@ -28,14 +28,6 @@ describe("PageHero", () => {
     expect(container.querySelector("section")).toHaveClass("min-h-[68vh]");
   });
 
-  // /prozess-check (2026-09-26): a shorter hero so the first answers of the
-  // questionnaire sit on the first screen, also on desktop.
-  it("renders a compact hero when size=\"compact\"", () => {
-    const { container } = render(<PageHero title="T" src="/x.webp" size="compact" />);
-    const section = container.querySelector("section");
-    expect(section).toHaveClass("min-h-[34vh]");
-    expect(section).not.toHaveClass("min-h-[68vh]");
-  });
   it("lets long German compounds hyphenate instead of overflowing on phones", () => {
     render(<PageHero title="Prozessautomatisierung" src="/images/bg-steps.webp" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass("hyphens-auto", "break-words");

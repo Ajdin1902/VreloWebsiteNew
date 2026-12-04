@@ -1,8 +1,10 @@
 // src/components/prozess-check/VorabFahrplanForm.tsx
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { TITEL } from "@/components/ki-agenten/felder";
 import { submitVorabFahrplan, type VorabFahrplanState } from "@/app/prozess-check/actions";
 import { RESULT_UI, type ProzessCheckAnswers } from "@/lib/prozessCheck";
 import { FORM_FIELDS, FORM_UI, consentFor } from "@/lib/vorabFahrplan/blocks";
@@ -18,7 +20,7 @@ const FIELDS = [
 type FieldName = (typeof FIELDS)[number]["name"];
 
 const INPUT =
-  "w-full rounded-md border border-papier/60 bg-tiefes-wasser/40 px-3 py-2 text-papier placeholder:text-gletscher/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-vrelo-petrol";
+  "min-h-12 w-full rounded-lg border border-papier bg-papier px-3 py-2 text-tinte focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser";
 
 export function VorabFahrplanForm({
   answers,
@@ -36,11 +38,29 @@ export function VorabFahrplanForm({
   const [values, setValues] = useState<Record<FieldName, string>>({ name: "", firma: "", email: "", telefon: "" });
   const [anruf, setAnruf] = useState(false);
 
+  // The form is gone once it is sent: show what happens next, from the top of the card.
+  const fertig = useRef<HTMLDivElement>(null);
+  const ok = state.status === "ok";
+  useEffect(() => {
+    if (ok) fertig.current?.parentElement?.scrollIntoView?.({ block: "start" });
+  }, [ok]);
+
   if (state.status === "ok") {
     return (
-      <p role="status" className="mt-4 text-gletscher">
-        {state.recherche ? RESULT_UI.successRecherche : RESULT_UI.success}
-      </p>
+      <div ref={fertig}>
+        <p role="status" className={`text-balance text-2xl md:text-4xl ${TITEL} leading-tight`}>
+          {state.recherche ? RESULT_UI.successRecherche : RESULT_UI.success}
+        </p>
+        <ul className="mt-6 space-y-3 text-lg leading-snug">
+          {RESULT_UI.danach.map((t) => (
+            <li key={t} className="flex gap-3">
+              <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-honig" />
+              <span className="text-pretty">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-gletscher">{RESULT_UI.spam}</p>
+      </div>
     );
   }
 
@@ -67,11 +87,20 @@ export function VorabFahrplanForm({
     ...(source ? [["src", source] as [string, string]] : []),
   ];
 
-  // The invitation sits above the form only: once sent, the success line replaces both.
+  const { beispiel } = RESULT_UI;
   return (
-    <>
-      <p className="mt-3 text-pretty text-gletscher">{RESULT_UI.formTitle}</p>
-      <form action={formAction} className="mt-6 space-y-4" noValidate>
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+      <div>
+        <h3 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{RESULT_UI.reliefTitle}</h3>
+        <p className="mt-4 text-pretty text-lg">{RESULT_UI.formTitle}</p>
+        <figure className="mt-6 max-w-md">
+          <a href={beispiel.src} target="_blank" rel="noopener" className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser">
+            <Image src={beispiel.src} alt={beispiel.alt} width={1200} height={1420} sizes="(min-width: 1024px) 448px, 90vw" className="aspect-[6/5] w-full rounded-lg object-cover object-top" />
+          </a>
+          <figcaption className="mt-3 text-sm text-gletscher">{beispiel.text}</figcaption>
+        </figure>
+      </div>
+      <form action={formAction} className="space-y-5" noValidate>
         {hidden.map(([name, value], i) => (
           <input key={`${name}-${i}`} type="hidden" name={name} value={value} />
         ))}
@@ -83,7 +112,7 @@ export function VorabFahrplanForm({
             const err = errors[f.name];
             return (
               <div key={f.name}>
-                <label htmlFor={`vf-${f.name}`} className="block text-sm text-gletscher">
+                <label htmlFor={`vf-${f.name}`} className="block font-semibold">
                   {FORM_FIELDS[f.name]}
                 </label>
                 <input
@@ -108,10 +137,10 @@ export function VorabFahrplanForm({
           })}
         </div>
 
-        <p className="text-sm text-gletscher/90">{FORM_UI.consentAnruf}</p>
-        {research ? <p className="text-sm text-gletscher/90">{FORM_UI.consentKi}</p> : null}
+        <p className="text-pretty">{FORM_UI.consentAnruf}</p>
+        {research ? <p className="text-pretty text-sm text-gletscher">{FORM_UI.consentKi}</p> : null}
         <div>
-          <label className="flex items-start gap-2 text-sm text-gletscher">
+          <label className="flex min-h-11 items-center gap-3 font-semibold">
             <input
               type="checkbox"
               name="anruf"
@@ -120,7 +149,7 @@ export function VorabFahrplanForm({
               onChange={(e) => setAnruf(e.target.checked)}
               aria-invalid={errors.anruf ? true : undefined}
               aria-describedby={errors.anruf ? "vf-anruf-err" : undefined}
-              className="mt-1"
+              className="h-5 w-5 shrink-0 accent-amber"
             />
             <span>{FORM_UI.checkbox}</span>
           </label>
@@ -134,7 +163,7 @@ export function VorabFahrplanForm({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-tiefes-wasser transition-colors hover:bg-honig disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-vrelo-petrol focus-visible:ring-amber"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-amber px-6 text-base font-semibold text-tiefes-wasser transition-colors hover:bg-honig disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser focus-visible:ring-amber sm:w-auto"
         >
           {pending ? FORM_FIELDS.pending : FORM_FIELDS.submit}
         </button>
@@ -145,7 +174,7 @@ export function VorabFahrplanForm({
           </p>
         ) : null}
 
-        <p className="text-sm text-gletscher/90">
+        <p className="text-sm text-gletscher">
           {FORM_FIELDS.datenschutzPrefix}
           <Link href="/datenschutz" className="underline underline-offset-4 hover:text-papier">
             {FORM_FIELDS.datenschutzLabel}
@@ -153,6 +182,6 @@ export function VorabFahrplanForm({
           {FORM_FIELDS.datenschutzSuffix}
         </p>
       </form>
-    </>
+    </div>
   );
 }

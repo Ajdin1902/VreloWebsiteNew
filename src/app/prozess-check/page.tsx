@@ -1,17 +1,14 @@
 // src/app/prozess-check/page.tsx
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageHero } from "@/components/PageHero";
+import { KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { ProzessCheck } from "@/components/prozess-check/ProzessCheck";
 import { ProzessCheckFromUrl } from "@/components/prozess-check/ProzessCheckFromUrl";
-import { calBookingUrl } from "@/lib/contact";
+import { PAGE_UI } from "@/lib/prozessCheck";
 import { researchConfigured } from "@/lib/vorabFahrplan/job";
 
 // The form's server action runs in this page's function: PDF render plus two mails need headroom.
 export const maxDuration = 60;
-
-// COPY: Ajdin approves
-const HERO_SUBLINE = "Ein paar Fragen, danach kommt dein Vorab-Fahrplan als PDF per Mail.";
 
 export const metadata: Metadata = {
   title: "Prozess-Check",
@@ -22,31 +19,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/prozess-check" },
 };
 
+// The homepage's look (Ajdin 2026-12-04): no picture and no start screen, the first question is on the first screen.
 export default function ProzessCheckPage() {
   return (
-    <>
-      <PageHero
-        title="Wie viel Zeit frisst der Kleinkram bei dir?"
-        src="/images/lead-check-banner.webp"
-        size="compact"
-      />
-      {/* Deep petrol band (founder feedback 2026-08-31: the pale band read too
-          bright); the lesepapier card lifts off it and cuts the glare. No intro
-          lead since 2026-09-26: visitors arrive from a button that already said
-          what the check is, so the page opens straight on the first question
-          (the band no longer tucks up under a lead, hence no negative margin). */}
-      <div className="bg-vrelo-petrol">
-        <div className="mx-auto max-w-2xl px-6 pb-24 pt-10 md:pb-32 md:pt-14">
-          {/* One short sub-line under the hero instead of a lead band (keeps question 1 on the first screen). */}
-          <p className="mb-6 text-center text-papier/85">{HERO_SUBLINE}</p>
-          {/* ?src=brief-<segment> (letter batches via /brief) is read on the
-              client; the fallback renders the same questionnaire without it. */}
-          {/* research: read from env at render (build time on a static page), same check as the action. */}
-          <Suspense fallback={<ProzessCheck calUrl={calBookingUrl()} research={researchConfigured()} />}>
-            <ProzessCheckFromUrl calUrl={calBookingUrl()} research={researchConfigured()} />
-          </Suspense>
-        </div>
+    <div className="bg-papier text-tiefes-wasser">
+      <div className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-24 md:pt-16">
+        <p className={`${KICKER} text-vrelo-petrol`}>{PAGE_UI.eyebrow}</p>
+        <h1 className={`mb-4 mt-4 text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{PAGE_UI.titel}</h1>
+        {/* ?src=brief-<segment> (letter batches via /brief) is read on the
+            client; the fallback renders the same questionnaire without it. */}
+        {/* research: read from env at render (build time on a static page), same check as the action. */}
+        <Suspense fallback={<ProzessCheck research={researchConfigured()} />}>
+          <ProzessCheckFromUrl research={researchConfigured()} />
+        </Suspense>
       </div>
-    </>
+    </div>
   );
 }

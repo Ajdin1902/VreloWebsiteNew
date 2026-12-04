@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CHECK_SRC, CHECK_CTA, VORLAGEN_CTA, checkHref, kontaktHref, vorlagenHref, withSrc, questionCountPhrase } from "./prozessCheckCta";
+import { CHECK_SRC, CHECK_CTA, VORLAGEN_CTA, checkHref, kontaktHref, vorlagenHref, withSrc, schrittePhrase } from "./prozessCheckCta";
 import { normalizeSource } from "./source";
 import { findCopyIssues } from "./ratgeberCopy";
 
@@ -52,13 +52,12 @@ describe("check copy", () => {
   });
 });
 
-// The count claim appears in the FAQ, spelled from STEPS.length, so a quiz
-// change can never leave a stale number.
-describe("questionCountPhrase", () => {
-  it("spells the quiz length in German", () => {
-    expect(questionCountPhrase(6)).toBe("sechs kurze Fragen");
-    expect(questionCountPhrase(7)).toBe("sieben kurze Fragen");
-    expect(questionCountPhrase(1)).toBe("eine kurze Frage");
+// The length is promised in public copy, spelled from SCHRITTE, so a change can never leave a stale number.
+describe("schrittePhrase", () => {
+  it("spells the length in German", () => {
+    expect(schrittePhrase(7)).toBe("sieben kurze Schritte");
+    expect(schrittePhrase(7, true)).toBe("Sieben kurze Schritte");
+    expect(schrittePhrase(1)).toBe("ein kurzer Schritt");
   });
 });
 

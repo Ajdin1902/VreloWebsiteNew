@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { ParsedAnswers } from "@/lib/prozessCheck";
@@ -7,6 +7,7 @@ import { PDF_UI } from "./blocks";
 import { LIMITS, type VorabFahrplan } from "./content";
 import { buildFallbackPlan } from "./fallback";
 import { pdfFilename, programmZeile, renderVorabFahrplanPdf, shortUrl } from "./pdf";
+import { ResearchResultSchema, mergeResearch } from "./research";
 
 // pdfkit writes page objects uncompressed, so a regex counts them.
 function pageCount(buf: Buffer): number {
@@ -79,6 +80,19 @@ describe("renderVorabFahrplanPdf", () => {
     if (process.env.VF_PDF_OUT) {
       writeFileSync(path.join(process.env.VF_PDF_OUT, "fallback.pdf"), buf);
       writeFileSync(path.join(process.env.VF_PDF_OUT, "recherchiert.pdf"), await renderVorabFahrplanPdf(researched));
+      // The sample on /prozess-check: a real run for a made-up business (page 1 → public/images/vorab-fahrplan-beispiel.webp).
+      const a: ParsedAnswers = {
+        ...answers,
+        bereiche: ["anfragen", "angebote", "rechnungen"],
+        stunden: { anfragen: 3, angebote: 2, rechnungen: 4 },
+        nervt: "rechnungen",
+        wer: "ich",
+        arbeitstag: "Tagsüber bin ich auf der Baustelle. Angebote und Rechnungen schreibe ich abends am Küchentisch.",
+      };
+      const run = ResearchResultSchema.parse(JSON.parse(readFileSync(path.join(__dirname, "__fixtures__/research-run-a.json"), "utf8")));
+      const basis = buildFallbackPlan(a, { firma: "Elektro Muster", name: "Max Muster" }, new Date("2026-12-04T10:00:00Z"));
+      const { plan } = mergeResearch(basis, run, "04.12.2026", a.programme);
+      writeFileSync(path.join(process.env.VF_PDF_OUT, "beispiel.pdf"), await renderVorabFahrplanPdf(plan));
     }
   });
 
