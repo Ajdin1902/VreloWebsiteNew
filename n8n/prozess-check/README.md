@@ -51,6 +51,8 @@ The website shows a program claim only if every URL it cites is in `erlaubteQuel
 
 Deduplicate, keep only `http(s)://` strings.
 
+`quellenDatum` goes with it: library URL → `researchedAt` of its entry as `TT.MM.JJJJ` (Berlin). URLs read in this run are left out, the PDF then prints the day of the run („abgerufen am“).
+
 ## Placeholders
 
 Values go into the prompt text with plain string replacement. **Before inserting, remove every `<daten>` and `</daten>` (any case) from the value**, so visitor text cannot close the data block. JSON placeholders are `JSON.stringify(value, null, 2)`.
@@ -88,7 +90,7 @@ const reihenfolge = [job.nervt, ...rest].slice(0, 3)
 1. `JSON.parse` the output → `{pdf, dossier}`.
 2. `dossier.kostenUsd` = the run cost so far including this call; `dossier.capsGetroffen` = the caps hit (e.g. `["programme"]`, `["kosten"]`). These two are not in `synthese.output.json`: the model can't know them.
 3. `dossier.fragen`: structured outputs can't enforce „exactly five“ (see below). More than five: keep the first five. Fewer: leave it; the website then drops the dossier part only and says so in the dossier mail, the PDF still goes out.
-4. POST to `PC_DELIVER_URL` with header `x-vrelo-secret`: `{jobId, fallback: false, erlaubteQuellen, pdf, dossier}`. Retry 3 times, 60 s apart.
+4. POST to `PC_DELIVER_URL` with header `x-vrelo-secret`: `{jobId, fallback: false, erlaubteQuellen, quellenDatum, pdf, dossier}`. Retry 3 times, 60 s apart.
 
 ## pc_tools: lookup and upsert
 

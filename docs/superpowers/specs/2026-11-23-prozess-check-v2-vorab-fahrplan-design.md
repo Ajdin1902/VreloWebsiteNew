@@ -119,7 +119,7 @@ Deine Programme                per program: what it can already do for you (Bord
                                whether and how it connects (Schnittstelle, Tarif), one line each,
                                each with a source number
 Quellen                        [1] lexware.de/… (abgerufen am <Datum>) …
-Footer                         Recherchiert mit KI am <Datum>. Angaben ohne Gewähr,
+Footer                         Mit KI recherchiert. Angaben ohne Gewähr,
                                Tarife und Funktionen ändern sich.
 ```
 

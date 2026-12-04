@@ -22,7 +22,7 @@ export const maxDuration = 60;
 const MAX_BODY = 256 * 1024;
 // actions.ts parks jobs under randomUUID().
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const Envelope = ResearchResultSchema.pick({ fallback: true, grund: true, erlaubteQuellen: true });
+const Envelope = ResearchResultSchema.pick({ fallback: true, grund: true, erlaubteQuellen: true, quellenDatum: true });
 const { pdf: PdfSchema, dossier: DossierSchema } = ResearchResultSchema.shape;
 
 function secretOk(req: Request): boolean {
@@ -93,6 +93,7 @@ export async function POST(req: Request): Promise<Response> {
     jobId,
     fallback: !env.success || env.data.fallback || !pdf.success,
     erlaubteQuellen: env.success ? env.data.erlaubteQuellen : [],
+    quellenDatum: env.success ? env.data.quellenDatum : undefined,
     pdf: pdf.success ? pdf.data : undefined,
     dossier: dossier.success ? dossier.data : undefined,
   };

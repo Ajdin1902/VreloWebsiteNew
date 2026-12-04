@@ -213,7 +213,7 @@ export const WER_ZEILE: Record<Wer, string> = {
   alle: "macht jeder ein bisschen",
 };
 
-// Fixed copy of the PDF itself (spec §7.1). `{datum}` is filled in at render time.
+// Fixed copy of the PDF itself (spec §7.1).
 export const PDF_UI = {
   titel: "Vorab-Fahrplan für",
   arbeitstag: "Dein Tag, in deinen Worten",
@@ -229,7 +229,7 @@ export const PDF_UI = {
   programmeImGespraech: "Die schaue ich mir im Gespräch genauer an.",
   quellen: "Quellen",
   abgerufen: "abgerufen am",
-  kiFooter: "Recherchiert mit KI am {datum}. Angaben ohne Gewähr, Tarife und Funktionen ändern sich.",
+  kiFooter: "Mit KI recherchiert. Angaben ohne Gewähr, Tarife und Funktionen ändern sich.",
   absender: "Ajdin Dzafic · vrelo-ki.de",
 };
 

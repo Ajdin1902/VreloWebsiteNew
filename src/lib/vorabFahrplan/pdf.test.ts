@@ -91,7 +91,8 @@ describe("renderVorabFahrplanPdf", () => {
       };
       const run = ResearchResultSchema.parse(JSON.parse(readFileSync(path.join(__dirname, "__fixtures__/research-run-a.json"), "utf8")));
       const basis = buildFallbackPlan(a, { firma: "Elektro Muster", name: "Max Muster" }, new Date("2026-12-04T10:00:00Z"));
-      const { plan } = mergeResearch(basis, run, "04.12.2026", a.programme);
+      const quellenDatum = Object.fromEntries(run.erlaubteQuellen.map((u) => [u, "24.11.2026"])); // the day of that run
+      const { plan } = mergeResearch(basis, { ...run, quellenDatum }, "04.12.2026", a.programme);
       writeFileSync(path.join(process.env.VF_PDF_OUT, "beispiel.pdf"), await renderVorabFahrplanPdf(plan));
     }
   });

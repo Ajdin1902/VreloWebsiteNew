@@ -13,6 +13,8 @@ export const ResearchResultSchema = z.object({
   fallback: z.boolean(),
   grund: z.string().optional(),
   erlaubteQuellen: z.array(z.string()).default([]), // the n8n error payload (spec §8.1) sends none
+  // URL → day the library looked it up. Broken or missing: the source prints the day of the run.
+  quellenDatum: z.record(z.string(), z.string().regex(/^\d{2}\.\d{2}\.\d{4}$/)).optional().catch(undefined),
   pdf: z
     .object({
       schritte: z.array(
@@ -55,12 +57,13 @@ const normName = (s: string) => s.toLowerCase().replace(/[\s.]/g, "");
  * Turns the fallback plan into the researched one. A claim reaches the visitor only when
  * every source is in erlaubteQuellen and findForbidden finds nothing; otherwise it is
  * dropped whole into `verworfen` (with the reason), never cut. `programme` = the visitor's
- * parsed programs: research about any other program is dropped.
+ * parsed programs: research about any other program is dropped. `heute` = the day of the run,
+ * printed beside sources read in it.
  */
 export function mergeResearch(
   base: VorabFahrplan,
   r: ResearchResult,
-  abgerufen: string,
+  heute: string,
   programme: string[],
 ): { plan: VorabFahrplan; verworfen: string[] } {
   if (r.fallback || !r.pdf) return { plan: base, verworfen: [] };
@@ -101,6 +104,7 @@ export function mergeResearch(
   // The fallback tip carries its own source in base.quellen.
   const baseNummern = (ns: number[]) =>
     ns.flatMap((n) => base.quellen.filter((q) => q.n === n).map((q) => nummer(q.url, q.abgerufen)));
+  const ausRecherche = (url: string) => nummer(url, r.quellenDatum?.[url] ?? heute);
   let belegtesItem = false;
 
   const schritte = base.schritte.map((s): Schritt => {
@@ -124,7 +128,7 @@ export function mergeResearch(
     }
     if (out.mitProgrammen || out.tipp) {
       belegtesItem = true;
-      out.quellen = rs.quellen.map((u) => nummer(u, abgerufen));
+      out.quellen = rs.quellen.map(ausRecherche);
     }
     if (!out.tipp && s.tipp) {
       out.tipp = s.tipp;
@@ -160,7 +164,7 @@ export function mergeResearch(
       continue;
     }
     belegtesItem = true;
-    const ns = zeilen.flatMap((z) => z.quellen.map((u) => nummer(u, abgerufen)));
+    const ns = zeilen.flatMap((z) => z.quellen.map(ausRecherche));
     programmZeilen.push({ name, zeilen: zeilen.map((z) => z.text), quellen: [...new Set(ns)] });
   }
 

@@ -83,6 +83,24 @@ describe("ResearchResultSchema", () => {
 });
 
 describe("mergeResearch", () => {
+  // A library entry was looked up weeks before the run: its sources must not claim today.
+  it("prints the day each source was really looked up, today only for sources without one", () => {
+    const pdf = {
+      schritte: [step("anfragen", { mitProgrammen: "Outlook lässt sich anbinden.", quellen: [A] })],
+      programme: [
+        { name: "Outlook", zeilen: [{ text: "Regeln sortieren die Mails.", quellen: [A] }] },
+        { name: "lexoffice", zeilen: [{ text: "Rechnungen gehen per Mail raus.", quellen: [B] }] },
+      ],
+    };
+    const { plan } = mergeResearch(base, { ...result(pdf), quellenDatum: { [A]: "02.11.2026" } }, AM, PROG);
+    const am = (u: string) => plan.quellen.find((q) => q.url === u)?.abgerufen;
+    expect([am(A), am(B)]).toEqual(["02.11.2026", AM]);
+  });
+  it("ignores a broken date map instead of losing the research", () => {
+    const r = ResearchResultSchema.parse({ jobId: "j", fallback: false, erlaubteQuellen: [A], quellenDatum: { [A]: "gestern" } });
+    expect(r.quellenDatum).toBeUndefined();
+    expect(r.erlaubteQuellen).toEqual([A]);
+  });
   it("keeps base facts and the step order, replaces texts, numbers sources", () => {
     const r = result({
       schritte: [

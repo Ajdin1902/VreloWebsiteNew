@@ -264,7 +264,7 @@ function VorabFahrplanDoc({ p }: { p: VorabFahrplan }) {
               </View>
             </View>
           ) : null}
-          <Fuss links={PDF_UI.kiFooter.replace("{datum}", p.datum)} />
+          <Fuss links={PDF_UI.kiFooter} />
         </Page>
       ) : null}
     </Document>

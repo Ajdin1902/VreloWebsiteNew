@@ -6,12 +6,14 @@ const takeJob = vi.hoisted(() => vi.fn());
 vi.mock("resend", () => ({ Resend: class { emails = { send }; } }));
 vi.mock("@/lib/vorabFahrplan/job", async (importOriginal) => ({ ...(await importOriginal<object>()), parkJob, takeJob }));
 const pdfFail = vi.hoisted(() => ({ on: false }));
+const gezeichnet = vi.hoisted(() => [] as { quellen: { url: string; abgerufen: string }[] }[]);
 vi.mock("@/lib/vorabFahrplan/pdf", async (importOriginal) => {
   const m = await importOriginal<typeof import("@/lib/vorabFahrplan/pdf")>();
   return {
     ...m,
     renderVorabFahrplanPdf: async (p: Parameters<typeof m.renderVorabFahrplanPdf>[0]) => {
       if (pdfFail.on) throw new Error("render");
+      gezeichnet.push(p);
       return m.renderVorabFahrplanPdf(p);
     },
   };
@@ -122,6 +124,11 @@ describe("POST /api/prozess-check/deliver", () => {
     }
     expect(takeJob).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("prints the library's research day beside its source", async () => {
+    expect((await POST(post({ ...good, quellenDatum: { [A]: "02.11.2026" } }))).status).toBe(200);
+    expect(gezeichnet.at(-1)!.quellen.find((q) => q.url === A)?.abgerufen).toBe("02.11.2026");
   });
 
   it("a second delivery of the same jobId sends nothing and answers already-delivered", async () => {
