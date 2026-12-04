@@ -1,7 +1,5 @@
 // src/app/newsletter/bestaetigt/page.tsx
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/PageIntro";
-import { Section } from "@/components/Section";
 import { ConfirmResult } from "@/components/newsletter/ConfirmResult";
 import { confirmSubscription } from "@/app/newsletter/confirm";
 
@@ -19,12 +17,10 @@ export default async function NewsletterConfirmPage({
   const { token } = await searchParams;
   const result = token ? await confirmSubscription(token) : { status: "invalid" as const };
   return (
-    <>
-      <PageIntro title="Anmeldung bestätigen" />
-      {/* Pull up under the intro (stacked paper Sections otherwise double their padding). */}
-      <Section tone="paper" className="-mt-24 md:-mt-32">
+    <div className="bg-papier">
+      <div className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-24 md:pt-16">
         <ConfirmResult status={result.status} />
-      </Section>
-    </>
+      </div>
+    </div>
   );
 }

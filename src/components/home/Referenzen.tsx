@@ -1,4 +1,3 @@
-import { HOME } from "@/lib/home";
 import { referenzen, type Referenz } from "@/lib/referenzen";
 import { KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { WeiterLink } from "./WeiterLink";
@@ -15,13 +14,15 @@ function Kopf({ r, farbe }: { r: Referenz; farbe: string }) {
 }
 
 // MDZ with its number and the family tie (UWG §5a), Velp with Alen's words.
-export function Referenzen() {
+// The Regensburg page shows the same two cards under its own heading.
+export function Referenzen({ heading, text, link }: { heading: string; text?: string; link: string }) {
   const mdz = referenz("mdz");
   const velp = referenz("velp");
   return (
     <section id="referenzen" className="scroll-mt-24 bg-papier text-tiefes-wasser">
       <div className="mx-auto max-w-6xl px-6 py-8 md:py-16">
-        <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{HOME.referenzen.heading}</h2>
+        <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
+        {text ? <p className="mt-4 max-w-2xl text-pretty text-lg">{text}</p> : null}
         <div className="mt-6 grid gap-3 sm:gap-4 md:mt-10 md:grid-cols-2">
           <article data-karte className={`${KARTE} flex flex-col justify-between gap-10 bg-tiefes-wasser p-7 text-papier md:p-9`}>
             <Kopf r={mdz} farbe="text-honig" />
@@ -39,7 +40,7 @@ export function Referenzen() {
           </article>
         </div>
         <p className="mt-6">
-          <WeiterLink href="/referenzen">{HOME.referenzen.link}</WeiterLink>
+          <WeiterLink href="/referenzen">{link}</WeiterLink>
         </p>
       </div>
     </section>

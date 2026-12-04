@@ -20,14 +20,21 @@ describe("NewsletterForm", () => {
     expect(hp).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("renders the amber card heading in the full variant", () => {
+  it("renders the card heading in the full variant", () => {
     render(<NewsletterForm />);
     expect(screen.getByRole("heading", { name: /Trag dich ein/i })).toBeInTheDocument();
   });
 
-  it("renders the full variant on an amber card", () => {
-    const { container } = render(<NewsletterForm />);
-    expect(container.querySelector(".rounded-2xl")).toHaveClass("bg-amber");
+  it("shares no id with the footer form on the same page", () => {
+    const { container } = render(
+      <>
+        <NewsletterForm />
+        <NewsletterForm compact />
+      </>,
+    );
+    const ids = [...container.querySelectorAll("[id]")].map((e) => e.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("renders a compact variant without the card heading", () => {

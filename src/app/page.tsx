@@ -15,6 +15,7 @@ import { SoStarten } from "@/components/home/SoStarten";
 import { Fragen } from "@/components/home/Fragen";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { JsonLd } from "@/components/JsonLd";
+import { HOME } from "@/lib/home";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { professionalServiceLd, breadcrumbLd } from "@/lib/jsonld";
@@ -36,7 +37,7 @@ export default function Home() {
       <Harmonie />
       <Abteilungen />
       <Beispiel />
-      <Referenzen />
+      <Referenzen {...HOME.referenzen} />
       <Ich />
       <SoStarten />
       <Fragen />

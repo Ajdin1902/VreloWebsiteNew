@@ -24,7 +24,7 @@ describe("Regensburg page copy", () => {
     for (const s of strings) expect(findCopyIssues(s), s).toEqual([]);
   });
 
-  it("fits Google's title and the compact hero line", () => {
+  it("fits Google's title and keeps the first line short", () => {
     expect(`${REGENSBURG.meta.title} - Vrelo`.length).toBeLessThanOrEqual(60);
     expect(REGENSBURG.hero.line.length).toBeLessThanOrEqual(90);
   });
@@ -40,17 +40,11 @@ describe("Regensburg page copy", () => {
     expect(strings.join(" ")).not.toMatch(/€|Euro/);
   });
 
-  it("never names MDZ and keeps the family tie on the references line (UWG §5)", () => {
-    expect(strings.join(" ")).not.toMatch(/MDZ/);
-    expect(REGENSBURG.bloecke.some((b) => b.text.includes("Betrieb meines Vaters"))).toBe(true);
+  it("keeps the family tie on the references line (UWG §5)", () => {
+    expect(REGENSBURG.referenzen.text).toContain("Betrieb meines Vaters");
   });
 
-  it("links what I build and the references", () => {
-    const hrefs = REGENSBURG.bloecke.flatMap((b) => (b.links ?? []).map((l) => l.href));
-    expect(hrefs).toEqual([
-      "/leistungen/ki-agenten",
-      "/leistungen/prozessautomatisierung",
-      "/referenzen",
-    ]);
+  it("links what I build", () => {
+    expect(REGENSBURG.bauen.links.map((l) => l.href)).toEqual(["/leistungen/ki-agenten", "/leistungen/prozessautomatisierung"]);
   });
 });

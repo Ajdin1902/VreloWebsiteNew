@@ -4,10 +4,9 @@ import { render, screen } from "@testing-library/react";
 import { ConfirmResult } from "./ConfirmResult";
 
 describe("ConfirmResult", () => {
-  it("shows a success message and the ripple water banner for ok", () => {
+  it("shows the result as the page headline", () => {
     render(<ConfirmResult status="ok" />);
-    expect(screen.getByText(/Bestätigt/i)).toBeInTheDocument();
-    expect(screen.getByAltText(/Wasserlauf/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Bestätigt/i })).toBeInTheDocument();
   });
   it("hints how to keep future issues out of spam", () => {
     render(<ConfirmResult status="ok" />);

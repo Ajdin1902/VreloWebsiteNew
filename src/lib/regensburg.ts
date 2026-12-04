@@ -1,17 +1,11 @@
 // src/lib/regensburg.ts
-// Copy for the local page /automatisierung-regensburg (SEO pass 2026-11-12, Ajdin
-// approved; stop-slop applied). One honest page, never a template doorway (Knowledge/todos.md).
-// Visits are promised for Regensburg only (Ajdin 2026-11-12). MDZ appears only as
-// „der Betrieb meines Vaters“ (UWG §5, same as /referenzen).
+// Copy for the local page /automatisierung-regensburg (SEO pass 2026-11-12, homepage look
+// 2026-12-04, texts kept for Google). One honest page, never a template doorway.
+// Visits are promised for Regensburg only (Ajdin 2026-11-12). The text says
+// „der Betrieb meines Vaters“, the homepage's card below it names MDZ with the family tie (UWG §5).
 import { leistungen } from "@/lib/leistungenPages";
 
 export const REGENSBURG_PATH = "/automatisierung-regensburg";
-
-export type RegensburgBlock = {
-  heading: string;
-  text: string;
-  links?: { label: string; href: string }[];
-};
 
 export const REGENSBURG = {
   meta: {
@@ -22,27 +16,21 @@ export const REGENSBURG = {
   hero: {
     eyebrow: "Regensburg und Oberpfalz",
     title: "Automatisierung aus Regensburg.",
-    line: "Ich schaue mir deine Abläufe an und baue, was dich jeden Tag Zeit kostet.",
+    line: "Ich schaue mir deine Abläufe an und automatisiere, was dich jeden Tag Zeit kostet.",
   },
-  bloecke: [
-    {
-      heading: "Ein Ansprechpartner in deiner Nähe",
-      text: "Mein Büro liegt in der Dietrich-Bonhoeffer-Straße in Regensburg. Bist du in Regensburg, komme ich gern zu dir in den Betrieb. Das erste Gespräch dauert 30 Minuten und kostet nichts.",
-    },
-    {
-      heading: "Was ich baue",
-      text: "Zuerst prüfe ich, wo bei dir die Zeit hingeht. Dann automatisiere ich die Aufgabe, die dich am meisten kostet, zum Beispiel Rechnungen oder Angebote. Das System läuft auf deinem eigenen Server und gehört dir.",
-      links: leistungen.slice(0, 2).map(({ label, href }) => ({ label, href })),
-    },
-    {
-      heading: "Schon gebaut in Regensburg",
-      text: "Zwei Betriebe aus Regensburg arbeiten schon mit meinen Systemen. Einer davon ist der Betrieb meines Vaters.",
-      links: [{ label: "Zu den Referenzen", href: "/referenzen" }],
-    },
-  ] satisfies RegensburgBlock[],
-  cta: {
-    heading: "Wo verlierst du jeden Tag Zeit?",
-    lead: "Fang mit der kostenlosen Vorlage für deine Branche an. Danach reden wir 30 Minuten, in Regensburg gern auch bei dir vor Ort.",
+  naehe: {
+    heading: "Ein Ansprechpartner in deiner Nähe",
+    text: "Mein Büro liegt in der Dietrich-Bonhoeffer-Straße in Regensburg. Bist du in Regensburg, komme ich gern zu dir in den Betrieb. Das erste Gespräch dauert 30 Minuten und kostet nichts.",
+  },
+  bauen: {
+    heading: "Was ich baue",
+    text: "Zuerst prüfe ich, wo bei dir die Zeit hingeht. Dann automatisiere ich die Aufgabe, die dich am meisten kostet, zum Beispiel Rechnungen oder Angebote. Das System läuft auf deinem eigenen Server und gehört dir.",
+    links: leistungen.slice(0, 2).map(({ label, href }) => ({ label, href })),
+  },
+  referenzen: {
+    heading: "Schon gebaut in Regensburg",
+    text: "Zwei Betriebe aus Regensburg arbeiten schon mit meinen Systemen. Einer davon ist der Betrieb meines Vaters.",
+    link: "Zu den Referenzen",
   },
   footerLabel: "Automatisierung in Regensburg",
 };

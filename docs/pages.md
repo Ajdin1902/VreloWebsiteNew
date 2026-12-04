@@ -68,10 +68,14 @@ Redirect mechanics and un-parking → CLAUDE.md *Routes*. `/makler` + `/lead-che
   - vCard endpoint is a route handler in a folder **literally named `kontakt.vcf`** (dot-in-segment → serves at `/karte/kontakt.vcf`, `text/vcard`), photo embedded from generated `karte-photo.ts`.
   - ⚠️ Assets are **generated once and committed** by `npm run karte:assets` (`scripts/build-karte-assets.mjs`; `qrcode` devDep, `sharp` via next): portrait webp, base64 vCard-photo module, `public/karte-qr.{svg,png}` encoding the fixed prod URL `https://vrelo-ki.de/karte`. **No runtime QR/image lib ships** — rerun the script if the photo or URL changes.
 
+## /newsletter
+
+- Homepage look since 2026-12-04 (copy `src/lib/newsletterSeite.ts`): promise and form side by side, then one real issue as the sample (tip, „So nutze ich es“, meme of 2026-10-29). A test compares the sample with `content/newsletter/`, so it stays what was really sent. `NewsletterForm` is on this page twice (card + footer `compact`), each with its own ids. After sending, the card says what to do; `/newsletter/bestaetigt` shows the result as its headline (`ConfirmResult`).
+
 ## SEO + /automatisierung-regensburg
 
 - **Titles + structured data:** homepage default title „KI- und Prozessautomatisierung aus Regensburg - Vrelo“ (`src/app/layout.tsx`); Leistungen pages set `metaTitle` (→ /leistungen). Business JSON-LD carries Regensburg/Oberpfalz + phone + mail + logo. The sitemap sets `lastModified` only on articles. Makler articles point to the Makler Bauplan (`bauplan:` frontmatter).
-- **Local page `/automatisierung-regensburg`** (copy `src/lib/regensburg.ts`): in the footer + sitemap, no link in the homepage body (Ajdin's call); visits promised for Regensburg only; MDZ only as „Betrieb meines Vaters“. The footer has no Vorlagen line, since every page ends on the Vorlagen CTA. Plan `docs/superpowers/plans/2026-11-12-seo-pass.md`; owner steps (Search Console, Google profile, directories, backlinks) → [todos.md](../../Knowledge/todos.md).
+- **Local page `/automatisierung-regensburg`** (copy `src/lib/regensburg.ts`), homepage look since 2026-12-04, its texts kept because Google finds the page through them: Ajdin's standing portrait beside the H1, Erstgespräch button (`src=regensburg`), two cards, the homepage's two reference cards (`home/Referenzen` with its own heading), the shared `Abschluss` with the phone number. It stands in the footer + sitemap, no link in the homepage body (Ajdin's call); visits promised for Regensburg only; MDZ only with „Betrieb meines Vaters“ beside the name (tested). Plan `docs/superpowers/plans/2026-11-12-seo-pass.md`; owner steps (Search Console, Google profile, directories, backlinks) → [todos.md](../../Knowledge/todos.md).
 
 ## Ratgeber
 
