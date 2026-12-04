@@ -78,14 +78,12 @@ describe("subpage attribution", () => {
   });
 });
 
-// Ajdin 2026-11-11: every primary CTA leads to /vorlagen (Vorlage, Gespräch, Fahrplan, all free).
-describe("vorlagen front door", () => {
+describe("vorlagen link and src hand-over", () => {
   it("builds the Vorlagen href with the slug", () => {
     expect(vorlagenHref(CHECK_SRC.homeHero)).toBe("/vorlagen?src=home-hero");
   });
 
   it("carries the approved CTA copy", () => {
-    expect(VORLAGEN_CTA.label).toBe("Kostenlose Vorlagen ansehen");
     expect(VORLAGEN_CTA.short).toBe("Vorlagen");
   });
 

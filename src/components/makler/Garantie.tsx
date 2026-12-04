@@ -10,9 +10,8 @@ export function Garantie() {
   const g = makler.garantie;
   return (
     <Section tone="warm" className="relative isolate overflow-hidden">
-      {/* The page's "surface": the same sunlit water every subpage closes on
-          (ClosingCta), here under the risk reversal because /makler ends on the
-          petrol WaterSection instead. Cards are opaque papier; only the heading,
+      {/* The page's "surface": sunlit water under the risk reversal, because
+          /makler ends on the petrol WaterSection. Cards are opaque papier; only the heading,
           intro and close sit on the image — measured against its darkest patch. */}
       <SectionBackdrop src="/images/bg-oberflaeche.webp" tintRgb="244 228 193" tintOpacity={0.7} />
       <div className="mx-auto max-w-[44rem] text-center">

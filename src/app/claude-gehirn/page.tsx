@@ -1,7 +1,7 @@
 // src/app/claude-gehirn/page.tsx
 //
 // The Claude-Gehirn gift page (spec 2026-10-03 §7). Ungated, no CTA in the
-// body, no ClosingCta: the site header is the only chrome that sells.
+// body, no closing card: the site header is the only chrome that sells.
 // Layout by Ajdin (2026-10-04): title, requirements and a short prompt box in the
 // first screen (no image hero) with the vision band peeking in, the gains as cards
 // (2026-10-05), then three bands: setup + tutorial video · where the folder lives + how it is built · what to

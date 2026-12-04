@@ -45,9 +45,7 @@ export function kontaktHref(src: CheckSrc): string {
   return `/kontakt?src=${src}`;
 }
 
-// Front door of the pages not reworked yet (Ajdin 2026-11-11): the primary CTA leads to /vorlagen.
-// Vorlage, Gespräch and Fahrplan are all free; the Prozess-Check is one of the
-// free tools there (spec docs/superpowers/specs/2026-11-11-leistungen-vorlagen-garantie-design.md §3.3).
+// The /vorlagen button of the digital business card (/karte); every other page books the Erstgespräch.
 export function vorlagenHref(src: CheckSrc): string {
   return `/vorlagen?src=${src}`;
 }
@@ -65,7 +63,6 @@ export function withSrc(href: string, raw: string | null | undefined): string {
 }
 
 export const VORLAGEN_CTA = {
-  label: "Kostenlose Vorlagen ansehen",
   short: "Vorlagen",
 } as const;
 
