@@ -20,7 +20,9 @@ const datei = (p: string) => join(process.cwd(), "public", p);
 
 describe("homepage copy", () => {
   it("tells the story in Ajdin's order", () => {
-    expect(HOME.hero.titel).toBe("Mehr Arbeit als Leute? Hol dir acht Helfer dazu.");
+    expect(HOME.hero.titel).toBe("Mehr Arbeit als Leute? Den Bürokram erledigt ab jetzt ein digitaler Assistent.");
+    // HomeHero sets the answer on its own line: it splits the title at the one „? “.
+    expect(HOME.hero.titel.split("? ")).toHaveLength(2);
     expect([
       HOME.alltag.heading,
       HOME.mehrArbeit.heading,

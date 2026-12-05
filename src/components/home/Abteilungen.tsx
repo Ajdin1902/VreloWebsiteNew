@@ -8,7 +8,7 @@ import { WeiterLink } from "./WeiterLink";
 
 // The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
 export function Abteilungen() {
-  const { heading, wort, erklaerung, buchstaben, zeilen, link, ok } = HOME.abteilungen;
+  const { heading, wort, erklaerung, buchstaben, zeilen, wachsen, link, ok } = HOME.abteilungen;
   const [vor, nach] = heading.split(wort);
   return (
     <section className="bg-papier text-tiefes-wasser">
@@ -41,6 +41,7 @@ export function Abteilungen() {
             );
           })}
         </ul>
+        <p className="mt-8 text-balance text-center text-xl font-semibold leading-snug text-vrelo-petrol md:mt-10 md:text-2xl">{wachsen}</p>
         <p className="mt-6">
           <WeiterLink href={KI_AGENTEN_PATH}>{link}</WeiterLink>
         </p>

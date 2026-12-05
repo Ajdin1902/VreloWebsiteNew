@@ -44,6 +44,8 @@ export const HOME: {
     erklaerung: string;
     buchstaben: string;
     zeilen: Record<Assistent["id"], string>;
+    /** Under the cards: the eight are a team that grows, not a package to buy at once. */
+    wachsen: string;
     link: string;
     ok: { titel: string; text: string };
   };
@@ -57,7 +59,8 @@ export const HOME: {
   hero: {
     eyebrow: "Digitale KI-Assistenten für deinen Betrieb",
     zusage: "30 Minuten, kostenlos.",
-    titel: "Mehr Arbeit als Leute? Hol dir acht Helfer dazu.",
+    // Critique 2026-12-05: „acht Helfer“ read like a staffing agency; „digitaler Assistent“ says it is software.
+    titel: "Mehr Arbeit als Leute? Den Bürokram erledigt ab jetzt ein digitaler Assistent.",
     film: {
       mp4: "/video/kurze-frage.mp4",
       poster: "/video/kurze-frage.webp",
@@ -146,6 +149,7 @@ export const HOME: {
       marketing: "Aus Beiträgen werden Aufträge.",
       projektdoku: "Fotos landen am richtigen Auftrag.",
     },
+    wachsen: "Du fängst mit einem an. Die anderen kommen dazu, wenn du sie brauchst.",
     link: "Das übernehmen die acht im Detail",
     ok: {
       titel: "Nichts geht ohne dein OK raus.",

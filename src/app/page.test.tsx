@@ -95,6 +95,8 @@ describe("homepage", () => {
     // One card colour and one initial colour, so H-A-R-M-O-N-I-E reads as one word.
     expect(new Set(karten.map((k) => k.className)).size).toBe(1);
     expect(new Set(karten.map((k) => k.querySelector("h3 span")!.className)).size).toBe(1);
+    // Critique 2026-12-05: the eight are a team that grows; the line stands right under the cards.
+    expect(karten[0].parentElement!.nextElementSibling).toHaveTextContent(HOME.abteilungen.wachsen);
     expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten");
     expect(within(karte(HOME.abteilungen.ok.titel)).getByText(HOME.abteilungen.ok.text)).toBeInTheDocument();
   });
