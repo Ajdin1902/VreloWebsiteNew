@@ -97,6 +97,7 @@ describe("KI-Agenten: the eight assistants", () => {
     expect(KI_AGENTEN.ergebnisse.heading).toBe("Das ändert sich bei euch.");
     expect(KI_AGENTEN.assistenten.heading).toBe("Einer für jede Aufgabe.");
     expect(KI_AGENTEN.letztesWort.versprechen[1]).toContain("innerhalb der EU");
+    expect(KI_AGENTEN.letztesWort.versprechen[1]).toContain("Alles Sensible");
   });
 
   // Ajdin 2026-12-02: the OK promise always names what runs on its own (UWG §5).

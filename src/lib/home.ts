@@ -152,7 +152,8 @@ export const HOME: {
     link: "Das übernehmen die acht im Detail",
     ok: {
       titel: "Nichts geht ohne dein OK raus.",
-      text: "Deine Daten verarbeiten die Assistenten innerhalb der EU.",
+      // Ajdin 2026-12-05: only sensitive data is promised to stay in the EU (Bedrock EU); MDZ runs on Anthropic first-party. Same as the FAQ.
+      text: "Sensible Daten verarbeiten die Assistenten innerhalb der EU.",
     },
   },
   // The product itself, once: MDZ's assistant in Telegram (the clip of /referenzen).

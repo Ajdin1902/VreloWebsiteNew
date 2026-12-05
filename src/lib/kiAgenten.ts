@@ -193,7 +193,7 @@ export const KI_AGENTEN: {
     knoepfe: ["Jetzt senden", "Später senden", "Ändern"],
     versprechen: [
       "Nichts geht ohne dein OK raus. Du bestimmst auch, wann. Automatisch läuft nur, was du vorher freigegeben hast.",
-      "Deine Daten bleiben bei dir. Die Assistenten verarbeiten sie innerhalb der EU.",
+      "Deine Daten bleiben bei dir. Alles Sensible verarbeiten die Assistenten innerhalb der EU.",
       "Sie arbeiten direkt in deinen Programmen: E-Mail, Kalender, Kunden, Aufträge und Buchhaltung.",
     ],
     klein:

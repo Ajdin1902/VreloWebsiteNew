@@ -24,7 +24,7 @@ import { canonical } from "@/lib/site";
 // The title stays the layout's (the search words); the description says what the page now shows.
 export const metadata: Metadata = {
   description:
-    "KI-Assistenten und Prozessautomatisierung für Betriebe und Unternehmen aus Regensburg und der Oberpfalz. Acht digitale Assistenten übernehmen den täglichen Kleinkram. Du hast abends den Kopf frei.",
+    "KI-Assistenten und Prozessautomatisierung für Betriebe und Unternehmen aus Regensburg und der Oberpfalz. Digitale Assistenten übernehmen den täglichen Kleinkram. Du fängst mit einem an und hast abends den Kopf frei.",
   alternates: { canonical: canonical("") },
 };
 

@@ -115,7 +115,8 @@ describe("homepage", () => {
     render(<Home />);
     for (const s of HOME.start.schritte) expect(screen.getByRole("heading", { level: 3, name: s.titel })).toBeInTheDocument();
     const text = screen.getByText(HOME.start.garantie);
-    expect(text).toHaveClass("font-serif");
+    // Critique 2026-12-05: the same face as on /referenzen and /ueber-mich, no upright Fraunces.
+    expect(text).not.toHaveClass("font-serif");
     expect(within(text.closest<HTMLElement>("[data-karte]")!).getByText(GARANTIE.titel)).toBeInTheDocument();
   });
 

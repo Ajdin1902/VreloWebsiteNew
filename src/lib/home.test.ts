@@ -54,6 +54,8 @@ describe("homepage copy", () => {
   it("promises the OK and where the data is processed", () => {
     expect(HOME.abteilungen.ok.titel).toBe("Nichts geht ohne dein OK raus.");
     expect(HOME.abteilungen.ok.text).toContain("innerhalb der EU");
+    // Critique 2026-12-05: the EU promise covers sensitive data, as in the FAQ, never all data.
+    expect(HOME.abteilungen.ok.text).toMatch(/^Sensible/);
   });
 
   // Ajdin 2026-12-02: Alen's sentence stands alone here and is gone from his longer quote.
