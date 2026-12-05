@@ -60,7 +60,7 @@ export const HOME: {
     eyebrow: "Digitale KI-Assistenten für deinen Betrieb",
     zusage: "30 Minuten, kostenlos.",
     // Critique 2026-12-05: „acht Helfer“ read like a staffing agency; „digitaler Assistent“ says it is software.
-    titel: "Mehr Arbeit als Leute? Den Bürokram erledigt ab jetzt ein digitaler Assistent.",
+    titel: "Mehr Arbeit als Leute? Hol dir einen digitalen Assistenten dazu.",
     film: {
       mp4: "/video/kurze-frage.mp4",
       poster: "/video/kurze-frage.webp",
@@ -93,10 +93,9 @@ export const HOME: {
   alltag: {
     heading: "Der Tag geht für Kleinkram drauf.",
     lead: "Jeder braucht etwas von dir. Was liegen bleibt, nimmst du mit nach Hause.",
+    // Ajdin 2026-12-05: two cards, not four. The offer (like the film's first line) and the evening invoices.
     karten: [
-      { von: "Aus dem Team", meldung: "Kannst du das noch ins System eintragen?", satz: "Dieselben Daten zweimal eintippen.", feld: "gletscher" },
-      { von: "Neue E-Mail", meldung: "Wo ist das Angebot?", satz: "Kunden vertrösten, die auf ein Angebot warten.", feld: "sonnenlicht" },
-      { von: "Krankmeldung", meldung: "Bin heute krank.", satz: "Den Plan umwerfen, weil jemand krank ist.", feld: "gletscher" },
+      { von: "Neue E-Mail", meldung: "Wo ist das Angebot?", satz: "Kunden vertrösten, die auf ein Angebot warten.", feld: "gletscher" },
       { von: "Buchhaltung", meldung: "Drei Rechnungen sind noch nicht geschrieben.", satz: "Abends Rechnungen schreiben.", feld: "sonnenlicht" },
     ],
   },

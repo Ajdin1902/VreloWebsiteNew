@@ -20,7 +20,7 @@ const datei = (p: string) => join(process.cwd(), "public", p);
 
 describe("homepage copy", () => {
   it("tells the story in Ajdin's order", () => {
-    expect(HOME.hero.titel).toBe("Mehr Arbeit als Leute? Den Bürokram erledigt ab jetzt ein digitaler Assistent.");
+    expect(HOME.hero.titel).toBe("Mehr Arbeit als Leute? Hol dir einen digitalen Assistenten dazu.");
     // HomeHero sets the answer on its own line: it splits the title at the one „? “.
     expect(HOME.hero.titel.split("? ")).toHaveLength(2);
     expect([
@@ -117,9 +117,7 @@ describe("homepage copy", () => {
   // Critique 2026-12-02: each message belongs to the small task under it.
   it("pairs every phone message with its task", () => {
     expect(HOME.alltag.karten.map((k) => [k.meldung, k.satz])).toEqual([
-      ["Kannst du das noch ins System eintragen?", "Dieselben Daten zweimal eintippen."],
       ["Wo ist das Angebot?", "Kunden vertrösten, die auf ein Angebot warten."],
-      ["Bin heute krank.", "Den Plan umwerfen, weil jemand krank ist."],
       ["Drei Rechnungen sind noch nicht geschrieben.", "Abends Rechnungen schreiben."],
     ]);
   });

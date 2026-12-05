@@ -9,7 +9,7 @@ export function Alltag() {
       <div className="mx-auto max-w-6xl px-6 pb-4 pt-8 md:pt-16">
         <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{heading}</h2>
         <p className="mt-5 max-w-2xl text-balance text-xl font-semibold leading-snug text-vrelo-petrol md:text-2xl">{lead}</p>
-        <ul className="mt-6 grid gap-3 sm:gap-4 md:mt-10 min-[360px]:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-3 sm:gap-4 md:mt-10 min-[360px]:grid-cols-2">
           {karten.map((k) => (
             <li key={k.satz} className={`${KARTE} flex flex-col justify-between gap-5 p-3 sm:gap-10 sm:p-5 ${FELD[k.feld].bg} ${FELD[k.feld].text}`}>
               <div className="flex items-center gap-3 rounded-2xl bg-tiefes-wasser px-3 py-2.5 sm:px-4 sm:py-3 text-papier">
