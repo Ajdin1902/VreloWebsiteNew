@@ -100,13 +100,13 @@ describe("homepage copy", () => {
   // On a phone the film's burnt-in captions are about 10 px, so they repeat as text.
   it("repeats the film's captions as text, in order, inside the film", () => {
     const u = HOME.hero.film.untertitel;
-    expect(u[0]).toEqual([0, 3.29, "Chef, kurze Frage: Wo liegt das Angebot für Huber?"]);
+    expect(u[0]).toEqual([0, 3.14, "Chef, kurze Frage: Wo liegt das Angebot für Huber?"]);
     expect(u.at(-1)![2]).toBe("… Läuft.");
     u.forEach(([a, b], i) => {
       expect(a).toBeLessThan(b);
       if (i) expect(a).toBeGreaterThanOrEqual(u[i - 1][1]);
     });
-    expect(u.at(-1)![1]).toBeLessThanOrEqual(54.6);
+    expect(u.at(-1)![1]).toBeLessThanOrEqual(31.4);
   });
 
   // Ajdin 2026-12-02: Harmonie was not clear and came up twice. It is said once, at the eight, with what it means.
