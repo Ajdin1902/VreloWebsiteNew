@@ -136,10 +136,10 @@ describe("FilmPlayer", () => {
     const video = container.querySelector("video")!;
     const zeile = container.querySelector("[data-untertitel]")!;
     expect(zeile).toHaveTextContent(film.untertitel[0][2]);
-    Object.defineProperty(video, "currentTime", { value: 29, configurable: true });
+    Object.defineProperty(video, "currentTime", { value: 16, configurable: true });
     fireEvent.timeUpdate(video);
     expect(zeile).toHaveTextContent("Wo liegt das Angebot für Huber?");
-    Object.defineProperty(video, "currentTime", { value: 40, configurable: true });
+    Object.defineProperty(video, "currentTime", { value: 21, configurable: true });
     fireEvent.timeUpdate(video);
     expect(zeile).toHaveTextContent(/^$/);
   });
