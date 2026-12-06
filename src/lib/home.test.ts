@@ -112,7 +112,6 @@ describe("homepage copy", () => {
   // Ajdin 2026-12-02: Harmonie was not clear and came up twice. It is said once, at the eight, with what it means.
   it("says what Harmonie means once, where the eight are introduced", () => {
     expect(HOME.abteilungen.erklaerung).toBe("Dein Arbeitsalltag läuft. Dein Kopf ist frei.");
-    expect(HOME.abteilungen.buchstaben).toBe("Ihre Anfangsbuchstaben ergeben das Wort.");
     expect(strings(HOME.harmonie).join(" ")).not.toMatch(/harmonie/i);
   });
 

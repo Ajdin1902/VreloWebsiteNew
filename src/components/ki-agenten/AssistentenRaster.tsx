@@ -3,8 +3,8 @@ import type { KI_AGENTEN } from "@/lib/kiAgenten";
 import { FELD, KARTE, TITEL } from "./felder";
 
 // The eight, four per row from lg (two from sm, one on a phone), every card in
-// a row as tall as the tallest: robot on its field, the name with its
-// HARMONIE initial in colour, the job, three ticks (no self-description, Ajdin
+// a row as tall as the tallest: robot on its field, the department (no
+// names, Ajdin 2026-12-06), three ticks (no self-description, Ajdin
 // 2026-12-01). The owner's assistant stands out in honig.
 export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGENTEN)["assistenten"] }) {
   return (
@@ -31,11 +31,7 @@ export function AssistentenRaster({ assistenten }: { assistenten: (typeof KI_AGE
                   />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-                  <h3 className={`text-3xl sm:text-4xl ${TITEL}`}>
-                    <span className={f.initiale}>{a.name[0]}</span>
-                    {a.name.slice(1)}
-                  </h3>
-                  <p className="mt-1.5 text-lg font-bold">{a.job}</p>
+                  <h3 className={`text-2xl sm:text-4xl lg:text-2xl xl:text-3xl ${TITEL}`}>{a.job}</h3>
                   <ul data-haken className="mt-3 sm:mt-4">
                     {a.haken.map((h) => (
                       <li key={h} className={`flex gap-2 border-t py-2 text-sm font-semibold ${f.linie}`}>

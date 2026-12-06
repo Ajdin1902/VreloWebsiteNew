@@ -6,9 +6,9 @@ import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
 import { WeiterLink } from "./WeiterLink";
 
-// The eight in one glance: robot, name, department, one line. The ticks stay on /leistungen/ki-agenten.
+// The eight in one glance: robot, department, one line. No names on the homepage (Ajdin 2026-12-06). The ticks stay on /leistungen/ki-agenten.
 export function Abteilungen() {
-  const { heading, wort, erklaerung, buchstaben, zeilen, wachsen, link, ok } = HOME.abteilungen;
+  const { heading, wort, erklaerung, zeilen, wachsen, link, ok } = HOME.abteilungen;
   const [vor, nach] = heading.split(wort);
   return (
     <section className="bg-papier text-tiefes-wasser">
@@ -20,21 +20,16 @@ export function Abteilungen() {
           {nach}
         </h2>
         <p className="mt-6 text-balance text-center text-xl font-semibold leading-snug text-vrelo-petrol md:text-3xl">{erklaerung}</p>
-        <p className="mt-3 text-balance text-center">{buchstaben}</p>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:mt-10 lg:grid-cols-4">
           {KI_AGENTEN.assistenten.liste.map((a) => {
             return (
-              // One card colour and one initial colour (not the PDF's per-assistant fields): the initials read as one word.
+              // One card colour (not the PDF's per-assistant fields): the eight read as one team.
               <li key={a.id} data-assistent={a.id} className={`${KARTE} flex flex-col bg-tiefes-wasser text-papier`}>
                 <div className={`relative h-36 sm:h-44 ${FELD[a.bildFeld].bg}`}>
-                  <Image src={a.bild} alt={a.alt} fill sizes="(min-width: 1024px) 270px, 50vw" className="object-contain object-bottom px-3 pt-4" />
+                  <Image src={a.bild} alt="" fill sizes="(min-width: 1024px) 270px, 50vw" className="object-contain object-bottom px-3 pt-4" />
                 </div>
                 <div className="p-4 sm:p-5">
-                  <h3 className={`text-2xl sm:text-3xl ${TITEL}`}>
-                    <span className="text-honig">{a.name[0]}</span>
-                    {a.name.slice(1)}
-                  </h3>
-                  <p className="mt-1 text-sm font-bold sm:text-base">{a.job}</p>
+                  <h3 className={`text-xl sm:text-3xl lg:text-2xl xl:text-3xl ${TITEL}`}>{a.job}</h3>
                   <p className="mt-2 text-pretty text-sm">{zeilen[a.id]}</p>
                 </div>
               </li>

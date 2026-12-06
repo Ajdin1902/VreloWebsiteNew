@@ -3,8 +3,8 @@
 // The KI-Agenten page: the eight digital assistants in the look of the team
 // PDF, ending on the Erstgespräch. Copy and order from
 // docs/superpowers/specs/2026-12-01-ki-agenten-acht-assistenten-design.md.
-// Since 2026-12-02 with their names (Ajdin), in the order that spells HARMONIE.
-// Rules: never the replaced names (tested); no price, no client, no numbers;
+// No names on the site, only departments (Ajdin 2026-12-06; the PDFs keep them).
+// Rules: never a cast name (tested); no price, no client, no numbers;
 // the assistant for the owner stands out, never „included“.
 // `title` also names the page in the Leistungen menu (leistungenPages.ts).
 import { CHECK_SRC, type CheckSrc } from "@/lib/prozessCheckCta";
@@ -15,8 +15,7 @@ export type Feld = "tiefes-wasser" | "vrelo-petrol" | "gletscher" | "sonnenlicht
 
 export type Assistent = {
   id: "marketing" | "vertrieb" | "buchhaltung" | "buero" | "projektdoku" | "kundenservice" | "personal" | "inhaber";
-  /** Current cast names (Ajdin 2026-12-02); their initials spell HARMONIE in this order. */
-  name: string;
+  /** The card title; soft hyphens (­) let the long ones break on narrow phones. */
   job: string;
   haken: [string, string, string];
   bild: string;
@@ -103,82 +102,74 @@ export const KI_AGENTEN: {
     liste: [
       {
         id: "vertrieb",
-        name: "Hilario",
         job: "Vertrieb",
         haken: ["Antwort in Minuten", "Termine von selbst gebucht", "Kein Angebot vergessen"],
         bild: `${BILD}/vertrieb.webp`,
-        alt: "Hilario, digitaler Assistent für den Vertrieb",
+        alt: "Digitaler Assistent für den Vertrieb",
         feld: "tiefes-wasser",
         bildFeld: "sonnenlicht",
       },
       {
         id: "personal",
-        name: "Amabel",
         job: "Personal",
         haken: ["Bewerbungen sofort bestätigt", "Unterlagen vor dem ersten Tag", "Fristen und Nachweise im Blick"],
         bild: `${BILD}/personal.webp`,
-        alt: "Amabel, digitale Assistentin für das Personal",
+        alt: "Digitaler Assistent für das Personal",
         feld: "gletscher",
         bildFeld: "gletscher",
       },
       {
         id: "buero",
-        name: "Rada",
         job: "Büro",
         haken: ["Postfach sortiert und verteilt", "Neuer Plan am Krankheitstag", "Auftrag direkt aufs Handy"],
         bild: `${BILD}/buero.webp`,
-        alt: "Rada, digitale Assistentin für das Büro",
+        alt: "Digitaler Assistent für das Büro",
         feld: "vrelo-petrol",
         bildFeld: "sonnenlicht",
       },
       {
         id: "kundenservice",
-        name: "Mirna",
-        job: "Kundenservice",
+        job: "Kunden\u00ADservice",
         haken: ["Willkommen nach der Unterschrift", "Am Vortag: wer kommt wann", "Bewertung und Wartung im Blick"],
         bild: `${BILD}/kundenservice.webp`,
-        alt: "Mirna, digitale Assistentin für den Kundenservice",
+        alt: "Digitaler Assistent für den Kundenservice",
         feld: "sonnenlicht",
         bildFeld: "gletscher",
       },
       {
         id: "inhaber",
-        name: "Odmor",
         job: "Für dich",
         haken: ["Morgens Überblick, abends Abschluss", "Alle Freigaben an einem Ort", "Fragen per Sprachnachricht"],
         bild: `${BILD}/inhaber.webp`,
-        alt: "Odmor, dein digitaler Assistent",
+        alt: "Dein digitaler Assistent",
         feld: "honig",
         bildFeld: "gletscher",
         oberste: true,
       },
       {
         id: "buchhaltung",
-        name: "Nehira",
-        job: "Buchhaltung",
+        job: "Buch\u00ADhaltung",
         haken: ["Kein Abtippen mehr", "Zahlungen im Blick", "Belege komplett für den Steuerberater"],
         bild: `${BILD}/buchhaltung.webp`,
-        alt: "Nehira, digitale Assistentin für die Buchhaltung",
+        alt: "Digitaler Assistent für die Buchhaltung",
         feld: "vrelo-petrol",
         bildFeld: "sonnenlicht",
       },
       {
         id: "marketing",
-        name: "Iskra",
-        job: "Marketing",
+        job: "Marke\u00ADting",
         haken: ["Beiträge aus fertigen Aufträgen", "Anzeigen jeden Tag geprüft", "Online erst nach deinem Ja"],
         bild: `${BILD}/marketing.webp`,
-        alt: "Iskra, digitale Assistentin für das Marketing",
+        alt: "Digitaler Assistent für das Marketing",
         feld: "gletscher",
         bildFeld: "gletscher",
       },
       {
         id: "projektdoku",
-        name: "Edib",
-        job: "Projektdoku",
+        job: "Projekt\u00ADdoku",
         haken: ["Berichte und Fotos per Chat", "Alles am richtigen Auftrag", "Keine Zusatzarbeit geht verloren"],
         bild: `${BILD}/projektdoku.webp`,
-        alt: "Edib, digitaler Assistent für die Projektdoku",
+        alt: "Digitaler Assistent für die Projektdoku",
         feld: "tiefes-wasser",
         bildFeld: "sonnenlicht",
       },
@@ -186,7 +177,7 @@ export const KI_AGENTEN: {
   },
   letztesWort: {
     heading: "Du hast das letzte Wort.",
-    von: "Odmor · 6:12",
+    von: "Dein Assistent · 6:12",
     nachricht:
       "Kevin ist krank. Vorschlag: Luka übernimmt die Wärmepumpe bei Maier, die Wartung bei Huber rückt auf Donnerstag.",
     dabei: "Mit dabei: neuer Tagesplan, Nachricht an Huber, Nachricht an Familie Maier.",
@@ -203,6 +194,6 @@ export const KI_AGENTEN: {
     heading: "Fang mit einem an.",
     lead: "Wir starten dort, wo dich die Arbeit am meisten Zeit kostet.",
     reihe: `${BILD}/reihe.webp`,
-    reiheAlt: "Die acht digitalen Assistenten nebeneinander, ihre Anfangsbuchstaben ergeben HARMONIE",
+    reiheAlt: "Die acht digitalen Assistenten nebeneinander",
   },
 };

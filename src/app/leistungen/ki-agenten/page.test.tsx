@@ -12,7 +12,7 @@ import { referenzen } from "@/lib/referenzen";
 import { canonical } from "@/lib/site";
 
 // Ajdin 2026-12-01: the eight assistants in the team-PDF look, closing on the Erstgespräch.
-const NAMEN = /\b(Henri|Hugo|Alma|Mila|Odin|Nora)\b/;
+const NAMEN = /\b(Henri|Hugo|Alma|Mila|Odin|Nora|Hilario|Amabel|Rada|Mirna|Odmor|Nehira|Iskra|Edib)\b/;
 
 describe("/leistungen/ki-agenten", () => {
   it("sets title, description and canonical", () => {
@@ -56,7 +56,7 @@ describe("/leistungen/ki-agenten", () => {
     expect(container.querySelectorAll("a[href='/kontakt?src=agenten']")).toHaveLength(2);
   });
 
-  it("shows none of the replaced names, also in pictures", () => {
+  it("shows no cast name, also in pictures", () => {
     const { container } = render(<KiAgentenPage />);
     const bilder = [...container.querySelectorAll("img")].flatMap((i) => [i.getAttribute("src") ?? "", i.getAttribute("alt") ?? ""]);
     for (const t of [container.textContent ?? "", ...bilder]) expect(t).not.toMatch(NAMEN);

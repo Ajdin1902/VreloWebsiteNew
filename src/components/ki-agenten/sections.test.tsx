@@ -35,18 +35,17 @@ describe("KI-Agenten sections", () => {
     for (const k of KI_AGENTEN.ergebnisse.karten) expect(screen.getByAltText(k.alt)).toBeInTheDocument();
   });
 
-  it("raster: the eight in order, name, job and three ticks each, the owner's apart", () => {
+  it("raster: the eight in order, department and three ticks each, the owner's apart", () => {
     const { container } = render(<AssistentenRaster assistenten={KI_AGENTEN.assistenten} />);
     const karten = [...container.querySelectorAll<HTMLElement>("[data-assistent]")];
     expect(karten.map((k) => k.dataset.assistent)).toEqual(KI_AGENTEN.assistenten.liste.map((a) => a.id));
     karten.forEach((k, i) => {
       const a = KI_AGENTEN.assistenten.liste[i];
-      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.name);
-      expect(within(k).getByText(a.job)).toBeInTheDocument();
+      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.job);
       expect(k.querySelectorAll("[data-haken] li")).toHaveLength(3);
       // Ajdin 2026-12-01: no self-description sentence on the cards, only the ticks.
       expect(k.textContent).not.toContain("„");
-      // Ajdin 2026-12-02: only the name and the job, no „Digitaler Assistent“ line.
+      // Ajdin 2026-12-02: only the department, no „Digitaler Assistent“ line.
       expect(k.textContent).not.toMatch(/Assistent/i);
     });
     expect([...container.querySelectorAll("[data-oberste]")].map((k) => k.getAttribute("data-assistent"))).toEqual(["inhaber"]);

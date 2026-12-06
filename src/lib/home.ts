@@ -42,7 +42,6 @@ export const HOME: {
     wort: string;
     /** What Harmonie means, said once, right under the heading. */
     erklaerung: string;
-    buchstaben: string;
     zeilen: Record<Assistent["id"], string>;
     /** Under the cards: the eight are a team that grows, not a package to buy at once. */
     wachsen: string;
@@ -137,7 +136,6 @@ export const HOME: {
     heading: "Zusammen bringen sie dir HARMONIE.",
     wort: "HARMONIE.",
     erklaerung: "Dein Arbeitsalltag läuft. Dein Kopf ist frei.",
-    buchstaben: "Ihre Anfangsbuchstaben ergeben das Wort.",
     zeilen: {
       vertrieb: "Kein Angebot bleibt liegen.",
       personal: "Vor dem ersten Tag ist alles bereit.",

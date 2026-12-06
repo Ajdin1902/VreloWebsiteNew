@@ -78,23 +78,23 @@ describe("homepage", () => {
     expect(within(karte(zahl)).getByRole("link")).toHaveAttribute("href", quelle.href);
   });
 
-  it("introduces the eight with name, department and one line, then the OK promise", () => {
+  it("introduces the eight by department and one line, without names, then the OK promise", () => {
     const { container } = render(<Home />);
     const karten = [...container.querySelectorAll<HTMLElement>("[data-assistent]")];
     expect(karten.map((k) => k.dataset.assistent)).toEqual(KI_AGENTEN.assistenten.liste.map((a) => a.id));
     karten.forEach((k, i) => {
       const a = KI_AGENTEN.assistenten.liste[i];
-      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.name);
-      expect(within(k).getByText(a.job)).toBeInTheDocument();
+      expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(a.job);
+      // Ajdin 2026-12-06: departments only; the data holds no names (kiAgenten.test.ts).
+      expect(k.querySelector("img")).toHaveAttribute("alt", "");
       expect(within(k).getByText(HOME.abteilungen.zeilen[a.id])).toBeInTheDocument();
     });
     const h = screen.getByRole("heading", { level: 2, name: HOME.abteilungen.heading });
     expect(h.querySelector(".bg-amber")).toHaveTextContent(/^HARMONIE.$/);
     expect(h.nextElementSibling).toHaveTextContent(HOME.abteilungen.erklaerung);
-    expect(h.nextElementSibling!.nextElementSibling).toHaveTextContent(HOME.abteilungen.buchstaben);
-    // One card colour and one initial colour, so H-A-R-M-O-N-I-E reads as one word.
+    expect(h.nextElementSibling!.nextElementSibling).toBe(karten[0].parentElement);
+    // One card colour, so the eight read as one team.
     expect(new Set(karten.map((k) => k.className)).size).toBe(1);
-    expect(new Set(karten.map((k) => k.querySelector("h3 span")!.className)).size).toBe(1);
     // Critique 2026-12-05: the eight are a team that grows; the line stands right under the cards.
     expect(karten[0].parentElement!.nextElementSibling).toHaveTextContent(HOME.abteilungen.wachsen);
     expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten");
