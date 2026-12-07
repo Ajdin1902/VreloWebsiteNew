@@ -2,7 +2,7 @@
 subject: "Chef, kurze Frage …"
 previewText: "Wie lange Inhaber arbeiten, eine Strichliste für diese Woche und ein Film, zu dem ich deine Meinung hören will."
 date: "2026-12-07"
-draft: true
+draft: false
 ---
 Hi,
 
