@@ -27,11 +27,13 @@ Am Freitag schaust du drauf. Jede Frage, die dreimal kam, hat eine feste Antwort
 Dann rechnest du wie in der letzten Ausgabe: wie oft am Tag, mal Minuten, mal 220 Arbeitstage. Dazu kommt, was keine Rechnung zeigt. Nach jeder Unterbrechung brauchst du eine Weile, bis du wieder drin bist.
 
 ## So nutze ich es
-Genau mit diesen Fragen fängt mein neuer Film „Kurze Frage“ an. Ein Chef wird den ganzen Tag unterbrochen, im Büro und abends zu Hause. Gemacht habe ich ihn mit KI: die Bilder mit Kling, die Stimmen mit ElevenLabs.
+Ich wollte ein Video, das zeigt, was im Arbeitsalltag nervt und wie ein digitaler Assistent dir das abnimmt. Zuerst habe ich die passenden Werkzeuge gesucht: Kling für die Bilder, ElevenLabs für die Stimmen. Dann habe ich den Film gebaut und die Lippenbewegungen an die Stimmen angepasst.
 
-Vorher habe ich 264 kurze Videos ausgewertet. Bürohumor kommt gut an, das war schnell klar. Keins davon erklärt aber einem Inhaber, der mit KI nichts am Hut hat, was ein digitaler Assistent für ihn tun kann. Diese Lücke wollte ich füllen.
+Das Ergebnis war viel zu lang und langweilig. Rund 200 Credits für nichts.
 
-Geändert habe ich vor allem den letzten Satz. Zuerst sagte der Chef: „Ich wollte nur fragen, wie es läuft.“ Jetzt sagt er: „Kurze Frage … wie läuft’s?“ Am Ende stellt er selbst die Frage, die ihn den ganzen Tag genervt hat.
+Zweiter Versuch: eine halbe Minute, Stimmen und ein Running Gag. Herausgekommen ist „Kurze Frage“. Ein Chef wird den ganzen Tag unterbrochen, im Büro und abends zu Hause. Am Ende stellt er selbst die Frage, die ihn den ganzen Tag genervt hat.
+
+Für ein erstes offizielles Video kann es sich sehen lassen. Die nächsten werden besser. Mach dich auf eine neue Serie aus dem Büro gefasst.
 
 ## Meme der Woche
 ![Ein müder Chef sitzt am Schreibtisch und hält einen Block hoch: Kurze Fragen heute, darunter viele Striche. Aus der Tür, vom Telefon und vom Handy kommt je eine Sprechblase: Chef, kurze Frage. Darunter steht: Davon kurz: 0.](/images/newsletter/2026-12-07-meme.png)
