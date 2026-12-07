@@ -33,7 +33,7 @@ Das Ergebnis war viel zu lang und langweilig. Rund 200 Credits für nichts.
 
 Zweiter Versuch: eine halbe Minute, Stimmen und ein Running Gag. Herausgekommen ist „Kurze Frage“. Ein Chef wird den ganzen Tag unterbrochen, im Büro und abends zu Hause. Am Ende stellt er selbst die Frage, die ihn den ganzen Tag genervt hat.
 
-Für ein erstes offizielles Video kann es sich sehen lassen. Die nächsten werden besser. Mach dich auf eine neue Serie aus dem Büro gefasst.
+Für ein erstes offizielles Video passt es schon. Die nächsten werden besser. Mach dich auf eine neue Serie aus dem Büro gefasst.
 
 ## Meme der Woche
 ![Ein müder Chef sitzt am Schreibtisch und hält einen Block hoch: Kurze Fragen heute, darunter viele Striche. Aus der Tür, vom Telefon und vom Handy kommt je eine Sprechblase: Chef, kurze Frage. Darunter steht: Davon kurz: 0.](/images/newsletter/2026-12-07-meme.png)
