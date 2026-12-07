@@ -17,7 +17,6 @@ export const HOME: {
       mp4: string;
       poster: string;
       beschreibung: string;
-      ton: string;
       kennzeichnung: string;
       /** [from, to, text] in seconds: the film's burnt-in captions, shown as text on phones. */
       untertitel: [number, number, string][];
@@ -65,7 +64,6 @@ export const HOME: {
       poster: "/video/kurze-frage.webp",
       beschreibung:
         "Film, eine halbe Minute: Ein Chef wird ständig unterbrochen, im Büro und abends zu Hause, immer mit „kurze Frage“. Dann hilft ein digitaler Assistent mit. Es wird so ruhig, dass der Chef selbst anruft und fragt, wie es läuft.",
-      ton: "Mit Ton ansehen",
       kennzeichnung: "KI-generiertes Video",
       // From schnitt/film-30s.de_DE.srt (HQ, film-kurze-frage, 31.4 s); the web cut keeps its timeline.
       untertitel: [
