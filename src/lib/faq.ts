@@ -35,7 +35,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Was kostet eine Automatisierung?",
         answer: [
-          "1.500 bis 25.000 Euro netto, je nach Umfang",
+          "Das hängt von deiner Aufgabe ab. Eine Zahl nenne ich dir erst, wenn ich sie kenne",
           "Erstgespräch und Fahrplan sind kostenlos",
           "Danach bekommst du ein Angebot mit festem Preis",
         ],

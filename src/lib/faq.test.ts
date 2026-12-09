@@ -47,6 +47,13 @@ describe("faq data", () => {
     );
   });
 
+  // No Vrelo price on the public site (root CLAUDE.md hard rule); the price comes in the Angebot.
+  it("names no price in the cost answer", () => {
+    const a = entry("Was kostet eine Automatisierung?")!.answer.join(" ");
+    expect(a).not.toMatch(/\d[\d.]* ?(Euro|€)/);
+    expect(a).toContain("Angebot mit festem Preis");
+  });
+
   // Every button books the Erstgespräch since 2026-12-02, so the first step is the talk, not the Vorlagen.
   it("starts with the talk, then the free Fahrplan, then his decision", () => {
     const a = entry("Wie fange ich an?")!.answer;
