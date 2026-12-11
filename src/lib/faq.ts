@@ -36,6 +36,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Was kostet eine Automatisierung?",
         answer: [
           "Das hängt von deiner Aufgabe ab. Eine Zahl nenne ich dir erst, wenn ich sie kenne",
+          "Der Preis liegt unter dem, was dich die Aufgabe heute in einem Jahr kostet",
           "Erstgespräch und Fahrplan sind kostenlos",
           "Danach bekommst du ein Angebot mit festem Preis",
         ],
