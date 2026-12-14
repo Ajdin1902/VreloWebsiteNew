@@ -41,7 +41,7 @@ export default function Home() {
       <Ich />
       <SoStarten />
       <Fragen />
-      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.homeClose} />
+      <Abschluss abschluss={{ ...KI_AGENTEN.abschluss, ...HOME.abschluss }} src={CHECK_SRC.homeClose} fahrplan />
       <JsonLd data={professionalServiceLd()} />
       <JsonLd data={breadcrumbLd([{ name: "Start", path: "/" }])} />
     </>

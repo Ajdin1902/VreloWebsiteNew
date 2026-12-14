@@ -34,18 +34,21 @@ describe("homepage", () => {
       HOME.ich.heading,
       HOME.start.heading,
       HOME.fragen.heading,
-      "Fang mit einem an.",
+      HOME.abschluss.heading,
     ]);
     expect(container.querySelectorAll("video")).toHaveLength(1);
   });
 
-  it("books the Erstgespräch in the hero, after the eight and at the close, nothing else", () => {
+  it("books the Erstgespräch in the hero and after the eight, and closes on the free Fahrplan", () => {
     const { container } = render(<Home />);
     expect(screen.getAllByRole("link", { name: "Erstgespräch buchen" }).map((a) => a.getAttribute("href"))).toEqual([
       "/kontakt?src=home-hero",
       "/kontakt?src=home-weg",
-      "/kontakt?src=home-close",
     ]);
+    const fahrplan = screen.getByRole("link", { name: "Kostenlosen Vorab-Fahrplan holen" });
+    expect(fahrplan).toHaveAttribute("href", "/prozess-check?src=home-close");
+    expect(fahrplan).toHaveClass("bg-amber", "min-h-11");
+    expect(screen.getByText("7 kurze Schritte. 1 detaillierter Vorab-Fahrplan ein paar Minuten später für dich. Kostenlos.")).toBeInTheDocument();
     expect(container.querySelector('a[href^="/vorlagen"]')).toBeNull();
     // One colour means „click“: every call button is amber, as in the header.
     for (const a of screen.getAllByRole("link", { name: "Erstgespräch buchen" })) expect(a).toHaveClass("bg-amber", "min-h-11");
@@ -55,6 +58,7 @@ describe("homepage", () => {
     params.value = new URLSearchParams("src=linkedin");
     render(<Home />);
     expect(screen.getByRole("link", { name: HOME.abteilungen.link })).toHaveAttribute("href", "/leistungen/ki-agenten?src=linkedin");
+    expect(screen.getByRole("link", { name: "Kostenlosen Vorab-Fahrplan holen" })).toHaveAttribute("href", "/prozess-check?src=linkedin");
     expect(screen.getByRole("link", { name: HOME.referenzen.link })).toHaveAttribute("href", "/referenzen?src=linkedin");
   });
 

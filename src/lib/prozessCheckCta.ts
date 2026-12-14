@@ -74,6 +74,8 @@ export const CHECK_CTA = {
   directLabel: "Erstgespräch buchen",
   // The header button on a phone, beside the burger.
   directShort: "Erstgespräch",
+  // The homepage close leads to the Prozess-Check (Ajdin 2026-12-14).
+  fahrplanLabel: "Kostenlosen Vorab-Fahrplan holen",
 } as const;
 
 // The length is promised on /vorlagen, the Bauplan pages and the check itself, spelled from SCHRITTE there,

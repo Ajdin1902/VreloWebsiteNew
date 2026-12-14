@@ -4,10 +4,12 @@
 // docs/superpowers/specs/2026-12-02-homepage-harmonie-design.md.
 // Rules (tested): the eight help the people who are there, never instead of
 // them; no price, but the running costs are named.
-// The close comes from KI_AGENTEN.abschluss, the guarantee's title from GARANTIE.
+// The close's picture comes from KI_AGENTEN.abschluss, the guarantee's title from GARANTIE.
 import type { Assistent, Feld } from "@/lib/kiAgenten";
+import { SCHRITTE } from "@/lib/prozessCheck";
 
 export const HOME: {
+  abschluss: { heading: string; lead: string };
   hero: {
     eyebrow: string;
     titel: string;
@@ -191,5 +193,10 @@ export const HOME: {
       "Was passiert mit meinen Daten?",
       "Wie lange dauert die Umsetzung?",
     ],
+  },
+  // Ajdin's wording (2026-12-14); the number follows the questionnaire's screens.
+  abschluss: {
+    heading: "Fang so kostenlos an.",
+    lead: `${SCHRITTE} kurze Schritte. 1 detaillierter Vorab-Fahrplan ein paar Minuten später für dich. Kostenlos.`,
   },
 };
