@@ -24,7 +24,7 @@ describe("GARANTIE", () => {
   });
 
   it("spells out all four conditions in the FAQ answer", () => {
-    for (const s of ["testen", "Anzahlung zurück", "Prozess-Audit", "Zugänge", "Warte ich", "Feinschliff"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
+    for (const s of ["testen", "Anzahlung zurück", "Prozess-Audit", "Zugänge", "Warte ich", "bessere ich nach", "Zeit mit mir"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
   });
 
   it("passes the copy guards", () => {
