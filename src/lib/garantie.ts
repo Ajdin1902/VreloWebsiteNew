@@ -17,6 +17,6 @@ export const GARANTIE = {
     "Kannst du dann noch nicht testen, bekommst du deine Anzahlung zurück",
     "Die zwei Wochen beginnen, sobald ich alle Zugänge habe. Warte ich auf etwas von dir, ruht die Frist",
     "Gilt für jeden Bau nach dem kostenlosen Prozess-Audit, also nach Erstgespräch und Fahrplan",
-    "Am Ende prüfen wir jede Anforderung. Fehlt etwas, bessere ich nach, bis es passt. Plan dafür genug Zeit mit mir ein",
+    "Am Ende prüfen wir jede Anforderung. Fehlt etwas, bessere ich nach, bis es passt",
   ],
 } as const;
