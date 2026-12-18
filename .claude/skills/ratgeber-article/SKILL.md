@@ -35,7 +35,7 @@ Client copy is German; code/comments are English. The article must read like the
 
 6. **Show the draft, then write** `content/ratgeber/<slug>.mdx`.
 
-7. **Generate the cover yourself** via kie.ai (`nano-banana-pro`, memory `generate-covers-myself`) and run the checklist below; never hand the founder a prompt.
+7. **Generate the cover yourself** via kie.ai (`nano-banana-pro`, memory `kie-video-kling3`) and run the checklist below; never hand the founder a prompt.
 
 ## Frontmatter spec
 
