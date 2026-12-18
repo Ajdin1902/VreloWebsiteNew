@@ -14,17 +14,17 @@ function sourceFiles(dir: string, out: string[] = []): string[] {
 }
 
 describe("GARANTIE", () => {
-  it("holds the approved guarantee copy (Ajdin 2026-11-11)", () => {
+  it("holds the approved guarantee copy (Ajdin 2026-12-18)", () => {
     // The hero line left the site 2026-11-11 (Ajdin).
     expect(GARANTIE).not.toHaveProperty("hero");
     expect(GARANTIE.titel).toBe("Erste Ergebnisse in 2 Wochen. Sonst Geld zurück.");
     expect(GARANTIE.text).toBe(
-      "Im Angebot steht die Liste deiner Anforderungen. Der erste Punkt läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+      "Zwei Wochen nach dem Onboarding kannst du dein System testen. Wenn nicht, bekommst du deine Anzahlung zurück.",
     );
   });
 
   it("spells out all four conditions in the FAQ answer", () => {
-    for (const s of ["Prozess-Audit", "Zugänge", "Warte ich", "zurück", "Feinschliff"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
+    for (const s of ["testen", "Anzahlung zurück", "Prozess-Audit", "Zugänge", "Warte ich", "Feinschliff"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
   });
 
   it("passes the copy guards", () => {

@@ -27,7 +27,7 @@ export const FAQ_SEITE = {
   abschluss: { heading: "Noch eine Frage?", lead: "Ruf an oder such dir einen Termin aus. 30 Minuten, kostenlos." },
 };
 
-// Eleven questions, the price first (Ajdin 2026-12-02). The homepage shows four of them (HOME.fragen).
+// Twelve questions, the price first (Ajdin 2026-12-02, payment added 2026-12-18). The homepage shows four of them (HOME.fragen).
 export const faqGroups: FaqGroup[] = [
   {
     theme: "Was kostet das?",
@@ -48,6 +48,15 @@ export const faqGroups: FaqGroup[] = [
           "KI, wenn dein System sie nutzt: meist 5 bis 10 Euro im Monat",
           "Braucht eines deiner Programme dafür einen teureren Tarif, klären wir das vorher",
           ...wartungPreisPunkte(),
+        ],
+      },
+      // Ajdin 2026-12-18: always 50/50 with an Anzahlung, no other payment option.
+      {
+        question: "Wie wird bezahlt?",
+        answer: [
+          "Die Hälfte zahlst du als Anzahlung, wenn du den Auftrag gibst",
+          "Die andere Hälfte zahlst du nach der Abnahme",
+          "Kannst du zwei Wochen nach dem Onboarding noch nicht testen, bekommst du die Anzahlung zurück",
         ],
       },
       {
@@ -105,7 +114,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Macht die KI etwas ohne mich?",
         answer: [
           "Nichts geht ohne dein OK raus",
-          "Eine KI macht auch mal Fehler. Deshalb legt sie dir Angebote, Rechnungen und Antworten als Entwurf hin",
+          "Bei sensiblen Prozessen, wie Buchhaltung oder Kommunikation, wird dir ein Entwurf vorbereitet. Du bestätigst",
           "Automatisch läuft nur, was du vorher freigegeben hast",
         ],
       },

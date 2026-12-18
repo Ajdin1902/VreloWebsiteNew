@@ -19,7 +19,7 @@ describe("/faq", () => {
     const { container } = render(<FaqPage />);
     for (const g of faqGroups) expect(screen.getByRole("heading", { level: 2, name: g.theme })).toBeInTheDocument();
     const fragen = [...container.querySelectorAll("details")];
-    expect(fragen).toHaveLength(11);
+    expect(fragen).toHaveLength(12);
     expect(fragen.map((d) => d.open)).toEqual(fragen.map((_, i) => i === 0));
   });
 

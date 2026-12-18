@@ -180,9 +180,8 @@ export const HOME: {
       { titel: "Fahrplan", text: "Ein bis zwei Werktage später siehst du, was sich automatisieren lässt und was dir das bringt. Kostenlos. Er gehört dir, auch ohne mich." },
       { titel: "Dein erster Assistent", text: "Du bekommst ein Angebot mit festem Preis. Im Onboarding gibst du mir die Zugänge, dann baue ich ihn für deinen Betrieb. Du musst nichts lernen." },
     ],
-    // Ajdin's short form of GARANTIE.text (2026-12-02), same promise: the first result = the first point of the list.
-    garantie:
-      "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
+    // Same promise as GARANTIE.text (Ajdin 2026-12-18).
+    garantie: "Zwei Wochen nach dem Onboarding kannst du dein System testen. Wenn nicht, bekommst du deine Anzahlung zurück.",
   },
   // No price on the homepage and no link to it (Ajdin 2026-12-02); /leistungen links to the FAQ's price.
   fragen: {

@@ -8,10 +8,10 @@ const all = faqGroups.flatMap((g) => g.entries);
 const entry = (q: string) => all.find((e) => e.question === q);
 
 describe("faq data", () => {
-  // Ajdin 2026-12-02: eleven questions, the price first.
+  // Ajdin 2026-12-02: the price first; payment added 2026-12-18.
   it("asks what an owner asks, in his order", () => {
     expect(faqGroups.map((g) => [g.theme, ...g.entries.map((e) => e.question)])).toEqual([
-      ["Was kostet das?", "Was kostet eine Automatisierung?", "Fallen laufende Kosten an?", GARANTIE.faqFrage, "Gibt es eine Förderung?"],
+      ["Was kostet das?", "Was kostet eine Automatisierung?", "Fallen laufende Kosten an?", "Wie wird bezahlt?", GARANTIE.faqFrage, "Gibt es eine Förderung?"],
       ["Wie läuft das ab?", "Wie fange ich an?", "Wie lange dauert die Umsetzung?", "Muss ich meine bestehenden Tools wechseln?", "Müssen meine Mitarbeiter etwas Neues lernen?"],
       ["Kann ich mich darauf verlassen?", "Macht die KI etwas ohne mich?", "Was passiert mit meinen Daten?", "Was, wenn etwas nicht mehr funktioniert?"],
     ]);
@@ -63,10 +63,18 @@ describe("faq data", () => {
     expect(a[2]).toContain("entscheidest du");
   });
 
-  it("says that nothing leaves without his OK and that a KI makes mistakes", () => {
+  it("says that nothing leaves without his OK and that sensitive work comes as a draft", () => {
     const a = entry("Macht die KI etwas ohne mich?")!.answer.join(" ");
     expect(a).toContain("Nichts geht ohne dein OK raus");
-    expect(a).toContain("macht auch mal Fehler");
+    expect(a).toContain("Entwurf vorbereitet. Du bestätigst");
+    expect(a).not.toContain("Fehler");
+  });
+
+  // Ajdin 2026-12-18: 50/50 with an Anzahlung is the only way to pay.
+  it("names 50/50 with the Anzahlung and the 2-week refund, no price", () => {
+    const a = entry("Wie wird bezahlt?")!.answer.join(" ");
+    for (const s of ["Hälfte", "Anzahlung", "nach der Abnahme", "zwei Wochen", "zurück"]) expect(a).toContain(s);
+    expect(a).not.toMatch(/\d[\d.]* ?(Euro|€)/);
   });
 
   // Was "Was passiert nach dem Projekt?" and "Was ist, wenn du mal nicht erreichbar bist?".

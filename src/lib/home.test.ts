@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { HOME } from "./home";
+import { GARANTIE } from "./garantie";
 import { KI_AGENTEN } from "./kiAgenten";
 import { referenzen } from "./referenzen";
 import { faqGroups } from "./faq";
@@ -134,11 +135,9 @@ describe("homepage copy", () => {
     for (const f of HOME.fragen.fragen) expect(alle).toContain(f);
   });
 
-  // Ajdin's own wording (2026-12-02).
-  it("keeps the guarantee sentence as Ajdin wrote it", () => {
-    expect(HOME.start.garantie).toBe(
-      "Das erste Ergebnis läuft zwei Wochen nach dem Onboarding. Wenn nicht, bekommst du alles zurück, was du bis dahin gezahlt hast.",
-    );
+  // Same promise as GARANTIE.text (Ajdin 2026-12-18).
+  it("keeps the guarantee sentence equal to the guarantee", () => {
+    expect(HOME.start.garantie).toBe(GARANTIE.text);
   });
 
   it("passes the German copy guards", () => {
