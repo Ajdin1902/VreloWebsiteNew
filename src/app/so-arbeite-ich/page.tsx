@@ -150,13 +150,26 @@ export default function SoArbeiteIchPage() {
         </div>
       </section>
 
-      <section aria-labelledby="betreuung" className={`${REIHE} py-8 md:py-12`}>
-        <div className={`${KARTE} bg-honig p-6 md:p-10`}>
+      <section aria-labelledby="abo" className={`${REIHE} grid gap-3 py-8 sm:gap-4 md:grid-cols-[18rem_1fr] md:py-12`}>
+        <div className={`${KARTE} relative min-h-40 md:min-h-56`}>
+          <Image src={S.abo.bild.src} alt={S.abo.bild.alt} fill sizes="(min-width: 768px) 18rem, 90vw" className="object-cover" />
+        </div>
+        <div className={`${KARTE} flex flex-col justify-center bg-gletscher p-6 md:p-10`}>
+          <h2 id="abo" className={H2}>{S.abo.titel}</h2>
+          <p className={SUB}>{S.abo.sub}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="betreuung" className={`${REIHE} grid gap-3 py-8 sm:gap-4 md:grid-cols-[1fr_20rem] md:py-12`}>
+        <div className={`${KARTE} flex flex-col justify-center bg-honig p-6 md:p-10`}>
           <h2 id="betreuung" className={H2}>{S.betreuung.titel}</h2>
           <p className={SUB}>{S.betreuung.sub}</p>
           <p className="mt-6">
             <WeiterLink href={S.betreuung.link.href}>{S.betreuung.link.text}</WeiterLink>
           </p>
+        </div>
+        <div className={`${KARTE} relative min-h-56`}>
+          <Image src={S.betreuung.bild.src} alt={S.betreuung.bild.alt} fill sizes="(min-width: 768px) 20rem, 90vw" className="object-cover" />
         </div>
       </section>
 

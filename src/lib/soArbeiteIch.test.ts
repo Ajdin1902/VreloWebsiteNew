@@ -47,8 +47,10 @@ describe("SO_ARBEITE_ICH", () => {
   });
 
   // Ajdin 2026-12-21: the build is paid once; running costs go to the provider (never „keine monatlichen Kosten“).
+  // Ajdin 2026-12-21: its own short section between „Alles gehört dir“ and Betreuung.
   it("says the build is a one-time payment and where the running costs go", () => {
-    const e = SO_ARBEITE_ICH.eigentum.punkte.join(" ");
+    expect(SO_ARBEITE_ICH.eigentum.punkte.join(" ")).not.toContain("Abo");
+    const e = `${SO_ARBEITE_ICH.abo.titel} ${SO_ARBEITE_ICH.abo.sub}`;
     for (const s of ["einmal", "kein Abo", "beim Anbieter"]) expect(e).toContain(s);
   });
 

@@ -61,14 +61,20 @@ export const SO_ARBEITE_ICH = {
     titel: "Alles gehört dir.",
     punkte: [
       "Dein Server, deine Konten. Hörst du mit mir auf, läuft es weiter.",
-      "Den Bau zahlst du einmal, kein Abo. Server und KI zahlst du direkt beim Anbieter.",
       "Sensible Daten verarbeitet die KI innerhalb der EU, in deinem eigenen Konto.",
     ],
     bild: { src: "/images/was-ich-baue.webp", alt: "", width: 928, height: 1152 },
+  },
+  // Ajdin 2026-12-21: its own short section, picture left (never „keine monatlichen Kosten“).
+  abo: {
+    titel: "Den Bau zahlst du einmal, kein Abo.",
+    sub: "Server und KI zahlst du direkt beim Anbieter.",
+    bild: { src: "/images/bg-karst-quelle.webp", alt: "", width: 2752, height: 1536 },
   },
   betreuung: {
     titel: "Betreuung, wenn du willst.",
     sub: "Vier Stufen. Ohne Betreuung läuft dein System weiter, nur ohne Updates.",
     link: { href: "/leistungen/betreuung", text: "Zur Betreuung" },
+    bild: { src: "/images/assistenten/fuer-team.webp", alt: "Ein Roboter prüft Unterlagen mit einer Lupe", width: 900, height: 675 },
   },
 } as const;

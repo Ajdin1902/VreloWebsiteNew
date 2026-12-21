@@ -23,7 +23,7 @@ describe("/so-arbeite-ich", () => {
     render(<SoArbeiteIchPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(S.kopf.titel);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
-      S.weg.titel, S.garantie.titel, S.zahlung.titel, S.bonus.titel, S.person.titel, S.eigentum.titel, S.betreuung.titel, KI_AGENTEN.abschluss.heading,
+      S.weg.titel, S.garantie.titel, S.zahlung.titel, S.bonus.titel, S.person.titel, S.eigentum.titel, S.abo.titel, S.betreuung.titel, KI_AGENTEN.abschluss.heading,
     ]);
   });
 
@@ -52,6 +52,7 @@ describe("/so-arbeite-ich", () => {
     // Ajdin 2026-12-21: no picture inside the step cards, they grew too tall.
     expect(container.querySelectorAll("ol img")).toHaveLength(0);
     expect(screen.getByAltText(S.bonus.bild.alt)).toBeInTheDocument();
+    expect(screen.getByAltText(S.betreuung.bild.alt)).toBeInTheDocument();
     expect(screen.getAllByAltText(portraits.sitzend.alt).length).toBeGreaterThanOrEqual(2);
   });
 
@@ -59,6 +60,15 @@ describe("/so-arbeite-ich", () => {
   it("marks every bonus card as free", () => {
     render(<SoArbeiteIchPage />);
     expect(screen.getAllByText("Gratis")).toHaveLength(S.bonus.punkte.length);
+  });
+
+  // Ajdin 2026-12-21: picture left, text right.
+  it("puts the picture before the text in the one-time payment section", () => {
+    const { container } = render(<SoArbeiteIchPage />);
+    const abo = container.querySelector('section[aria-labelledby="abo"]')!;
+    const img = abo.querySelector("img")!;
+    const h2 = abo.querySelector("h2")!;
+    expect(img.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("sets title and description only", () => {
