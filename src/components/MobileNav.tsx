@@ -91,11 +91,13 @@ export function MobileNav() {
                     {l.label}
                   </Link>
                 ) : (
-                  // A menu without a hub page (Gut zu wissen): a label, never a dead link.
-                  <p className="py-3 text-lg text-gletscher">{l.label}</p>
+                  // A menu without a hub page (Gut zu wissen): a group heading, never a dead link.
+                  <p id={isMenu(l) ? `${l.id}-titel` : undefined} className="pb-1 pt-5 text-xs font-bold uppercase tracking-widest text-stein">
+                    {l.label}
+                  </p>
                 )}
                 {isMenu(l) ? (
-                  <ul className="mb-2 ml-1 border-l border-gletscher/25 pl-4">
+                  <ul aria-labelledby={l.href ? undefined : `${l.id}-titel`} className="mb-2 ml-1 border-l border-gletscher/25 pl-4">
                     {l.items.map((it) => (
                       <li key={it.href}>
                         <Link

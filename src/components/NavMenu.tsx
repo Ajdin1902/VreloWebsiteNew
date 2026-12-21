@@ -50,7 +50,7 @@ export function NavMenu({ menu, pathname }: { menu: NavMenuEntry; pathname: stri
   }, [open]);
 
   const panelId = `${menu.id}-menu`;
-  const inSection = [menu.href, ...menu.items.map((i) => i.href)].some((h) => h && pathname?.startsWith(h));
+  const inSection = [menu.href, ...menu.items.map((i) => i.href)].some((h) => h && (pathname === h || pathname?.startsWith(`${h}/`)));
   const tone = inSection ? "font-semibold text-vrelo-petrol" : "text-tinte";
   const chevron = (
     <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>

@@ -82,6 +82,12 @@ describe("/so-arbeite-ich", () => {
     expect(img.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  // Review 2026-12-21: the closing card offers the phone number like the other pages.
+  it("offers the phone number in the closing card", () => {
+    const { container } = render(<SoArbeiteIchPage />);
+    expect(container.querySelector('a[href^="tel:"]')).not.toBeNull();
+  });
+
   it("sets title and description only", () => {
     expect(metadata.title).toBe("So arbeite ich");
     expect(metadata.description).toBeTruthy();

@@ -8,6 +8,7 @@ import { GARANTIE } from "@/lib/garantie";
 import type { Feld } from "@/lib/kiAgenten";
 import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { portraits } from "@/lib/portraits";
+import { KARTE as VISITENKARTE } from "@/lib/karte";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { canonical } from "@/lib/site";
 import { SO_ARBEITE_ICH as S } from "@/lib/soArbeiteIch";
@@ -178,7 +179,7 @@ export default function SoArbeiteIchPage() {
         </div>
       </section>
 
-      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.soArbeiteIch} />
+      <Abschluss abschluss={KI_AGENTEN.abschluss} src={CHECK_SRC.soArbeiteIch} telefon={VISITENKARTE.phone} />
     </div>
   );
 }

@@ -56,6 +56,12 @@ describe("NavMenu: Leistungen", () => {
     expect(screen.getByRole("link", { name: /^Betreuung & Wartung/ })).toHaveAttribute("aria-current", "page");
   });
 
+  // Review 2026-12-21: a path that only starts with the same letters is another section.
+  it("does not highlight the section for a path that merely shares its prefix", () => {
+    render(<LeistungenMenu pathname="/leistungenx" />);
+    expect(screen.getByRole("link", { name: "Leistungen" })).not.toHaveClass("text-vrelo-petrol");
+  });
+
   it("closes when the route changes (Header persists across navigation)", () => {
     const { rerender } = render(<LeistungenMenu pathname="/" />);
     fireEvent.click(toggle());

@@ -82,6 +82,10 @@ describe("MobileNav", () => {
     fireEvent.click(screen.getByRole("button", { name: /menü öffnen/i }));
     expect(screen.getByText("Gut zu wissen")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Gut zu wissen" })).toBeNull();
+    // Review 2026-12-21: styled as a group heading, not like the links, and it names its list.
+    expect(screen.getByText("Gut zu wissen")).toHaveClass("uppercase");
+    const liste = screen.getByRole("list", { name: "Gut zu wissen" });
+    expect(liste).toContainElement(screen.getByRole("link", { name: "So arbeite ich" }));
     expect(screen.getByRole("link", { name: "So arbeite ich" })).toHaveAttribute("href", "/so-arbeite-ich");
     expect(screen.getByRole("link", { name: "Vorlagen" })).toHaveAttribute("href", "/vorlagen");
     expect(screen.getByRole("link", { name: "Ratgeber" })).toHaveAttribute("href", "/ratgeber");
