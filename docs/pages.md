@@ -100,7 +100,7 @@ Homepage look (Ajdin 2026-12-02), words around the articles in `src/lib/ratgeber
 
 ## /ueber-mich
 
-- **`/ueber-mich` (homepage look, short; Ajdin 2026-12-02):** his LinkedIn at the very top, greeting with the T-shirt photo and the button → his reason beside `ERFAHRUNG` (the 160 hours, one source with `/referenzen`) → Alen's sentence with name and logo (no quote without a name) → three promises: always him, also on site when it fits · everything belongs to the client and runs on when he is ill · `GARANTIE` with its FAQ link → one card for `Vrelo` and `Merak` (the footer line uses both) → `Abschluss` with the phone number. His father's business stays on `/referenzen`: no mention, no link here. Copy `src/lib/ueber-mich.ts`, under 220 words (tested).
+- **`/ueber-mich` (homepage look, short; Ajdin 2026-12-02):** his LinkedIn at the very top, greeting with the T-shirt photo and the button → his reason beside `ERFAHRUNG` (the 160 hours, one source with `/referenzen`) → the business side (Ajdin 2026-12-21): his consulting in the group as four steps, then 13 years in his father's business (named as such, UWG §5a) beside MDZ's „2 Std./Tag“ → Alen's sentence with name and logo (no quote without a name) → three promises: always him, also on site when it fits · everything belongs to the client and runs on when he is ill · `GARANTIE` with its FAQ link → one card for `Vrelo` and `Merak` (the footer line uses both) → `Abschluss` with the phone number. No link to `/referenzen` here. Copy `src/lib/ueber-mich.ts`, under 310 words (tested).
 
 ## Videos (Über mich; homepage film → Homepage)
 

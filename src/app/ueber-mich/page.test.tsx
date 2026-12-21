@@ -6,7 +6,7 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 
 import UeberMichPage, { metadata } from "./page";
 import { UEBER_MICH } from "@/lib/ueber-mich";
-import { ERFAHRUNG } from "@/lib/referenzen";
+import { ERFAHRUNG, referenzen } from "@/lib/referenzen";
 import { faqHref } from "@/lib/faq";
 import { GARANTIE } from "@/lib/garantie";
 import { HOME } from "@/lib/home";
@@ -27,6 +27,8 @@ describe("/ueber-mich", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(UEBER_MICH.hero.titel);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       UEBER_MICH.warum.titel,
+      UEBER_MICH.beratung.titel,
+      UEBER_MICH.betrieb.titel,
       ...UEBER_MICH.zusagen.map((z) => z.titel),
       GARANTIE.titel,
       UEBER_MICH.name.titel,
@@ -69,10 +71,19 @@ describe("/ueber-mich", () => {
     expect(screen.getByText(ERFAHRUNG.zahl)).toBeInTheDocument();
   });
 
-  // Ajdin 2026-12-02: his father's business stays on /referenzen, no mention and no link here.
+  // Ajdin 2026-12-21: the business side. The consulting in the group (four steps) and
+  // 13 years in his father's business; the family tie is named (UWG §5a), the number is MDZ's.
+  it("shows the consulting steps and the years in his father's business", () => {
+    const { container } = render(<UeberMichPage />);
+    expect(container.querySelectorAll("[data-schritte] li")).toHaveLength(UEBER_MICH.beratung.schritte.length);
+    expect(container.textContent).toMatch(/Betrieb meines Vaters/);
+    expect(container.querySelectorAll("[data-gelernt] li")).toHaveLength(UEBER_MICH.betrieb.gelernt.length);
+    expect(container.querySelectorAll("[data-haken] li")).toHaveLength(UEBER_MICH.betrieb.automatisiert.length);
+    expect(screen.getByText(referenzen.find((r) => r.slug === "mdz")!.zahl!.wert)).toBeInTheDocument();
+  });
+
   it("leads to the Merak article and not to the cases", () => {
     const { container } = render(<UeberMichPage />);
-    expect(container.textContent).not.toMatch(/Vater/);
     expect(container.querySelector('a[href^="/referenzen"]')).toBeNull();
     expect(screen.getByRole("link", { name: "Was heißt eigentlich Merak?" })).toHaveAttribute("href", "/ratgeber/was-heisst-merak");
   });

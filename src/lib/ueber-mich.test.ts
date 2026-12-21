@@ -14,9 +14,9 @@ function strings(v: unknown): string[] {
 const alles = strings(UEBER_MICH);
 
 describe("Über mich copy", () => {
-  it("stays short: under 220 words on the whole page", () => {
+  it("stays short: under 310 words on the whole page (220 before the business side, Ajdin 2026-12-21)", () => {
     const text = alles.filter((s) => !s.startsWith("/")).join(" ");
-    expect(text.split(/\s+/).length).toBeLessThan(220);
+    expect(text.split(/\s+/).length).toBeLessThan(310);
   });
 
   it("passes the copy guards and names neither the group nor a price", () => {

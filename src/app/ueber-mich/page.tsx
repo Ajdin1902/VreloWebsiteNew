@@ -21,7 +21,8 @@ import { canonical, linkedinProfileUrl } from "@/lib/site";
 import { UEBER_MICH } from "@/lib/ueber-mich";
 
 // The homepage's look, kept short (Ajdin 2026-12-02): the greeting, his reason and his number,
-// a named client, three promises, what the two words mean, the close.
+// how he consulted and his years in his father's business (Ajdin 2026-12-21: he knows the
+// owner's side), a named client, three promises, what the two words mean, the close.
 export const metadata: Metadata = {
   alternates: { canonical: canonical("/ueber-mich") },
   title: "Über mich",
@@ -30,10 +31,11 @@ export const metadata: Metadata = {
 };
 
 const velp = referenzen.find((r) => r.slug === "velp")!;
+const mdz = referenzen.find((r) => r.slug === "mdz")!;
 const REIHE = "mx-auto grid max-w-6xl gap-3 px-6 sm:gap-4";
 
 export default function UeberMichPage() {
-  const { hero, warum, zusagen, name } = UEBER_MICH;
+  const { hero, warum, beratung, betrieb, zusagen, name } = UEBER_MICH;
   const { stimme } = HOME.harmonie;
   return (
     <>
@@ -83,6 +85,50 @@ export default function UeberMichPage() {
           <div className={`${FORM} flex flex-col justify-end bg-honig p-6 md:p-8`}>
             <p className={`whitespace-nowrap text-3xl min-[360px]:text-4xl xl:text-[2.6rem] ${TITEL}`}>{ERFAHRUNG.zahl}</p>
             <p className="mt-3 text-pretty font-semibold leading-snug">{ERFAHRUNG.text}</p>
+          </div>
+
+          <div className={`${FORM} grid gap-6 bg-vrelo-petrol p-6 text-papier md:p-10 lg:col-span-3 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-10`}>
+            <div>
+              <h2 className={`text-balance text-3xl md:text-4xl ${TITEL}`}>{beratung.titel}</h2>
+              <p className="mt-4 max-w-md text-pretty text-lg leading-snug text-gletscher">{beratung.text}</p>
+            </div>
+            <ol data-schritte className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {beratung.schritte.map((s, i) => (
+                <li key={s} className="flex items-center gap-4 rounded-2xl bg-tiefes-wasser/40 px-4 py-3 sm:flex-col sm:items-start sm:gap-3 sm:p-4 md:p-5">
+                  <span aria-hidden className={`text-4xl text-honig md:text-5xl ${TITEL}`}>{i + 1}</span>
+                  <span className="text-pretty font-semibold leading-snug">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className={`${FORM} bg-gletscher p-6 md:p-10 lg:col-span-2`}>
+            <p className={`${KICKER} text-vrelo-petrol`}>{betrieb.eyebrow}</p>
+            <h2 className={`mt-2 text-balance text-3xl md:text-4xl ${TITEL}`}>{betrieb.titel}</h2>
+            <p className="mt-4 max-w-xl text-pretty text-lg leading-snug">{betrieb.text}</p>
+            <p className="mt-6 text-sm font-semibold text-vrelo-petrol">{betrieb.gelerntTitel}</p>
+            <ul data-gelernt className="mt-2 flex flex-wrap gap-2">
+              {betrieb.gelernt.map((g) => (
+                <li key={g} className="rounded-full bg-papier px-3 py-1.5 text-sm font-semibold">
+                  {g}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm font-semibold text-vrelo-petrol">{betrieb.automatisiertTitel}</p>
+            <ul data-haken className="mt-2 grid sm:grid-cols-2 sm:gap-x-6">
+              {betrieb.automatisiert.map((a) => (
+                <li key={a} className="flex gap-2 border-t border-tiefes-wasser/15 py-2 font-semibold">
+                  <span aria-hidden className="font-extrabold text-ember">
+                    ✓
+                  </span>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={`${FORM} flex flex-col justify-end bg-tiefes-wasser p-6 text-papier md:p-8`}>
+            <p className={`whitespace-nowrap text-3xl text-honig min-[360px]:text-4xl xl:text-[2.6rem] ${TITEL}`}>{mdz.zahl!.wert}</p>
+            <p className="mt-3 text-pretty font-semibold leading-snug">{betrieb.zahlText}</p>
           </div>
 
           <figure className={`${FORM} flex flex-col gap-6 bg-sonnenlicht p-6 md:p-10 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between`}>

@@ -5,6 +5,10 @@ export const UEBER_MICH: {
   hero: { eyebrow: string; titel: string; text: string; fakten: string; linkedin: string };
   /** His reason, close to his own words (Ajdin 2026-12-02). */
   warum: { titel: string; text: string[] };
+  /** The consulting side of his group job (Ajdin 2026-12-21); the group stays unnamed. */
+  beratung: { titel: string; text: string; schritte: string[] };
+  /** 13 years in his father's business, where he automated first (Ajdin 2026-12-21). */
+  betrieb: { eyebrow: string; titel: string; text: string; gelerntTitel: string; gelernt: string[]; automatisiertTitel: string; automatisiert: string[]; zahlText: string };
   /** Same promises as the FAQ; the guarantee follows as the third card. */
   zusagen: { titel: string; text: string }[];
   /** What the two words mean; the footer uses both. */
@@ -23,6 +27,21 @@ export const UEBER_MICH: {
       "In meinem alten Job habe ich sie jeden Tag gesehen. Mehr als zehn davon habe ich automatisiert.",
       "Ein eigenes Unternehmen wollte ich schon immer. Mit Vrelo habe ich den besten Grund dafür: Ich befreie Betriebe von eintöniger Arbeit und gebe ihnen ihre Zeit zurück.",
     ],
+  },
+  beratung: {
+    titel: "Im Konzern habe ich auch beraten.",
+    text: "Kollegen kamen zu mir, wenn ein Ablauf nicht rund lief. Mit ihnen bin ich diese vier Schritte gegangen. Heute gehe ich sie mit dir.",
+    schritte: ["Herausfinden, was hakt", "Festlegen, wie wir es angehen", "Messen", "Verbessern"],
+  },
+  betrieb: {
+    eyebrow: "Seit 13 Jahren",
+    titel: "Ich kenne die Seite des Inhabers.",
+    text: "Mit 12 habe ich im Betrieb meines Vaters angefangen. Seitdem arbeite ich dort mit, neben Schule, Studium und Vollzeitjob.",
+    gelerntTitel: "Dort habe ich gelernt, wie ein Betrieb läuft:",
+    gelernt: ["Zufriedene Kunden", "Buchhaltung", "Marketing", "Tagesgeschäft", "Mitarbeiter"],
+    automatisiertTitel: "Und dort habe ich zum ersten Mal automatisiert:",
+    automatisiert: ["Rechnungen automatisch erstellen", "Die Website aufbauen", "Bewertungen sammeln", "Den Auftritt nach außen entwickeln"],
+    zahlText: "Büroarbeit weniger, seit meine Automatisierungen dort laufen.",
   },
   zusagen: [
     {
