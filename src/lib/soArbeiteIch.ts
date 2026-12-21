@@ -13,11 +13,13 @@ export const SO_ARBEITE_ICH = {
   weg: {
     titel: "Der Weg",
     sub: "Acht Schritte. Bei jedem weißt du, wo wir stehen.",
+    // Ajdin 2026-12-21: the first four steps carry the badge, so their texts no longer say it.
+    marke: "Kostenlos",
     schritte: [
-      { titel: "Erstgespräch", text: "30 Minuten, kostenlos." },
-      { titel: "Messung", text: "Wir zählen nach, was die Aufgabe dich heute kostet." },
-      { titel: "Fahrplan", text: "Kostenlos. Er gehört dir, auch ohne mich." },
-      { titel: "Angebot", text: "Alles, was das System können muss, steht drin." },
+      { titel: "Erstgespräch", text: "30 Minuten.", kostenlos: true },
+      { titel: "Messung", text: "Wir zählen nach, was die Aufgabe dich heute kostet.", kostenlos: true },
+      { titel: "Fahrplan", text: "Er gehört dir, auch ohne mich.", kostenlos: true },
+      { titel: "Angebot", text: "Alles, was das System können muss, steht drin.", kostenlos: true },
       { titel: "Bau", text: "Auf deinem eigenen Server." },
       { titel: "Test", text: "Nach zwei Wochen testest du mit echten Fällen." },
       { titel: "Abnahme", text: "Wir prüfen jede Anforderung gemeinsam." },

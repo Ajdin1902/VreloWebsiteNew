@@ -56,7 +56,12 @@ export default function SoArbeiteIchPage() {
             const f = FELD[SCHRITT_FELDER[i % SCHRITT_FELDER.length]];
             return (
               <li key={s.titel} className={`${KARTE} flex flex-col p-5 md:p-6 ${f.bg} ${f.text}`}>
-                <p aria-hidden className={`text-4xl ${TITEL} ${f.initiale}`}>{i + 1}</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p aria-hidden className={`text-4xl ${TITEL} ${f.initiale}`}>{i + 1}</p>
+                  {"kostenlos" in s ? (
+                    <p className={`${KICKER} rounded-full bg-honig px-3 py-1 text-tiefes-wasser`}>{S.weg.marke}</p>
+                  ) : null}
+                </div>
                 <h3 className={`mt-3 text-2xl ${TITEL}`}>{s.titel}</h3>
                 <p className="mt-2 text-pretty">{s.text}</p>
               </li>

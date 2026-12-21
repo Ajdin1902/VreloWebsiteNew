@@ -62,6 +62,14 @@ describe("/so-arbeite-ich", () => {
     expect(screen.getAllByText("Gratis")).toHaveLength(S.bonus.punkte.length);
   });
 
+  it("puts a Kostenlos badge on the first four steps", () => {
+    const { container } = render(<SoArbeiteIchPage />);
+    const karten = [...container.querySelectorAll("ol > li")];
+    expect(karten.map((li) => li.textContent?.includes(S.weg.marke))).toEqual([
+      true, true, true, true, false, false, false, false,
+    ]);
+  });
+
   // Ajdin 2026-12-21: picture left, text right.
   it("puts the picture before the text in the one-time payment section", () => {
     const { container } = render(<SoArbeiteIchPage />);
