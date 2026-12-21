@@ -50,12 +50,13 @@ export const faqGroups: FaqGroup[] = [
           ...wartungPreisPunkte(),
         ],
       },
-      // Ajdin 2026-12-18: always 50/50 with an Anzahlung, no other payment option.
+      // Ajdin 2026-12-21: two models, Festpreis or nach Ergebnis, no number.
       {
         question: "Wie wird bezahlt?",
         answer: [
-          "Die Hälfte zahlst du als Anzahlung, wenn du den Auftrag gibst",
-          "Die andere Hälfte zahlst du nach der Abnahme",
+          "Du wählst: Festpreis oder nach Ergebnis",
+          "Festpreis: die Hälfte bei Auftrag, die Hälfte nach der Abnahme",
+          "Nach Ergebnis: was du zahlst, richtet sich danach, was das System nachweislich für dich erledigt",
           "Kannst du zwei Wochen nach dem Onboarding noch nicht testen, bekommst du die Anzahlung zurück",
         ],
       },

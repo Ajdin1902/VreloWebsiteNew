@@ -70,11 +70,11 @@ describe("faq data", () => {
     expect(a).not.toContain("Fehler");
   });
 
-  // Ajdin 2026-12-18: 50/50 with an Anzahlung is the only way to pay.
-  it("names 50/50 with the Anzahlung and the 2-week refund, no price", () => {
+  // Ajdin 2026-12-21: two models, Festpreis or nach Ergebnis, no number.
+  it("names both payment models and the 2-week refund, no number", () => {
     const a = entry("Wie wird bezahlt?")!.answer.join(" ");
-    for (const s of ["Hälfte", "Anzahlung", "nach der Abnahme", "zwei Wochen", "zurück"]) expect(a).toContain(s);
-    expect(a).not.toMatch(/\d[\d.]* ?(Euro|€)/);
+    for (const s of ["Festpreis", "nach Ergebnis", "Hälfte", "nach der Abnahme", "zwei Wochen", "zurück"]) expect(a).toContain(s);
+    expect(a).not.toMatch(/\d[\d.]* ?(Euro|€)|%|Prozent/);
   });
 
   // Was "Was passiert nach dem Projekt?" and "Was ist, wenn du mal nicht erreichbar bist?".

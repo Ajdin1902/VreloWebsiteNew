@@ -24,11 +24,20 @@ describe("GARANTIE", () => {
   });
 
   it("spells out all four conditions in the FAQ answer", () => {
-    for (const s of ["testen", "Anzahlung zurück", "Prozess-Audit", "Zugänge", "Warte ich", "bessere ich nach"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
+    for (const s of ["testen", "Anzahlung zurück", "Prozess-Audit", "Zugänge", "Warte ich", "bessere ich nach", "vollen Preis", "Feinschliff"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
+  });
+
+  // Ajdin 2026-12-21: every guarantee card links to the page, the page shows the conditions.
+  it("points to the page and keeps the conditions in the FAQ answer", () => {
+    expect(GARANTIE.seite).toBe("/so-arbeite-ich#garantie");
+    for (const b of GARANTIE.bedingungen) expect(GARANTIE.faqAntwort).toContain(b);
+    expect(GARANTIE.teile.map((t) => t.titel)).toEqual(["Den vollen Preis erst nach der Abnahme.", "14 Tage Feinschliff."]);
   });
 
   it("passes the copy guards", () => {
-    for (const s of Object.values(GARANTIE).flat()) expect(findCopyIssues(s), s).toEqual([]);
+    const strings = (v: unknown): string[] =>
+      typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
+    for (const s of strings(GARANTIE)) expect(findCopyIssues(s), s).toEqual([]);
   });
 
   // The hero promises 2 weeks; a leftover 14-day money-back line elsewhere would contradict it (UWG §5).

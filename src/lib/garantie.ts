@@ -5,18 +5,31 @@
 // One source for the homepage card, the Leistungen pages and the FAQ, so the promise
 // and its conditions can never drift apart (UWG §5). The Elektro offer and the
 // Agentur-Paket keep their own guarantees.
+const BEDINGUNGEN = [
+  "Die zwei Wochen beginnen, sobald ich alle Zugänge habe. Warte ich auf etwas von dir, ruht die Frist",
+  "Gilt für jeden Bau nach dem kostenlosen Prozess-Audit, also nach Erstgespräch und Fahrplan",
+];
+
 export const GARANTIE = {
   titel: "Erste Ergebnisse in 2 Wochen. Sonst Geld zurück.",
   text: "Zwei Wochen nach dem Onboarding kannst du dein System testen. Wenn nicht, bekommst du deine Anzahlung zurück.",
   faqFrage: "Wie funktioniert die Garantie?",
   // Link from the card to the conditions (final review 2026-11-11, UWG §5).
   faqLink: "So funktioniert die Garantie",
+  // Ajdin 2026-12-21: every guarantee card links to the page; its #garantie section shows the conditions.
+  seite: "/so-arbeite-ich#garantie",
+  // The two parts beside the 2-week promise (HQ Pricing.md, Garantie in drei Teilen).
+  teile: [
+    { titel: "Den vollen Preis erst nach der Abnahme.", text: "Die zweite Hälfte zahlst du, wenn alles läuft und du abgenommen hast." },
+    { titel: "14 Tage Feinschliff.", text: "Sonderfälle aus dem echten Betrieb ergänze ich in dieser Zeit kostenlos." },
+  ],
+  bedingungen: BEDINGUNGEN,
   // FAQ bullets (Ajdin 2026-11-12: every FAQ answer is a short list).
   faqAntwort: [
-    "Zwei Wochen nach dem Onboarding kannst du dein System testen",
-    "Kannst du dann noch nicht testen, bekommst du deine Anzahlung zurück",
-    "Die zwei Wochen beginnen, sobald ich alle Zugänge habe. Warte ich auf etwas von dir, ruht die Frist",
-    "Gilt für jeden Bau nach dem kostenlosen Prozess-Audit, also nach Erstgespräch und Fahrplan",
+    // Five bullets at most (faq.test.ts), so the new parts share one line (2026-12-21).
+    "Kannst du zwei Wochen nach dem Onboarding dein System noch nicht testen, bekommst du deine Anzahlung zurück",
+    ...BEDINGUNGEN,
     "Am Ende prüfen wir jede Anforderung. Fehlt etwas, bessere ich nach, bis es passt",
+    "Den vollen Preis zahlst du erst nach der Abnahme. Danach folgen 14 Tage Feinschliff, Sonderfälle ergänze ich kostenlos",
   ],
 } as const;
