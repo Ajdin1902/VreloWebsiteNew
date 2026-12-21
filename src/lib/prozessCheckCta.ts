@@ -22,6 +22,7 @@ export const CHECK_SRC = {
   ratgeber: "ratgeber",
   referenzen: "referenzen",
   ueberMich: "ueber-mich",
+  soArbeiteIch: "so-arbeite-ich",
   faq: "faq",
   kontakt: "kontakt",
   footer: "footer",

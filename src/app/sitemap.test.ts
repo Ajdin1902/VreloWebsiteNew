@@ -12,6 +12,7 @@ describe("sitemap", () => {
     expect(urls).toContain(`${siteUrl}/leistungen`);
     expect(urls).toContain(`${siteUrl}/referenzen`);
     expect(urls).toContain(`${siteUrl}/ueber-mich`);
+    expect(urls).toContain(`${siteUrl}/so-arbeite-ich`);
     expect(urls).toContain(`${siteUrl}/faq`);
     expect(urls).toContain(`${siteUrl}/ratgeber`);
     expect(urls).toContain(`${siteUrl}/leistungen/ki-agenten`);

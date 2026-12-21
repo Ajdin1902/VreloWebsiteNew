@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/prozess-check",
     "/claude-gehirn",
     "/ueber-mich",
+    "/so-arbeite-ich",
     "/faq",
     "/ratgeber",
     VORLAGEN_PATH,
