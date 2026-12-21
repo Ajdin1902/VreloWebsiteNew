@@ -92,6 +92,3 @@ export function focusChromeFor(pathname: string): { cta?: FocusCta } {
 export function isBareRoute(pathname: string | null): boolean {
   return pathname !== null && bareRoutes.includes(pathname);
 }
-
-// The Leistungen dropdown: the three services (Ajdin 2026-12-02).
-export const leistungenMenu = leistungen;

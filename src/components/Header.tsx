@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navLinks } from "@/lib/nav";
+import { navEntries, isMenu } from "@/lib/nav";
 import { BrandLockup } from "@/components/BrandLockup";
 import { MobileNav } from "@/components/MobileNav";
-import { LeistungenMenu } from "@/components/LeistungenMenu";
+import { NavMenu } from "@/components/NavMenu";
 import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 
@@ -26,11 +26,11 @@ export function Header() {
         </Link>
 
         <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
-          {navLinks.map((l) => {
-            if (l.href === "/leistungen") {
+          {navEntries.map((l) => {
+            if (isMenu(l)) {
               return (
-                <li key={l.href}>
-                  <LeistungenMenu pathname={pathname} />
+                <li key={l.id}>
+                  <NavMenu menu={l} pathname={pathname} />
                 </li>
               );
             }
@@ -55,9 +55,9 @@ export function Header() {
           <KontaktButton src={CHECK_SRC.header} />
         </div>
 
-        {/* Below lg (seven links do not fit a tablet): keep conversion one tap away — a compact CTA beside the burger
+        {/* Below lg (six entries do not fit a tablet): keep conversion one tap away — a compact CTA beside the burger
             (the full-label CTA above is desktop-only, the drawer costs two taps).
-            Books the Erstgespräch since 2026-12-02; the Vorlagen are in the menu. */}
+            Books the Erstgespräch since 2026-12-02; the Vorlagen sit in Gut zu wissen. */}
         <div className="flex items-center gap-2 lg:hidden">
           <KontaktButton src={CHECK_SRC.header} size="compact" />
           <MobileNav />

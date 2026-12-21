@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { leistungenMenu } from "@/lib/nav";
+import type { NavMenuEntry } from "@/lib/nav";
 
 const linkFocus =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-papier focus-visible:ring-vrelo-petrol";
 
-// Desktop „Leistungen“: the label stays a link to the hub, a separate toggle
-// opens the three services (click/keyboard, never hover-only). Escape closes and
-// returns focus to the toggle; a click outside or focus leaving closes it.
-export function LeistungenMenu({ pathname }: { pathname: string | null }) {
+// A desktop dropdown. With a hub (Leistungen) the label stays a link and a separate
+// toggle opens the panel; without one (Gut zu wissen) the label itself is the toggle.
+// Click/keyboard, never hover-only. Escape closes and returns focus to the toggle;
+// a click outside or focus leaving closes it.
+export function NavMenu({ menu, pathname }: { menu: NavMenuEntry; pathname: string | null }) {
   // The panel remembers the route it was opened on, so it is closed on any
   // other route: the Header persists across client navigation, and a stale
   // open panel would cover the top of the new page. Derived, not an effect.
@@ -48,35 +49,56 @@ export function LeistungenMenu({ pathname }: { pathname: string | null }) {
     };
   }, [open]);
 
-  const inSection = pathname?.startsWith("/leistungen") ?? false;
+  const panelId = `${menu.id}-menu`;
+  const inSection = [menu.href, ...menu.items.map((i) => i.href)].some((h) => h && pathname?.startsWith(h));
+  const tone = inSection ? "font-semibold text-vrelo-petrol" : "text-tinte";
+  const chevron = (
+    <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
+      <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
 
   return (
     <div ref={wrapRef} className="relative flex items-center gap-1">
-      <Link
-        href="/leistungen"
-        onClick={() => setOpen(false)}
-        aria-current={pathname === "/leistungen" ? "page" : undefined}
-        className={`text-sm transition-colors hover:text-vrelo-petrol ${linkFocus} ${inSection ? "font-semibold text-vrelo-petrol" : "text-tinte"}`}
-      >
-        Leistungen
-      </Link>
-      <button
-        ref={toggleRef}
-        type="button"
-        aria-label="Leistungen-Menü"
-        aria-expanded={open}
-        aria-controls="leistungen-menu"
-        onClick={() => setOpen((o) => !o)}
-        className={`p-1 text-tinte hover:text-vrelo-petrol ${linkFocus}`}
-      >
-        <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
-          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </button>
+      {menu.href ? (
+        <>
+          <Link
+            href={menu.href}
+            onClick={() => setOpen(false)}
+            aria-current={pathname === menu.href ? "page" : undefined}
+            className={`text-sm transition-colors hover:text-vrelo-petrol ${linkFocus} ${tone}`}
+          >
+            {menu.label}
+          </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-label={`${menu.label}-Menü`}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((o) => !o)}
+            className={`p-1 text-tinte hover:text-vrelo-petrol ${linkFocus}`}
+          >
+            {chevron}
+          </button>
+        </>
+      ) : (
+        <button
+          ref={toggleRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((o) => !o)}
+          className={`flex items-center gap-1 text-sm transition-colors hover:text-vrelo-petrol ${linkFocus} ${tone}`}
+        >
+          {menu.label}
+          {chevron}
+        </button>
+      )}
 
       {open ? (
-        <ul id="leistungen-menu" className="absolute left-0 top-full z-50 mt-4 w-72 rounded-2xl border border-faden bg-papier p-3 shadow-deepwater">
-          {leistungenMenu.map((l) => (
+        <ul id={panelId} className="absolute left-0 top-full z-50 mt-4 w-72 rounded-2xl border border-faden bg-papier p-3 shadow-deepwater">
+          {menu.items.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}

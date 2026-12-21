@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { Header } from "./Header";
 
 const params = vi.hoisted(() => ({ value: new URLSearchParams() }));
@@ -29,7 +29,9 @@ describe("Header", () => {
   it("books the Erstgespräch from the desktop button", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "Erstgespräch buchen" })).toHaveAttribute("href", "/kontakt?src=header");
-    expect(screen.getByRole("link", { name: "Vorlagen" })).toHaveAttribute("href", "/vorlagen");
+    // Ajdin 2026-12-21: the Vorlagen sit in the Gut zu wissen menu.
+    fireEvent.click(screen.getByRole("button", { name: "Gut zu wissen" }));
+    expect(screen.getByRole("link", { name: /^Vorlagen/ })).toHaveAttribute("href", "/vorlagen");
   });
 
   it("keeps a LinkedIn visitor's own source on both buttons", () => {

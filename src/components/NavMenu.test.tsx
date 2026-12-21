@@ -1,10 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { LeistungenMenu } from "./LeistungenMenu";
+import { NavMenu } from "./NavMenu";
+import { navEntries, isMenu, type NavMenuEntry } from "@/lib/nav";
+
+const entry = (label: string) => navEntries.find((e): e is NavMenuEntry => isMenu(e) && e.label === label)!;
+const leistungenEntry = entry("Leistungen");
+const gutZuWissenEntry = entry("Gut zu wissen");
+const LeistungenMenu = ({ pathname }: { pathname: string | null }) => <NavMenu menu={leistungenEntry} pathname={pathname} />;
 
 const toggle = () => screen.getByRole("button", { name: "Leistungen-Menü" });
 
-describe("LeistungenMenu", () => {
+describe("NavMenu: Leistungen", () => {
   it("keeps Leistungen a link to the hub and the panel closed by default", () => {
     render(<LeistungenMenu pathname="/" />);
     expect(screen.getByRole("link", { name: "Leistungen" })).toHaveAttribute("href", "/leistungen");
@@ -62,5 +68,37 @@ describe("LeistungenMenu", () => {
     fireEvent.click(toggle());
     fireEvent.click(screen.getByRole("link", { name: "Leistungen" }));
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+const gzw = () => screen.getByRole("button", { name: "Gut zu wissen" });
+
+describe("NavMenu: Gut zu wissen", () => {
+  it("opens from its label, no hub link", () => {
+    render(<NavMenu menu={gutZuWissenEntry} pathname="/" />);
+    expect(screen.queryByRole("link", { name: "Gut zu wissen" })).toBeNull();
+    expect(gzw()).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(gzw());
+    expect(gzw()).toHaveAttribute("aria-expanded", "true");
+    expect(document.querySelectorAll("#gut-zu-wissen-menu a")).toHaveLength(3);
+    expect(screen.getByRole("link", { name: /^So arbeite ich/ })).toHaveAttribute("href", "/so-arbeite-ich");
+  });
+
+  it("highlights the section on an article, a Bauplan and the new page", () => {
+    for (const p of ["/ratgeber/was-ist-ein-ki-agent", "/vorlagen/shk-bauplan", "/so-arbeite-ich"]) {
+      const { unmount } = render(<NavMenu menu={gutZuWissenEntry} pathname={p} />);
+      expect(gzw()).toHaveClass("text-vrelo-petrol");
+      unmount();
+    }
+    render(<NavMenu menu={gutZuWissenEntry} pathname="/faq" />);
+    expect(gzw()).not.toHaveClass("text-vrelo-petrol");
+  });
+
+  it("closes on Escape and returns focus to the label", () => {
+    render(<NavMenu menu={gutZuWissenEntry} pathname="/" />);
+    fireEvent.click(gzw());
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(gzw()).toHaveAttribute("aria-expanded", "false");
+    expect(gzw()).toHaveFocus();
   });
 });

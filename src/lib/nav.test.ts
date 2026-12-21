@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { navLinks, navEntries, isMenu, focusRoutes, isFocusRoute, focusChrome, focusChromeFor, bareRoutes, isBareRoute, leistungenMenu } from "./nav";
+import { navLinks, navEntries, isMenu, focusRoutes, isFocusRoute, focusChrome, focusChromeFor, bareRoutes, isBareRoute } from "./nav";
 
 describe("focus routes", () => {
   it("treats the two outreach landing pages as focus routes", () => {
@@ -73,7 +73,8 @@ describe("bare routes", () => {
   });
 });
 
-describe("leistungenMenu", () => {
+describe("Leistungen menu", () => {
+  const leistungenMenu = navEntries.flatMap((e) => (isMenu(e) && e.id === "leistungen" ? e.items : []));
   it("lists the three services, nothing else (Ajdin 2026-12-02)", () => {
     expect(leistungenMenu.map((l) => l.label)).toEqual(["KI-Assistenten", "Prozessautomatisierung", "Betreuung & Wartung"]);
     expect(leistungenMenu[0].href).toBe("/leistungen/ki-agenten");

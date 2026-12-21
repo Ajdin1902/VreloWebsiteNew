@@ -75,4 +75,15 @@ describe("MobileNav", () => {
     expect(screen.getByRole("link", { name: "KI-Assistenten" })).toHaveAttribute("href", "/leistungen/ki-agenten");
     expect(screen.getByRole("link", { name: "Betreuung & Wartung" })).toHaveAttribute("href", "/leistungen/betreuung");
   });
+
+  // Ajdin 2026-12-21: Gut zu wissen has no page of its own, so in the drawer it is a label, not a dead link.
+  it("shows Gut zu wissen as a label with its three pages", () => {
+    render(<MobileNav />);
+    fireEvent.click(screen.getByRole("button", { name: /menü öffnen/i }));
+    expect(screen.getByText("Gut zu wissen")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Gut zu wissen" })).toBeNull();
+    expect(screen.getByRole("link", { name: "So arbeite ich" })).toHaveAttribute("href", "/so-arbeite-ich");
+    expect(screen.getByRole("link", { name: "Vorlagen" })).toHaveAttribute("href", "/vorlagen");
+    expect(screen.getByRole("link", { name: "Ratgeber" })).toHaveAttribute("href", "/ratgeber");
+  });
 });

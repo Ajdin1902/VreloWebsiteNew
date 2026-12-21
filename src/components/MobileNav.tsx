@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { navLinks, leistungenMenu } from "@/lib/nav";
+import { navEntries, isMenu } from "@/lib/nav";
 import { BrandLockup } from "@/components/BrandLockup";
 import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
@@ -80,18 +80,23 @@ export function MobileNav() {
           </div>
 
           <ul className="mt-10 flex flex-col gap-1">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-sm py-3 text-lg text-gletscher hover:text-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser focus-visible:ring-honig"
-                >
-                  {l.label}
-                </Link>
-                {l.href === "/leistungen" ? (
+            {navEntries.map((l) => (
+              <li key={l.label}>
+                {"href" in l && l.href ? (
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-sm py-3 text-lg text-gletscher hover:text-honig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-tiefes-wasser focus-visible:ring-honig"
+                  >
+                    {l.label}
+                  </Link>
+                ) : (
+                  // A menu without a hub page (Gut zu wissen): a label, never a dead link.
+                  <p className="py-3 text-lg text-gletscher">{l.label}</p>
+                )}
+                {isMenu(l) ? (
                   <ul className="mb-2 ml-1 border-l border-gletscher/25 pl-4">
-                    {leistungenMenu.map((it) => (
+                    {l.items.map((it) => (
                       <li key={it.href}>
                         <Link
                           href={it.href}
