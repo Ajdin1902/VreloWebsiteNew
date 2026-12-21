@@ -14,6 +14,12 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: "Vorlagen" })).toHaveAttribute("href", "/vorlagen");
   });
 
+  // Ajdin 2026-12-21: the footer stays a flat page list, the new page included.
+  it("links So arbeite ich", () => {
+    render(<Footer />);
+    expect(screen.getByRole("link", { name: "So arbeite ich" })).toHaveAttribute("href", "/so-arbeite-ich");
+  });
+
   it("links the local Regensburg page so it is never orphaned", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "Automatisierung in Regensburg" })).toHaveAttribute(

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { navLinks, focusRoutes, isFocusRoute, focusChrome, focusChromeFor, bareRoutes, isBareRoute, leistungenMenu } from "./nav";
+import { navLinks, navEntries, isMenu, focusRoutes, isFocusRoute, focusChrome, focusChromeFor, bareRoutes, isBareRoute, leistungenMenu } from "./nav";
 
 describe("focus routes", () => {
   it("treats the two outreach landing pages as focus routes", () => {
@@ -46,8 +46,15 @@ describe("focus routes", () => {
 });
 
 describe("top nav", () => {
-  it("lists Vorlagen since the header button books the Erstgespräch (2026-12-02), no Newsletter", () => {
-    expect(navLinks.map((l) => l.href)).toEqual(["/leistungen", "/vorlagen", "/referenzen", "/ueber-mich", "/faq", "/ratgeber", "/kontakt"]);
+  it("shows six entries, Vorlagen and Ratgeber inside Gut zu wissen (Ajdin 2026-12-21)", () => {
+    expect(navEntries.map((e) => e.label)).toEqual(["Leistungen", "Referenzen", "Über mich", "FAQ", "Gut zu wissen", "Kontakt"]);
+    const g = navEntries.find((e) => e.label === "Gut zu wissen")!;
+    expect(isMenu(g) && g.href).toBeFalsy();
+    expect(isMenu(g) ? g.items.map((i) => i.href) : []).toEqual(["/so-arbeite-ich", "/vorlagen", "/ratgeber"]);
+  });
+
+  it("keeps a flat page list for the footer, no Newsletter", () => {
+    expect(navLinks.map((l) => l.href)).toEqual(["/leistungen", "/referenzen", "/ueber-mich", "/faq", "/so-arbeite-ich", "/vorlagen", "/ratgeber", "/kontakt"]);
   });
 });
 

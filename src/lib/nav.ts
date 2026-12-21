@@ -2,16 +2,35 @@ import { BAUPLAN_BASE } from "@/lib/bauplan";
 import { leistungen } from "@/lib/leistungenPages";
 
 export type NavLink = { href: string; label: string };
+export type MenuItem = { href: string; label: string; kurz: string };
+/** A dropdown in the top nav. With href the label links to a hub page; without it the label only opens the panel. */
+export type NavMenuEntry = { label: string; id: string; href?: string; items: MenuItem[] };
+export type NavEntry = NavLink | NavMenuEntry;
 
-export const navLinks: NavLink[] = [
-  { href: "/leistungen", label: "Leistungen" },
-  { href: "/vorlagen", label: "Vorlagen" },
+export function isMenu(e: NavEntry): e is NavMenuEntry {
+  return "items" in e;
+}
+
+// Ajdin 2026-12-21: Vorlagen and Ratgeber moved into one menu with the new page.
+export const gutZuWissenMenu: MenuItem[] = [
+  { href: "/so-arbeite-ich", label: "So arbeite ich", kurz: "Ablauf, Garantie und Zahlung" },
+  { href: "/vorlagen", label: "Vorlagen", kurz: "Kostenlose Baupläne" },
+  { href: "/ratgeber", label: "Ratgeber", kurz: "Artikel zu KI im Betrieb" },
+];
+
+export const navEntries: NavEntry[] = [
+  { label: "Leistungen", id: "leistungen", href: "/leistungen", items: leistungen },
   { href: "/referenzen", label: "Referenzen" },
   { href: "/ueber-mich", label: "Über mich" },
   { href: "/faq", label: "FAQ" },
-  { href: "/ratgeber", label: "Ratgeber" },
+  { label: "Gut zu wissen", id: "gut-zu-wissen", items: gutZuWissenMenu },
   { href: "/kontakt", label: "Kontakt" },
 ];
+
+// The flat page list (footer, route checks): a menu counts as its hub page, or as its items when it has none.
+export const navLinks: NavLink[] = navEntries.flatMap((e) =>
+  !isMenu(e) ? [e] : e.href ? [{ href: e.href, label: e.label }] : e.items.map(({ href, label }) => ({ href, label })),
+);
 
 // Focus routes render without the site nav: single-purpose outreach pages where
 // every nav link is an exit before the CTA. They get minimal chrome instead
