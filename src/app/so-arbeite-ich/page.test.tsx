@@ -53,6 +53,8 @@ describe("/so-arbeite-ich", () => {
     expect(container.querySelectorAll("ol img")).toHaveLength(0);
     expect(screen.getByAltText(S.bonus.bild.alt)).toBeInTheDocument();
     expect(screen.getByAltText(S.betreuung.bild.alt)).toBeInTheDocument();
+    // Ajdin 2026-12-21: the bookkeeping robot with the receipt, not the water.
+    expect(screen.getByAltText(S.abo.bild.alt)).toHaveAttribute("src", expect.stringContaining("buchhaltung"));
     expect(screen.getAllByAltText(portraits.sitzend.alt).length).toBeGreaterThanOrEqual(2);
   });
 

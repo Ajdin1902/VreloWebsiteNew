@@ -71,7 +71,7 @@ export const SO_ARBEITE_ICH = {
   abo: {
     titel: "Den Bau zahlst du einmal, kein Abo.",
     sub: "Server und KI zahlst du direkt beim Anbieter.",
-    bild: { src: "/images/bg-karst-quelle.webp", alt: "", width: 2752, height: 1536 },
+    bild: { src: "/images/assistenten/buchhaltung.webp", alt: "Ein Roboter mit einem Kassenbon in der Hand", width: 576, height: 900 },
   },
   betreuung: {
     titel: "Betreuung, wenn du willst.",
