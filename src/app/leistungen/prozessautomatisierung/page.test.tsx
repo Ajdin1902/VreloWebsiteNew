@@ -6,7 +6,6 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 import ProzessautomatisierungPage, { metadata } from "./page";
 import { PROZESS } from "@/lib/leistungenPages";
 import { GARANTIE } from "@/lib/garantie";
-import { faqHref } from "@/lib/faq";
 import { referenzen } from "@/lib/referenzen";
 import { canonical } from "@/lib/site";
 
@@ -38,7 +37,7 @@ describe("/leistungen/prozessautomatisierung", () => {
 
   it("links the guarantee to its conditions (UWG §5)", () => {
     render(<ProzessautomatisierungPage />);
-    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
+    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", "/so-arbeite-ich#garantie");
   });
 
   it("books the Erstgespräch with its own src", () => {

@@ -62,7 +62,7 @@ describe("/referenzen", () => {
     expect(fall("velp").compareDocumentPosition(zahl) & zu).toBeTruthy();
     expect(zahl.compareDocumentPosition(garantie) & zu).toBeTruthy();
     expect(garantie.compareDocumentPosition(screen.getByRole("heading", { name: "Fang mit einem an." })) & zu).toBeTruthy();
-    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", "/faq#wie-funktioniert-die-garantie");
+    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", "/so-arbeite-ich#garantie");
   });
 
   it("books the Erstgespräch and keeps the visitor's own source", () => {

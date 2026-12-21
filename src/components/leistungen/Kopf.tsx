@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HOME } from "@/lib/home";
 import { GARANTIE } from "@/lib/garantie";
 import type { CheckSrc } from "@/lib/prozessCheckCta";
@@ -25,7 +26,14 @@ export function Kopf({
           <KontaktButton src={src} />
           <p className="text-sm font-semibold leading-snug">
             <span className="block">{HOME.hero.zusage}</span>
-            <span className="block text-vrelo-petrol">{zusatz}</span>
+            {/* The build guarantee links to its page; Betreuung's own terms stay plain text. */}
+            {zusatz === GARANTIE.titel ? (
+              <Link href={GARANTIE.seite} className="block rounded-sm text-vrelo-petrol underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol">
+                {zusatz}
+              </Link>
+            ) : (
+              <span className="block text-vrelo-petrol">{zusatz}</span>
+            )}
           </p>
         </div>
       </div>

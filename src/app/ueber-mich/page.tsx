@@ -8,7 +8,6 @@ import { Abschluss } from "@/components/ki-agenten/Abschluss";
 import { KontaktButton } from "@/components/ki-agenten/KontaktButton";
 import { KARTE as FORM, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { JsonLd } from "@/components/JsonLd";
-import { faqHref } from "@/lib/faq";
 import { GARANTIE } from "@/lib/garantie";
 import { HOME } from "@/lib/home";
 import { personLd, breadcrumbLd } from "@/lib/jsonld";
@@ -152,7 +151,7 @@ export default function UeberMichPage() {
             <h2 className={`text-balance text-2xl md:text-3xl ${TITEL}`}>{GARANTIE.titel}</h2>
             <p className="mt-4 text-pretty text-lg leading-snug">{HOME.start.garantie}</p>
             <p className="mt-3">
-              <WeiterLink href={faqHref(GARANTIE.faqFrage)}>{GARANTIE.faqLink}</WeiterLink>
+              <WeiterLink href={GARANTIE.seite}>{GARANTIE.faqLink}</WeiterLink>
             </p>
           </div>
 

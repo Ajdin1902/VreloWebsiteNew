@@ -7,7 +7,6 @@ vi.mock("next/navigation", () => ({
 }));
 
 import VorlagenPage from "./page";
-import { faqHref } from "@/lib/faq";
 import { GARANTIE } from "@/lib/garantie";
 import { HOME } from "@/lib/home";
 import { VORLAGEN } from "@/lib/vorlagen";
@@ -36,7 +35,7 @@ describe("/vorlagen", () => {
     const { container } = render(<VorlagenPage />);
     const karte = container.querySelector("#garantie")!;
     expect(karte).toHaveTextContent(`${VORLAGEN.garantie}${HOME.start.garantie}`);
-    expect(karte.querySelector("a")).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
+    expect(karte.querySelector("a")).toHaveAttribute("href", GARANTIE.seite);
   });
 
   it("passes the visitor's src on to every next page", () => {

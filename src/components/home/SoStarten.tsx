@@ -2,6 +2,7 @@ import { HOME } from "@/lib/home";
 import { GARANTIE } from "@/lib/garantie";
 import type { Feld } from "@/lib/kiAgenten";
 import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
+import { WeiterLink } from "@/components/home/WeiterLink";
 
 const FELDER: Feld[] = ["gletscher", "sonnenlicht", "vrelo-petrol"];
 
@@ -29,7 +30,12 @@ export function SoStarten({ dritter }: { dritter?: { titel: string; text: string
         </ol>
         <div data-karte className={`${KARTE} mt-4 grid gap-6 bg-honig p-7 md:grid-cols-2 md:items-center md:p-10`}>
           <p className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{GARANTIE.titel}</p>
-          <p className="text-pretty text-xl font-semibold leading-snug text-tiefes-wasser md:text-2xl">{garantie}</p>
+          <div>
+            <p className="text-pretty text-xl font-semibold leading-snug text-tiefes-wasser md:text-2xl">{garantie}</p>
+            <p className="mt-4">
+              <WeiterLink href={GARANTIE.seite}>{GARANTIE.faqLink}</WeiterLink>
+            </p>
+          </div>
         </div>
       </div>
     </section>

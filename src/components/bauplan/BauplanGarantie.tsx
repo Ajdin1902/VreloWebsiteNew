@@ -1,6 +1,5 @@
 import { WeiterLink } from "@/components/home/WeiterLink";
 import { KARTE, TITEL } from "@/components/ki-agenten/felder";
-import { faqHref } from "@/lib/faq";
 import { GARANTIE } from "@/lib/garantie";
 import { HOME } from "@/lib/home";
 import { VORLAGEN } from "@/lib/vorlagen";
@@ -14,7 +13,7 @@ export function BauplanGarantie() {
         <p className="mt-4 max-w-3xl text-pretty text-lg">{HOME.start.garantie}</p>
       </div>
       <p>
-        <WeiterLink href={faqHref(GARANTIE.faqFrage)}>{GARANTIE.faqLink}</WeiterLink>
+        <WeiterLink href={GARANTIE.seite}>{GARANTIE.faqLink}</WeiterLink>
       </p>
     </section>
   );

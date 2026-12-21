@@ -7,7 +7,6 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => params.value }));
 import UeberMichPage, { metadata } from "./page";
 import { UEBER_MICH } from "@/lib/ueber-mich";
 import { ERFAHRUNG, referenzen } from "@/lib/referenzen";
-import { faqHref } from "@/lib/faq";
 import { GARANTIE } from "@/lib/garantie";
 import { HOME } from "@/lib/home";
 import { linkedinProfileUrl } from "@/lib/site";
@@ -50,7 +49,7 @@ describe("/ueber-mich", () => {
   it("answers what happens when he is ill and links the guarantee's conditions", () => {
     const { container } = render(<UeberMichPage />);
     expect(container.textContent).toMatch(/läuft weiter, auch wenn ich im Urlaub oder krank bin/);
-    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", faqHref(GARANTIE.faqFrage));
+    expect(screen.getByRole("link", { name: GARANTIE.faqLink })).toHaveAttribute("href", "/so-arbeite-ich#garantie");
   });
 
   it("links his own LinkedIn profile at the top, above his name", () => {
