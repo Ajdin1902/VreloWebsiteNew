@@ -46,11 +46,19 @@ describe("/so-arbeite-ich", () => {
     expect(cta[0]).toHaveAttribute("href", "/kontakt?src=so-arbeite-ich");
   });
 
-  it("uses the stored pictures: the Fahrplan example, the robot and the real portrait", () => {
-    render(<SoArbeiteIchPage />);
-    expect(screen.getByAltText(S.weg.bild.alt)).toBeInTheDocument();
+  it("uses the stored pictures: the Fahrplan example in the hero, the robot and the real portrait", () => {
+    const { container } = render(<SoArbeiteIchPage />);
+    expect(screen.getByAltText(S.kopf.bild.alt)).toBeInTheDocument();
+    // Ajdin 2026-12-21: no picture inside the step cards, they grew too tall.
+    expect(container.querySelectorAll("ol img")).toHaveLength(0);
     expect(screen.getByAltText(S.bonus.bild.alt)).toBeInTheDocument();
     expect(screen.getAllByAltText(portraits.sitzend.alt).length).toBeGreaterThanOrEqual(2);
+  });
+
+  // Ajdin 2026-12-21: the bonus is marked clearly, on every card.
+  it("marks every bonus card as free", () => {
+    render(<SoArbeiteIchPage />);
+    expect(screen.getAllByText("Gratis")).toHaveLength(S.bonus.punkte.length);
   });
 
   it("sets title and description only", () => {

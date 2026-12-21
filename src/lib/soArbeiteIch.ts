@@ -7,6 +7,8 @@ export const SO_ARBEITE_ICH = {
   kopf: {
     titel: "So arbeite ich",
     sub: "Vom ersten Gespräch bis zur Betreuung: was du bekommst und wann du zahlst.",
+    // Ajdin 2026-12-21: a picture on the right; the Fahrplan example shows what he gets.
+    bild: { src: "/images/vorab-fahrplan-beispiel.webp", alt: "Beispiel eines Vorab-Fahrplans für einen Elektrobetrieb", width: 1200, height: 1420 },
   },
   weg: {
     titel: "Der Weg",
@@ -21,8 +23,6 @@ export const SO_ARBEITE_ICH = {
       { titel: "Abnahme", text: "Wir prüfen jede Anforderung gemeinsam." },
       { titel: "Feinschliff", text: "14 Tage, in denen ich mitteste und nachschärfe." },
     ],
-    bildBeiSchritt: "Fahrplan",
-    bild: { src: "/images/vorab-fahrplan-beispiel.webp", alt: "Beispiel eines Vorab-Fahrplans für einen Elektrobetrieb", width: 1200, height: 1420 },
   },
   garantie: {
     titel: "Dein Risiko trage ich.",
@@ -33,12 +33,15 @@ export const SO_ARBEITE_ICH = {
     titel: "Du entscheidest, wie du zahlst.",
     modelle: [
       { titel: "Festpreis", text: "Die Hälfte bei Auftrag, die Hälfte nach der Abnahme." },
-      { titel: "Nach Ergebnis", text: "Ein Teil bei Auftrag. Die Höhe des Rests richtet sich nach dem gezählten Ergebnis." },
+      { titel: "Nach Ergebnis", text: "Setup-Gebühr bei Auftrag. Sie gilt als Guthaben für deine ersten Ergebnisse." },
     ],
   },
   bonus: {
-    titel: "Immer dabei, wo es passt.",
-    sub: "Für deine Kunden, ohne Aufpreis.",
+    titel: "Bonus.",
+    sub: "Das kriegst du gratis dazu.",
+    marke: "Gratis",
+    // Keeps the promise true for builds without customer contacts (UWG § 5).
+    hinweis: "Bei jedem Bau, zu dem es passt.",
     punkte: [
       { titel: "Bewertungen anfragen", text: "Dein System bittet zufriedene Kunden um eine Google-Bewertung, wenn sie vorher zugestimmt haben." },
       { titel: "Willkommensmail", text: "Neue Kunden bekommen eine Begrüßung in deinem Namen." },
@@ -51,13 +54,14 @@ export const SO_ARBEITE_ICH = {
     sub: "Von der Beratung bis zur Betreuung.",
     punkte: [
       "Über drei Jahre habe ich Prozesse in der Logistik eines internationalen Automobilkonzerns automatisiert.",
-      "Die Seite des Inhabers kenne ich aus dem Betrieb meines Vaters.",
+      "Mein Leben lang arbeite ich in einem kleinen Betrieb mit.",
     ],
   },
   eigentum: {
     titel: "Alles gehört dir.",
     punkte: [
       "Dein Server, deine Konten. Hörst du mit mir auf, läuft es weiter.",
+      "Den Bau zahlst du einmal, kein Abo. Server und KI zahlst du direkt beim Anbieter.",
       "Sensible Daten verarbeitet die KI innerhalb der EU, in deinem eigenen Konto.",
     ],
     bild: { src: "/images/was-ich-baue.webp", alt: "", width: 928, height: 1152 },

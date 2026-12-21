@@ -33,8 +33,9 @@ describe("SO_ARBEITE_ICH", () => {
 
   it("offers both payment models, like the FAQ", () => {
     expect(SO_ARBEITE_ICH.zahlung.modelle.map((m) => m.titel)).toEqual(["Festpreis", "Nach Ergebnis"]);
-    // Final review 2026-12-21: the amount of the rest depends on the counted result.
-    expect(SO_ARBEITE_ICH.zahlung.modelle[1].text).toContain("Höhe des Rests");
+    // Ajdin 2026-12-21: a setup fee at the order, credited against the first results.
+    expect(SO_ARBEITE_ICH.zahlung.modelle[1].text).toContain("Setup-Gebühr");
+    expect(SO_ARBEITE_ICH.zahlung.modelle[1].text).toContain("Guthaben");
   });
 
   // UWG § 7: a review request only with consent given beforehand. KI data wording: sensitive data, within the EU.
@@ -43,6 +44,17 @@ describe("SO_ARBEITE_ICH", () => {
     const daten = SO_ARBEITE_ICH.eigentum.punkte.join(" ");
     expect(daten).toContain("innerhalb der EU");
     expect(daten).toContain("Sensible Daten");
+  });
+
+  // Ajdin 2026-12-21: the build is paid once; running costs go to the provider (never „keine monatlichen Kosten“).
+  it("says the build is a one-time payment and where the running costs go", () => {
+    const e = SO_ARBEITE_ICH.eigentum.punkte.join(" ");
+    for (const s of ["einmal", "kein Abo", "beim Anbieter"]) expect(e).toContain(s);
+  });
+
+  it("calls the bonus a bonus, free", () => {
+    expect(SO_ARBEITE_ICH.bonus.titel).toBe("Bonus.");
+    expect(SO_ARBEITE_ICH.bonus.sub).toBe("Das kriegst du gratis dazu.");
   });
 
   // Ajdin 2026-12-21: a short page, headlines carry it.

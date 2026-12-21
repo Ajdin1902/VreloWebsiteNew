@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { WeiterLink } from "@/components/home/WeiterLink";
 import { Abschluss } from "@/components/ki-agenten/Abschluss";
-import { FELD, KARTE, TITEL } from "@/components/ki-agenten/felder";
+import { FELD, KARTE, KICKER, TITEL } from "@/components/ki-agenten/felder";
 import { faqHref } from "@/lib/faq";
 import { GARANTIE } from "@/lib/garantie";
 import type { Feld } from "@/lib/kiAgenten";
@@ -29,9 +29,23 @@ const SCHRITT_FELDER: Feld[] = ["gletscher", "sonnenlicht", "vrelo-petrol", "tie
 export default function SoArbeiteIchPage() {
   return (
     <div className="bg-papier pb-4 text-tiefes-wasser">
-      <section className={`${REIHE} pb-8 pt-8 md:pb-12 md:pt-16`}>
-        <h1 className={`max-w-4xl text-balance text-5xl md:text-7xl ${TITEL}`}>{S.kopf.titel}</h1>
-        <p className={SUB}>{S.kopf.sub}</p>
+      <section className={`${REIHE} grid items-center gap-8 pb-8 pt-8 md:grid-cols-[1fr_20rem] md:gap-12 md:pb-12 md:pt-16 lg:grid-cols-[1fr_24rem]`}>
+        <div>
+          <h1 className={`max-w-4xl text-balance text-5xl md:text-7xl ${TITEL}`}>{S.kopf.titel}</h1>
+          <p className={SUB}>{S.kopf.sub}</p>
+        </div>
+        {/* Ajdin 2026-12-21: the Fahrplan example on the right, in a card (pictures only inside cards). */}
+        <div className={`${KARTE} bg-gletscher p-4 md:p-5`}>
+          <Image
+            src={S.kopf.bild.src}
+            alt={S.kopf.bild.alt}
+            width={S.kopf.bild.width}
+            height={S.kopf.bild.height}
+            priority
+            sizes="(min-width: 1024px) 24rem, (min-width: 768px) 20rem, 90vw"
+            className="h-72 w-full rounded-xl bg-white object-cover object-top shadow-sm md:h-96"
+          />
+        </div>
       </section>
 
       <section aria-labelledby="weg" className={`${REIHE} py-8 md:py-12`}>
@@ -45,16 +59,6 @@ export default function SoArbeiteIchPage() {
                 <p aria-hidden className={`text-4xl ${TITEL} ${f.initiale}`}>{i + 1}</p>
                 <h3 className={`mt-3 text-2xl ${TITEL}`}>{s.titel}</h3>
                 <p className="mt-2 text-pretty">{s.text}</p>
-                {s.titel === S.weg.bildBeiSchritt ? (
-                  <Image
-                    src={S.weg.bild.src}
-                    alt={S.weg.bild.alt}
-                    width={S.weg.bild.width}
-                    height={S.weg.bild.height}
-                    sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 90vw"
-                    className="mt-4 h-40 w-full rounded-xl bg-white object-cover object-top shadow-sm"
-                  />
-                ) : null}
               </li>
             );
           })}
@@ -107,12 +111,14 @@ export default function SoArbeiteIchPage() {
           <ul className="grid gap-3 sm:gap-4">
             {S.bonus.punkte.map((p) => (
               <li key={p.titel} className={`${KARTE} bg-sonnenlicht p-6`}>
-                <h3 className={`text-2xl ${TITEL}`}>{p.titel}</h3>
+                <p className={`${KICKER} inline-block rounded-full bg-vrelo-petrol px-3 py-1 text-papier`}>{S.bonus.marke}</p>
+                <h3 className={`mt-3 text-2xl ${TITEL}`}>{p.titel}</h3>
                 <p className="mt-2 text-pretty">{p.text}</p>
               </li>
             ))}
           </ul>
         </div>
+        <p className="mt-4 text-sm text-stumm">{S.bonus.hinweis}</p>
       </section>
 
       <section aria-labelledby="person" className={`${REIHE} grid gap-3 py-8 sm:gap-4 md:grid-cols-[18rem_1fr] md:py-12`}>

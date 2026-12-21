@@ -56,7 +56,7 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           "Du wählst: Festpreis oder nach Ergebnis",
           "Festpreis: die Hälfte bei Auftrag, die Hälfte nach der Abnahme",
-          "Nach Ergebnis: ein Teil bei Auftrag, die Höhe des Rests richtet sich nach dem Ergebnis, das wir nach dem Start zählen",
+          "Nach Ergebnis: Setup-Gebühr bei Auftrag, sie gilt als Guthaben für deine ersten Ergebnisse",
           "Kannst du zwei Wochen nach dem Onboarding noch nicht testen, bekommst du die Anzahlung zurück",
         ],
       },
