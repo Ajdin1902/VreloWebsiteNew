@@ -6,11 +6,11 @@ import { GARANTIE } from "@/lib/garantie";
 export const SO_ARBEITE_ICH = {
   kopf: {
     titel: "So arbeite ich",
-    sub: "Vom ersten Gespräch bis zur Betreuung: was passiert, was du bekommst und wann du zahlst.",
+    sub: "Vom ersten Gespräch bis zur Betreuung: was du bekommst und wann du zahlst.",
   },
   weg: {
     titel: "Der Weg",
-    sub: "Du weißt immer, wo wir stehen.",
+    sub: "Acht Schritte. Bei jedem weißt du, wo wir stehen.",
     schritte: [
       { titel: "Erstgespräch", text: "30 Minuten, kostenlos." },
       { titel: "Messung", text: "Wir zählen nach, was die Aufgabe dich heute kostet." },
@@ -33,24 +33,24 @@ export const SO_ARBEITE_ICH = {
     titel: "Du entscheidest, wie du zahlst.",
     modelle: [
       { titel: "Festpreis", text: "Die Hälfte bei Auftrag, die Hälfte nach der Abnahme." },
-      { titel: "Nach Ergebnis", text: "Was du zahlst, richtet sich danach, was das System nachweislich für dich erledigt." },
+      { titel: "Nach Ergebnis", text: "Die Hälfte bei Auftrag, den Rest nach dem Ergebnis, das wir nach dem Start gemeinsam zählen." },
     ],
   },
   bonus: {
     titel: "Immer dabei, wo es passt.",
-    sub: "Für deine Kunden. Ohne Aufpreis.",
+    sub: "Für deine Kunden, ohne Aufpreis.",
     punkte: [
-      { titel: "Bewertungen anfragen", text: "Zufriedene Kunden werden um eine Google-Bewertung gebeten, wenn sie vorher zugestimmt haben." },
-      { titel: "Willkommensmail", text: "Neue Kunden bekommen eine persönliche Begrüßung." },
+      { titel: "Bewertungen anfragen", text: "Dein System bittet zufriedene Kunden um eine Google-Bewertung, wenn sie vorher zugestimmt haben." },
+      { titel: "Willkommensmail", text: "Neue Kunden bekommen eine Begrüßung in deinem Namen." },
       { titel: "Status-Updates", text: "Deine Kunden wissen, wo ihr Auftrag steht, ohne anzurufen." },
     ],
     bild: { src: "/images/assistenten/fuer-kunden.webp", alt: "Ein freundlicher Roboter winkt in einem hellen Büro", width: 900, height: 675 },
   },
   person: {
     titel: "Du sprichst nur mit mir.",
-    sub: "Beratung, Bau und Betreuung.",
+    sub: "Von der Beratung bis zur Betreuung.",
     punkte: [
-      "Über drei Jahre Automatisierung in der Logistik eines internationalen Automobilkonzerns.",
+      "Über drei Jahre habe ich Prozesse in der Logistik eines internationalen Automobilkonzerns automatisiert.",
       "Die Seite des Inhabers kenne ich aus dem Betrieb meines Vaters.",
     ],
   },
