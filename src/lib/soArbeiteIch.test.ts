@@ -33,6 +33,8 @@ describe("SO_ARBEITE_ICH", () => {
 
   it("offers both payment models, like the FAQ", () => {
     expect(SO_ARBEITE_ICH.zahlung.modelle.map((m) => m.titel)).toEqual(["Festpreis", "Nach Ergebnis"]);
+    // Final review 2026-12-21: the amount of the rest depends on the counted result.
+    expect(SO_ARBEITE_ICH.zahlung.modelle[1].text).toContain("Höhe des Rests");
   });
 
   // UWG § 7: a review request only with consent given beforehand. KI data wording: sensitive data, within the EU.

@@ -73,7 +73,7 @@ describe("faq data", () => {
   // Ajdin 2026-12-21: two models, Festpreis or nach Ergebnis, no number.
   it("names both payment models and the 2-week refund, no number", () => {
     const a = entry("Wie wird bezahlt?")!.answer.join(" ");
-    for (const s of ["Festpreis", "nach Ergebnis", "Hälfte", "nach der Abnahme", "zwei Wochen", "zurück"]) expect(a).toContain(s);
+    for (const s of ["Festpreis", "nach Ergebnis", "Hälfte", "nach der Abnahme", "zwei Wochen", "zurück", "Höhe des Rests"]) expect(a).toContain(s);
     expect(a).not.toMatch(/\d[\d.]* ?(Euro|€)|%|Prozent/);
   });
 

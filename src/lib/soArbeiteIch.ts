@@ -33,7 +33,7 @@ export const SO_ARBEITE_ICH = {
     titel: "Du entscheidest, wie du zahlst.",
     modelle: [
       { titel: "Festpreis", text: "Die Hälfte bei Auftrag, die Hälfte nach der Abnahme." },
-      { titel: "Nach Ergebnis", text: "Die Hälfte bei Auftrag, den Rest nach dem Ergebnis, das wir nach dem Start gemeinsam zählen." },
+      { titel: "Nach Ergebnis", text: "Ein Teil bei Auftrag. Die Höhe des Rests richtet sich nach dem gezählten Ergebnis." },
     ],
   },
   bonus: {

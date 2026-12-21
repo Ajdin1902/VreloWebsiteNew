@@ -7,7 +7,7 @@
 // Agentur-Paket keep their own guarantees.
 const BEDINGUNGEN = [
   "Die zwei Wochen beginnen, sobald ich alle Zugänge habe. Warte ich auf etwas von dir, ruht die Frist",
-  "Gilt für jeden Bau nach dem kostenlosen Prozess-Audit, also nach Erstgespräch und Fahrplan",
+  "Gilt für jeden Bau nach der kostenlosen Messung",
 ];
 
 export const GARANTIE = {
@@ -18,9 +18,10 @@ export const GARANTIE = {
   faqLink: "So funktioniert die Garantie",
   // Ajdin 2026-12-21: every guarantee card links to the page; its #garantie section shows the conditions.
   seite: "/so-arbeite-ich#garantie",
-  // The two parts beside the 2-week promise (HQ Pricing.md, Garantie in drei Teilen).
+  // Beside the 2-week promise: part (2) Nachbesserung with the payment timing (true for both payment models), part (3) Feinschliff
+  // (HQ Pricing.md, Garantie in drei Teilen).
   teile: [
-    { titel: "Den vollen Preis erst nach der Abnahme.", text: "Die zweite Hälfte zahlst du, wenn alles läuft und du abgenommen hast." },
+    { titel: "Den vollen Preis erst nach der Abnahme.", text: "Fehlt am Ende etwas, bessere ich nach, bis es passt. Erst dann zahlst du den Rest." },
     { titel: "14 Tage Feinschliff.", text: "Sonderfälle aus dem echten Betrieb ergänze ich in dieser Zeit kostenlos." },
   ],
   bedingungen: BEDINGUNGEN,

@@ -12,7 +12,10 @@ const hero = { eyebrow: "Leistungen", titel: "Titel", sub: "Sub" };
 describe("Kopf", () => {
   it("links the guarantee line to So arbeite ich", () => {
     render(<Kopf hero={hero} src="leistungen" />);
-    expect(screen.getByRole("link", { name: GARANTIE.titel })).toHaveAttribute("href", "/so-arbeite-ich#garantie");
+    const link = screen.getByRole("link", { name: GARANTIE.titel });
+    expect(link).toHaveAttribute("href", "/so-arbeite-ich#garantie");
+    // Final review 2026-12-21: never marked by colour alone (WCAG 1.4.1).
+    expect(link).toHaveClass("underline");
   });
 
   // The Betreuung page says its own terms; the build guarantee does not cover it.

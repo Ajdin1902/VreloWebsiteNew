@@ -28,7 +28,7 @@ export function Kopf({
             <span className="block">{HOME.hero.zusage}</span>
             {/* The build guarantee links to its page; Betreuung's own terms stay plain text. */}
             {zusatz === GARANTIE.titel ? (
-              <Link href={GARANTIE.seite} className="block rounded-sm text-vrelo-petrol underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol">
+              <Link href={GARANTIE.seite} className="block rounded-sm text-vrelo-petrol underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vrelo-petrol">
                 {zusatz}
               </Link>
             ) : (

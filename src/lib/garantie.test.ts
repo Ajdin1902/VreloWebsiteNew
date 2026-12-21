@@ -24,7 +24,7 @@ describe("GARANTIE", () => {
   });
 
   it("spells out all four conditions in the FAQ answer", () => {
-    for (const s of ["testen", "Anzahlung zurück", "Prozess-Audit", "Zugänge", "Warte ich", "bessere ich nach", "vollen Preis", "Feinschliff"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
+    for (const s of ["testen", "Anzahlung zurück", "Messung", "Zugänge", "Warte ich", "bessere ich nach", "vollen Preis", "Feinschliff"]) expect(GARANTIE.faqAntwort.join(" ")).toContain(s);
   });
 
   // Ajdin 2026-12-21: every guarantee card links to the page, the page shows the conditions.
@@ -32,6 +32,14 @@ describe("GARANTIE", () => {
     expect(GARANTIE.seite).toBe("/so-arbeite-ich#garantie");
     for (const b of GARANTIE.bedingungen) expect(GARANTIE.faqAntwort).toContain(b);
     expect(GARANTIE.teile.map((t) => t.titel)).toEqual(["Den vollen Preis erst nach der Abnahme.", "14 Tage Feinschliff."]);
+  });
+
+  // Final review 2026-12-21: true for both payment models, and part (2) of the guarantee (Nachbesserung) on the page.
+  it("names the Nachbesserung and fits both payment models", () => {
+    expect(GARANTIE.teile[0].text).toContain("bessere ich nach");
+    expect(GARANTIE.teile[0].text).not.toContain("zweite Hälfte");
+    // The condition names the step the page shows (Messung), not the old audit name.
+    expect(GARANTIE.bedingungen.join(" ")).not.toContain("Prozess-Audit");
   });
 
   it("passes the copy guards", () => {
