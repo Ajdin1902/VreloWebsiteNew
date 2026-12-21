@@ -156,8 +156,8 @@ export default function SoArbeiteIchPage() {
       </section>
 
       <section aria-labelledby="abo" className={`${REIHE} grid gap-3 py-8 sm:gap-4 md:grid-cols-[18rem_1fr] md:py-12`}>
-        <div className={`${KARTE} relative min-h-56 ${FELD.sonnenlicht.bg}`}>
-          <Image src={S.abo.bild.src} alt={S.abo.bild.alt} fill sizes="(min-width: 768px) 18rem, 90vw" className="object-contain object-bottom px-4 pt-5" />
+        <div className={`${KARTE} relative min-h-56`}>
+          <Image src={S.abo.bild.src} alt={S.abo.bild.alt} fill sizes="(min-width: 768px) 18rem, 90vw" className="object-cover" />
         </div>
         <div className={`${KARTE} flex flex-col justify-center bg-gletscher p-6 md:p-10`}>
           <h2 id="abo" className={H2}>{S.abo.titel}</h2>
