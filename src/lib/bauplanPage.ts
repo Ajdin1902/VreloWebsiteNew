@@ -33,7 +33,7 @@ export const bauplanPage: {
       {
         name: "Angebot",
         heute: "Von Hand geschrieben, nachgefasst nach Gefühl.",
-        dann: "Liegt als Entwurf da. Nach 5 und 12 Tagen geht eine Erinnerung raus.",
+        dann: "Liegt als Entwurf da. Mit Zustimmung geht nach 5 und 12 Tagen eine Erinnerung raus.",
         bleibt: "Preis, Gespräch, Freigabe",
       },
       {

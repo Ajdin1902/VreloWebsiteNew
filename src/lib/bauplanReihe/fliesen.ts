@@ -32,7 +32,7 @@ export const fliesen: ReiheNische = {
   // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
   ersteAufgabe: {
     titel: "Zum Aufmaß fährst du mit Fotos, Flächen und Baujahr.",
-    text: "Der Kunde schickt alles mit der Anfrage und bucht den Termin selbst. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus.",
+    text: "Der Kunde schickt alles mit der Anfrage und bucht den Termin selbst. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus, wenn er zugestimmt hat.",
   },
   programme: ["Ceram", "plancraft", "HERO"],
   mail: {

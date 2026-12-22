@@ -32,7 +32,7 @@ export const architektur: ReiheNische = {
   // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
   ersteAufgabe: {
     titel: "Jede Anfrage hat eine Antwort, bevor du zurückrufst.",
-    text: "Der Bauherr beschreibt sein Vorhaben und bucht das erste Gespräch selbst. Bleibt dein Honorarangebot ohne Antwort, geht eine Erinnerung raus.",
+    text: "Der Bauherr beschreibt sein Vorhaben und bucht das erste Gespräch selbst. Bleibt dein Honorarangebot ohne Antwort, geht eine Erinnerung raus, wenn er zugestimmt hat.",
   },
   programme: ["untermStrich", "PROJEKT PRO", "KOBOLD CONTROL"],
   mail: {

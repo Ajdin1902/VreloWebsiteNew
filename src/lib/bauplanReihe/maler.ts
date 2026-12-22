@@ -31,7 +31,7 @@ export const maler: ReiheNische = {
   // Web page: the first task once it runs (PDF pages 6 and 7) and three programs from PDF page 3.
   ersteAufgabe: {
     titel: "Vor jeder Besichtigung kennst du Räume, Untergrund und Baujahr.",
-    text: "Der Kunde beantwortet die Fragen schon bei der Anfrage und schickt Fotos mit. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus.",
+    text: "Der Kunde beantwortet die Fragen schon bei der Anfrage und schickt Fotos mit. Bleibt dein Angebot ohne Antwort, geht eine Erinnerung raus, wenn er zugestimmt hat.",
   },
   programme: ["WinWorker", "plancraft", "Chroma"],
   mail: {
