@@ -41,7 +41,7 @@ export const architektur: ReiheNische = {
     readerClose: "Fang mit dem Selbstcheck auf Seite 2 an, dafür reicht ein Stift.",
     internalPrefix: "Architektur-Bauplan angefordert",
   },
-  pdfPath: "/bauplan/architektur-bauplan-4c6c2847.pdf",
+  pdfPath: "/bauplan/architektur-bauplan-ddcbdaf1.pdf",
   template: "content/bauplan/architektur-bauplan.html",
   pages: 8,
   knownTools: [

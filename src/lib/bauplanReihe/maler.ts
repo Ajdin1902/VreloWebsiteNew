@@ -40,7 +40,7 @@ export const maler: ReiheNische = {
     readerClose: "Fang mit dem Selbstcheck auf Seite 2 an, dafür reicht ein Stift.",
     internalPrefix: "Maler-Bauplan angefordert",
   },
-  pdfPath: "/bauplan/maler-bauplan-b00210ad.pdf",
+  pdfPath: "/bauplan/maler-bauplan-31deb510.pdf",
   template: "content/bauplan/maler-bauplan.html",
   pages: 8,
   knownTools: [

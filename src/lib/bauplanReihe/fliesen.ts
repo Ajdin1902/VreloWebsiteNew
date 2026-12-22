@@ -41,7 +41,7 @@ export const fliesen: ReiheNische = {
     readerClose: "Fang mit dem Selbstcheck auf Seite 2 an, dafür reicht ein Stift.",
     internalPrefix: "Fliesen-Bauplan angefordert",
   },
-  pdfPath: "/bauplan/fliesen-bauplan-58eeb572.pdf",
+  pdfPath: "/bauplan/fliesen-bauplan-c14ebf8f.pdf",
   template: "content/bauplan/fliesen-bauplan.html",
   pages: 8,
   knownTools: [
