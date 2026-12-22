@@ -5,7 +5,7 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 
 import BetreuungPage, { metadata } from "./page";
 import { BETREUUNG } from "@/lib/leistungenPages";
-import { WARTUNG_FEHLERZEIT, WARTUNG_HINWEIS, wartungPreis, wartungTiers } from "@/lib/wartung";
+import { WARTUNG_FEHLERZEIT, WARTUNG_HINWEIS, wartungTiers } from "@/lib/wartung";
 import { canonical } from "@/lib/site";
 import { GARANTIE } from "@/lib/garantie";
 
@@ -17,22 +17,27 @@ describe("/leistungen/betreuung", () => {
     expect(metadata.alternates?.canonical).toBe(canonical("/leistungen/betreuung"));
   });
 
-  it("shows the four tiers: result, price, three points", () => {
+  it("shows the three tiers: result, four points", () => {
     const { container } = render(<BetreuungPage />);
-    expect(karten(container)).toHaveLength(4);
+    expect(karten(container)).toHaveLength(3);
     karten(container).forEach((k, i) => {
       const t = wartungTiers[i];
       expect(within(k).getByRole("heading", { level: 3 })).toHaveTextContent(t.name);
       for (const e of t.zeilen.ergebnis) expect(k).toHaveTextContent(e);
-      expect(k).toHaveTextContent(wartungPreis(t));
-      expect(k.querySelectorAll("li")).toHaveLength(3);
+      expect(k.querySelectorAll("li")).toHaveLength(4);
       for (const p of t.kurz) expect(k).toHaveTextContent(p);
     });
-    expect(karten(container)[3]).toHaveTextContent("Für höchstens zwei Betriebe");
-    expect(container).not.toHaveTextContent("9.900");
+    expect(karten(container)[2]).toHaveTextContent("Für höchstens zwei Betriebe");
   });
 
-  // Ajdin 2026-11-12: most clients take Minimum or Basis, so no tier is pushed.
+  // Ajdin 2026-12-22: no prices here for now, cards and table alike.
+  it("shows no price", () => {
+    const { container } = render(<BetreuungPage />);
+    expect(container).not.toHaveTextContent(/€|Euro|netto|Auf Anfrage/);
+    for (const t of wartungTiers) if (t.preisNetto) expect(container).not.toHaveTextContent(String(t.preisNetto));
+  });
+
+  // Ajdin 2026-11-12: no tier is pushed.
   it("marks no tier as the suggested one", () => {
     const { container } = render(<BetreuungPage />);
     expect(new Set(karten(container).map((k) => k.className)).size).toBe(1);

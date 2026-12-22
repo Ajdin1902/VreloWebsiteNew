@@ -96,13 +96,13 @@ export const PROZESS = {
 export const BETREUUNG = {
   meta: {
     title: "Betreuung und Wartung für Automatisierungen",
-    description: `Betreuung und Wartung für Automatisierungen und KI-Assistenten: vier Stufen, von Updates bis zur festen Zusammenarbeit. ${WARTUNG_KUENDIGUNG}`,
+    description: `Betreuung und Wartung für Automatisierungen und KI-Assistenten: drei Stufen, von Updates bis zur festen Zusammenarbeit. ${WARTUNG_KUENDIGUNG}`,
   },
   hero: {
     eyebrow: "Betreuung & Wartung",
     titel: "Du merkst nur, dass alles läuft.",
-    sub: "Dein System läuft auch ohne. Mit Betreuung mache ich die Updates und behebe Fehler.",
+    sub: "Dein System läuft auch ohne. Mit Betreuung bleibt es aktuell und kann auf Wunsch immer mehr.",
   },
-  vergleich: "Alle vier Stufen im Vergleich",
+  vergleich: "Alle drei Stufen im Vergleich",
   abschluss: { heading: "Erst bauen, dann betreuen.", lead: "Betreuung gibt es für Systeme, die ich gebaut habe. Im Gespräch klären wir, womit wir anfangen." },
 } as const;

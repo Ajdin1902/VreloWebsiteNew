@@ -1,13 +1,12 @@
-import { WARTUNG_PREIS_LABEL, WARTUNG_PREIS_ZUSATZ, wartungPreis, wartungTiers, wartungZeilen, type WartungTier } from "@/lib/wartung";
+import { wartungTiers, wartungZeilen, type WartungTier } from "@/lib/wartung";
 
-// The four Wartung tiers side by side with their prices (Ajdin 2026-11-11, four
-// tiers and Partner on request since 2026-11-12). A real table from lg up (four
+// The three Wartung tiers side by side (three since 2026-12-22, without
+// prices for now, Ajdin 2026-12-22). A real table from lg up (the
 // columns are too tight on a tablet); below lg the same content stacks as one card
 // per tier, so the page never scrolls sideways. No tier is marked as the suggested
-// one (Ajdin 2026-11-12: most clients take Minimum or Basis). A cell with several
+// one (Ajdin 2026-11-12). A cell with several
 // lines renders as bullets, a single line as plain text.
-// Ergebnis and Preis close the table as one dark band: the reader first sees what
-// each tier gives, then what it costs.
+// Ergebnis closes the table as a dark band.
 const details = wartungZeilen.filter((z) => z.id !== "ergebnis");
 const ergebnisLabel = wartungZeilen.find((z) => z.id === "ergebnis")!.label;
 const letzte = (i: number) => i === wartungTiers.length - 1;
@@ -33,6 +32,7 @@ function Ergebnis({ t }: { t: WartungTier }) {
           {s}
         </p>
       ))}
+      {t.grenze ? <span className="mt-2 block text-sm font-semibold text-honig">{t.grenze}</span> : null}
     </>
   );
 }
@@ -42,18 +42,6 @@ function Kopf({ t }: { t: WartungTier }) {
     <>
       <span className="block text-2xl font-semibold text-tiefes-wasser">{t.name}</span>
       <span className="mt-1 block text-pretty font-serif text-lg italic leading-snug text-ember">{t.motto}</span>
-    </>
-  );
-}
-
-function Preis({ t }: { t: WartungTier }) {
-  return (
-    <>
-      <span data-betrag className="block text-3xl font-semibold text-papier">
-        {wartungPreis(t)}
-      </span>
-      {t.preisNetto !== undefined ? <span className="block text-sm text-gletscher">{WARTUNG_PREIS_ZUSATZ}</span> : null}
-      {t.grenze ? <span className="mt-2 block text-sm font-semibold text-honig">{t.grenze}</span> : null}
     </>
   );
 }
@@ -96,28 +84,15 @@ export function WartungTabelle() {
               </tr>
             ))}
             <tr data-ergebnis>
-              <th scope="row" className={`rounded-tl-2xl bg-tiefes-wasser py-6 pl-5 pr-4 align-top ${bandLabel}`}>
+              <th scope="row" className={`rounded-l-2xl bg-tiefes-wasser py-6 pl-5 pr-4 align-top ${bandLabel}`}>
                 {ergebnisLabel}
               </th>
               {wartungTiers.map((t, i) => (
                 <td
                   key={t.id}
-                  className={`bg-tiefes-wasser px-5 py-6 align-top ${letzte(i) ? "rounded-tr-2xl" : ""}`}
+                  className={`bg-tiefes-wasser px-5 py-6 align-top ${letzte(i) ? "rounded-r-2xl" : ""}`}
                 >
                   <Ergebnis t={t} />
-                </td>
-              ))}
-            </tr>
-            <tr data-preis>
-              <th scope="row" className={`rounded-bl-2xl border-t border-gletscher/20 bg-tiefes-wasser py-6 pl-5 pr-4 align-top ${bandLabel}`}>
-                {WARTUNG_PREIS_LABEL}
-              </th>
-              {wartungTiers.map((t, i) => (
-                <td
-                  key={t.id}
-                  className={`border-t border-t-gletscher/20 bg-tiefes-wasser px-5 py-6 align-top ${letzte(i) ? "rounded-br-2xl" : ""}`}
-                >
-                  <Preis t={t} />
                 </td>
               ))}
             </tr>
@@ -151,10 +126,6 @@ export function WartungTabelle() {
                 <div className="mt-2">
                   <Ergebnis t={t} />
                 </div>
-              </div>
-              <div data-preis className="mt-5 border-t border-gletscher/20 pt-5">
-                <p className={`${bandLabel} sr-only`}>{WARTUNG_PREIS_LABEL}</p>
-                <Preis t={t} />
               </div>
             </div>
           </article>

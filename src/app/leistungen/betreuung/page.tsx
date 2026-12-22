@@ -9,7 +9,7 @@ import { KI_AGENTEN } from "@/lib/kiAgenten";
 import { BETREUUNG, getLeistung } from "@/lib/leistungenPages";
 import { CHECK_SRC } from "@/lib/prozessCheckCta";
 import { canonical } from "@/lib/site";
-import { WARTUNG_FEHLERZEIT, WARTUNG_HINWEIS, WARTUNG_KUENDIGUNG, WARTUNG_PREIS_ZUSATZ, WARTUNG_TITEL, wartungPreis, wartungTiers } from "@/lib/wartung";
+import { WARTUNG_FEHLERZEIT, WARTUNG_HINWEIS, WARTUNG_KUENDIGUNG, WARTUNG_TITEL, wartungTiers } from "@/lib/wartung";
 import { WartungTabelle } from "@/components/leistungen/WartungTabelle";
 
 const leistung = getLeistung("betreuung")!;
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: BETREUUNG.meta.description,
 };
 
-// Four cards to decide by; the whole table opens on a click (Ajdin 2026-12-02). No tier is marked as the suggested one.
+// Three cards to decide by, without prices for now (Ajdin 2026-12-22); the whole table opens on a click (Ajdin 2026-12-02). No tier is marked as the suggested one.
 export default function BetreuungPage() {
   const { hero, vergleich, abschluss } = BETREUUNG;
   return (
@@ -30,12 +30,13 @@ export default function BetreuungPage() {
       <section className="bg-papier text-tiefes-wasser">
         <div className="mx-auto max-w-6xl px-6 pt-8 md:pt-12">
           <h2 className={`text-balance text-3xl md:text-5xl ${TITEL}`}>{WARTUNG_TITEL}</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 md:mt-10 lg:grid-cols-4">
+          <div className="mt-6 grid gap-3 sm:gap-4 md:mt-10 md:grid-cols-3">
             {wartungTiers.map((t) => (
               <article key={t.id} data-stufe={t.id} className={`${FORM} flex flex-col bg-tiefes-wasser p-6 text-papier`}>
                 <h3 className={`${KICKER} text-honig`}>{t.name}</h3>
                 <p className={`mt-3 text-balance text-2xl ${TITEL} leading-[1.05]`}>{t.zeilen.ergebnis[0]}</p>
                 <p className="mt-3 text-pretty text-gletscher">{t.zeilen.ergebnis[1]}</p>
+                {t.grenze ? <p className="mt-3 text-sm font-semibold text-honig">{t.grenze}</p> : null}
                 <ul className="mt-5 flex flex-1 flex-col justify-end">
                   {t.kurz.map((p) => (
                     <li key={p} className="flex gap-2 border-t border-gletscher/20 py-2.5 font-semibold leading-snug">
@@ -46,8 +47,6 @@ export default function BetreuungPage() {
                     </li>
                   ))}
                 </ul>
-                <p className={`mt-5 text-4xl lg:text-3xl xl:text-4xl ${TITEL}`}>{wartungPreis(t)}</p>
-                <p className="mt-2 text-sm text-gletscher">{t.grenze ?? WARTUNG_PREIS_ZUSATZ}</p>
               </article>
             ))}
           </div>

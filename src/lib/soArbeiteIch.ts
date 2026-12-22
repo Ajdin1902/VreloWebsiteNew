@@ -75,7 +75,7 @@ export const SO_ARBEITE_ICH = {
   },
   betreuung: {
     titel: "Betreuung, wenn du willst.",
-    sub: "Vier Stufen. Ohne Betreuung läuft dein System weiter, nur ohne Updates.",
+    sub: "Drei Stufen. Ohne Betreuung läuft dein System weiter, nur ohne Updates.",
     link: { href: "/leistungen/betreuung", text: "Zur Betreuung" },
     bild: { src: "/images/assistenten/fuer-team.webp", alt: "Ein Roboter prüft Unterlagen mit einer Lupe", width: 900, height: 675 },
   },
