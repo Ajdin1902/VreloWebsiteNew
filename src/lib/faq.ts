@@ -132,7 +132,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Was, wenn etwas nicht mehr funktioniert?",
         answer: [
           "In den ersten 14 Tagen beobachte ich dein System und justiere nach",
-          "Mit Betreuung behebe ich Fehler in höchstens 3 Werktagen",
+          "Mit Betreuung behebe ich Fehler in höchstens 2 Werktagen",
           "Ohne Betreuung läuft dein System weiter, nur ohne Updates und Anpassungen von mir",
           "Server, Konten, Daten und Anleitung gehören dir. Es läuft auch, wenn ich krank oder im Urlaub bin",
         ],
