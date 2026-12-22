@@ -21,7 +21,7 @@ export type WartungTier = {
   name: string;
   /** Line under the name: how close I work with them. */
   motto: string;
-  /** Monthly net price; none for Partner (on request). */
+  /** Monthly net price, not shown on the site for now; none for Partner (on request). */
   preisNetto?: number;
   grenze?: string;
   /** The tier's card on the Betreuung page; everything else stands in the table. */
@@ -90,14 +90,7 @@ export const WARTUNG_KUENDIGUNG = "Ab dem 3. Monat monatlich kündbar.";
 // („von mir“: the server's own OS auto-patching keeps running).
 export const WARTUNG_HINWEIS = `${WARTUNG_KUENDIGUNG} Kündigst du, läuft dein System weiter, nur ohne Updates und Anpassungen von mir.`;
 
-const eur = new Intl.NumberFormat("de-DE");
-
-/** The FAQ's price bullets (the only place on the site that shows them). */
+/** The FAQ's Betreuung bullets: no exact price on the site for now (Ajdin 2026-12-22). */
 export function wartungPreisPunkte(): string[] {
-  const [m, s] = wartungTiers;
-  const n = (t: WartungTier) => eur.format(t.preisNetto!);
-  return [
-    `Betreuung, wenn du willst: ${m.name} ${n(m)} oder ${s.name} ${n(s)} Euro im Monat, netto`,
-    WARTUNG_KUENDIGUNG.replace(/\.$/, ""),
-  ];
+  return ["Betreuung, wenn du willst: dreistelliger Betrag monatlich", WARTUNG_KUENDIGUNG.replace(/\.$/, "")];
 }

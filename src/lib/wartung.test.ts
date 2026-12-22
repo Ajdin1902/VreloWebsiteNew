@@ -128,11 +128,11 @@ describe("wartung tiers (Ajdin 2026-11-11, three tiers since 2026-12-22)", () =>
     expect(JSON.stringify(wartungTiers)).not.toMatch(/Hosting|bei mir gehostet/i);
   });
 
-  it("builds the FAQ price bullets from the tiers, Partner without a number", () => {
+  it("names no exact Betreuung price in the FAQ (Ajdin 2026-12-22)", () => {
     expect(wartungPreisPunkte()).toEqual([
-      "Betreuung, wenn du willst: Minimum 349 oder Standard 945 Euro im Monat, netto",
+      "Betreuung, wenn du willst: dreistelliger Betrag monatlich",
       "Ab dem 3. Monat monatlich kündbar",
     ]);
-    expect(wartungPreisPunkte().join(" ")).not.toMatch(/9\.?900|undefined|NaN/);
+    expect(wartungPreisPunkte().join(" ")).not.toMatch(/349|945|9\.?900/);
   });
 });
