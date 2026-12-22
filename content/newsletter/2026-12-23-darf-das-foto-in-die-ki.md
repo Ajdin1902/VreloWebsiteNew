@@ -2,7 +2,7 @@
 subject: "Darf das Foto in die KI?"
 previewText: "Ein Urteil zu fremden Fotos, mein Jahr in einem Bild und ein Schaf, das nicht beeindruckt ist."
 date: "2026-12-23"
-draft: true
+draft: false
 ---
 Hi,
 
