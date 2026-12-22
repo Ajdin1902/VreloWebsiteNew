@@ -39,7 +39,7 @@ export const shk: ReiheNische = {
     readerClose: "Fang mit dem Selbstcheck auf Seite 2 an, dafür reicht ein Stift.",
     internalPrefix: "SHK-Bauplan angefordert",
   },
-  pdfPath: "/bauplan/shk-bauplan-ab747d9b.pdf",
+  pdfPath: "/bauplan/shk-bauplan-55eb9bdd.pdf",
   template: "content/bauplan/shk-bauplan.html",
   pages: 8,
   knownTools: [

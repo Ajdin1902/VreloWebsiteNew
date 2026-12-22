@@ -35,7 +35,7 @@ export const umzug: ReiheNische = {
     readerClose: "Fang mit dem Selbstcheck auf Seite 2 an, dafür reicht ein Stift.",
     internalPrefix: "Umzugs-Bauplan angefordert",
   },
-  pdfPath: "/bauplan/umzug-bauplan-cc7f9341.pdf",
+  pdfPath: "/bauplan/umzug-bauplan-cf507183.pdf",
   template: "content/bauplan/umzug-bauplan.html",
   pages: 8,
   knownTools: [

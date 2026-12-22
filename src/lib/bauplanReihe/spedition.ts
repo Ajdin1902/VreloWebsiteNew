@@ -40,7 +40,7 @@ export const spedition: ReiheNische = {
     readerClose: "Fang mit dem Selbstcheck auf Seite 2 an, dafür reicht ein Stift.",
     internalPrefix: "Speditions-Bauplan angefordert",
   },
-  pdfPath: "/bauplan/spedition-bauplan-4d10825d.pdf",
+  pdfPath: "/bauplan/spedition-bauplan-35b3f4eb.pdf",
   template: "content/bauplan/spedition-bauplan.html",
   pages: 8,
   knownTools: [
