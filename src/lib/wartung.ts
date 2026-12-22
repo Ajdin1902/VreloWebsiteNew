@@ -70,7 +70,7 @@ export const wartungTiers: WartungTier[] = [
     grenze: "Für höchstens zwei Betriebe",
     kurz: ["Alles aus Standard", "Jeden Monat ein Bautag für Neues", "Jede Woche eine Arbeitssitzung", "Fehler in 12 Stunden behoben"],
     zeilen: {
-      zeit: ["Jede Woche eine Arbeitssitzung", "Direkter Draht per Telegram oder WhatsApp", "Ein Tag im Monat mit deinem Team"],
+      zeit: ["Jede Woche eine Arbeitssitzung", "Direkter Draht per Telegram oder WhatsApp"],
       laeuft: ["Alles aus Standard", "Höchste Priorität"],
       verbessern: ["Jeden Monat ein fester Bautag für neue Fähigkeiten", "Änderungen, sobald sie anstehen"],
       ergebnis: ["Wir automatisieren deinen Betrieb", "Richtig, wenn du Schritt für Schritt alles automatisieren willst, was sich lohnt"],

@@ -45,7 +45,6 @@ describe("the three Leistungen", () => {
     // Everything that reaches the customer waits for his OK.
     expect(PROZESS.auftrag.danach.filter((d) => "ok" in d).map((d) => d.text)).toEqual(["Sie geht an den Kunden.", "Zahlt er nicht, geht eine Erinnerung raus."]);
     expect(LEISTUNGEN.hero.sub).toContain("Nicht sicher, was passt?");
-    expect(BETREUUNG.hero.sub).toMatch(/^Dein System läuft auch ohne\./);
   });
 
   // Minimum has no alarm, so Betreuung never promises that he has nothing left to do.

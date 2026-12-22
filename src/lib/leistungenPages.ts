@@ -101,7 +101,6 @@ export const BETREUUNG = {
   hero: {
     eyebrow: "Betreuung & Wartung",
     titel: "Du merkst nur, dass alles läuft.",
-    sub: "Dein System läuft auch ohne. Mit Betreuung bleibt es aktuell und kann auf Wunsch immer mehr.",
   },
   vergleich: "Alle drei Stufen im Vergleich",
   abschluss: { heading: "Erst bauen, dann betreuen.", lead: "Betreuung gibt es für Systeme, die ich gebaut habe. Im Gespräch klären wir, womit wir anfangen." },

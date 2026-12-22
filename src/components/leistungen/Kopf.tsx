@@ -11,7 +11,7 @@ export function Kopf({
   src,
   zusatz = GARANTIE.titel,
 }: {
-  hero: { eyebrow: string; titel: string; sub: string };
+  hero: { eyebrow: string; titel: string; sub?: string };
   src: CheckSrc;
   /** Betreuung says its own terms: the guarantee covers a build only. */
   zusatz?: string;
@@ -21,7 +21,7 @@ export function Kopf({
       <div className="mx-auto max-w-6xl px-6 pb-6 pt-8 md:pb-8 md:pt-16">
         <p className={`${KICKER} text-vrelo-petrol`}>{hero.eyebrow}</p>
         <h1 className={`mt-4 max-w-4xl text-balance text-4xl md:text-6xl xl:text-7xl ${TITEL}`}>{hero.titel}</h1>
-        <p className="mt-5 max-w-2xl text-pretty text-lg md:text-xl">{hero.sub}</p>
+        {hero.sub ? <p className="mt-5 max-w-2xl text-pretty text-lg md:text-xl">{hero.sub}</p> : null}
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <KontaktButton src={src} />
           <p className="text-sm font-semibold leading-snug">
